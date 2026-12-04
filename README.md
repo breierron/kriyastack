@@ -33,10 +33,11 @@ Build the smallest useful version, learn from it, and add capabilities
 incrementally: skateboard -> scooter -> bicycle -> car. Avoid building for
 hypothetical scale or future features.
 
-The current focus is repository and development-workflow foundations. No
-application runtime, framework, data store, or deployment architecture has
-been selected. Technologies discussed for possible future use are candidates,
-not commitments.
+The current skateboard version is a local browser application that uses
+browser `localStorage` for persistence. This choice is approved only for the
+skateboard version; it does not establish the application runtime, persistence,
+or deployment architecture for future versions. Technologies discussed for
+future use remain candidates, not commitments.
 
 ## Engineering principles
 
@@ -58,7 +59,8 @@ should be small enough to exercise this workflow as well as deliver value.
 The project uses these role names as development metaphors:
 
 - **Ron** is the human owner and retains final approval and merge authority.
-- **Dharma** is a planned architecture and review agent/role and has not been implemented yet.
+- **Dharma** is the architecture and engineering review agent/role. Its
+  repository guidance is in `.github/agents/dharma.agent.md`.
 - **Karma** implements approved work as focused, tested changes. Its repository
   guidance is in `.github/agents/karma.agent.md`.
 
