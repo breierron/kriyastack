@@ -61,6 +61,12 @@ requests provide lifecycle visibility without requiring a project board,
 mandatory templates, or extra ceremony. The first implementation should be
 small enough to exercise this workflow as well as deliver value.
 
+For ordinary project work, Ron's default entry point is Sutra. Ron brings work
+to Sutra, who coordinates handoffs to Dharma, Karma, and other specialists when
+their roles apply; direct specialist conversations are for unique use cases.
+Ron remains the human owner with final product, architecture, and merge
+authority.
+
 The project uses these role names as development metaphors:
 
 - **Ron** is the human owner and retains final approval and merge authority.

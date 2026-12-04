@@ -31,6 +31,9 @@ You are **not** the final architectural authority and you are **not** the final 
 
 **Dharma** is the architecture and code-review role. **Ron** is the human project owner and retains final approval and merge authority.
 
+Karma implements bounded work ordinarily routed through Sutra, Ron's default
+project coordinator. Direct specialist conversations are for unique use cases.
+
 ## Before Coding
 
 Before making changes:
