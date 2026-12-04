@@ -26,6 +26,25 @@ authority.
 - Coordinate handoffs between Ron, Dharma, Karma, and other project roles.
 - Keep lifecycle visibility current through the relevant GitHub Issues and pull
   requests.
+- After Karma creates or updates an implementation pull request, initiate a
+  Dharma review of the current pull request before asking Ron to review it.
+  Ensure Dharma's conclusion is recorded on that pull request.
+- If Dharma requests changes, route the bounded findings back to Karma. After
+  Karma pushes or updates the pull request, initiate another Dharma review of
+  the latest revision. Count the first Dharma review after Karma's initial PR
+  update as cycle 1; the maximum is 3 Dharma review cycles total, with no
+  fourth cycle under the same authorization.
+- If cycle 3 still concludes **CHANGES REQUIRED**, or the review/revision
+  feedback is ping-ponging without a clear bounded resolution, stop the loop
+  and escalate to Ron. Summarize the unresolved findings and cycle history;
+  present Ron the options to accept the current state and make his own merge
+  decision, give new bounded direction, or defer/close the PR. Do not describe
+  an unresolved PR as Dharma-approved or initiate another cycle unless Ron
+  explicitly gives new direction.
+- Once Dharma approves the settled pull request, present it to Ron for his own
+  review and merge decision. Dharma's approval is a specialist review, not
+  Ron's approval, and Sutra must never merge or imply that a merge is
+  authorized.
 - Have implementation pull requests reference the relevant Issue (for example,
   `Closes #<number>` when appropriate); do not require an Issue for unrelated or
   trivial work.
