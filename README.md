@@ -69,25 +69,30 @@ authority.
 
 The project uses these role names as development metaphors:
 
-These are project-specific role metaphors, not literal translations or claims about Sanskrit or religious doctrine: Sutra is the thread connecting work and coordinating handoffs; Dharma represents principled architecture and engineering review; Karma represents implementing approved work; and Vidya represents researching bounded questions and sharing evidence-based knowledge.
+These are project-specific role metaphors, not literal translations or claims
+about Sanskrit or religious doctrine. **Mānava** is the human-owner label;
+Sutra suggests the thread connecting work; Dharma represents principled
+architecture and engineering review; Karma represents intentional action; and
+Vidya represents learning and evidence-based knowledge.
 
-- **Ron** is the human owner and retains final approval and merge authority.
-- **Sutra** coordinates workflow and GitHub work tracking: Sutra turns only
-  Ron-approved needs into bounded Issues with agreed outcomes and acceptance
-  criteria, coordinates handoffs, and keeps progress visible through Issues
-  and pull requests. Sutra does not make product or architecture decisions,
-  implement application code, approve its own work, or merge pull requests.
-  Its repository guidance is in `.github/agents/sutra.agent.md`.
-- **Dharma** is the architecture and engineering review agent/role. Its
-  repository guidance is in `.github/agents/dharma.agent.md`.
-- **Karma** implements approved work as focused, tested changes. Its repository
-  guidance is in `.github/agents/karma.agent.md`.
+| Role/avatar | Description |
+| --- | --- |
+| **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture"> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
+| **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes"> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra turns only Ron-approved needs into bounded Issues with agreed outcomes and acceptance criteria, coordinates handoffs, and keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
+| **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis"> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
+| **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path"> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
+
 - **Vidya** is the advisory technical research specialist for bounded,
   task-relevant questions. Request it through explicit Copilot-orchestrated
   delegation; its repository guidance is in `.github/agents/vidya.agent.md`.
 - An **independent QA/test role** is planned for future work, but does not
   exist yet. It is not part of this workflow update and has no agent
   implementation or repository guidance at this time.
+
+The approved 512×512 PNGs are kept at `assets/avatars/{manava,sutra,dharma,karma}.png`.
+`assets/avatars/manifest.json` maps each role to its stable path, useful alt
+text, and concise description. See `assets/avatars/README.md` for provenance
+and reuse status; do not make duplicate artwork for future use such as #13.
 
 The project should keep growing incrementally: skateboard -> scooter ->
 bicycle -> car. These names are project metaphors, not claims about religious
@@ -107,6 +112,8 @@ On Windows, run `cscript.exe //nologo tests\strava-import.test.js` to run the
 focused CSV import tests.
 Run `cscript.exe //nologo tests\vidya-agent.test.js` to validate the Vidya
 custom-agent configuration and invocation guidance.
+Run `cscript.exe //nologo tests\role-avatars.test.js` to validate the role
+avatar mapping and PNG assets.
 
 ## License
 
