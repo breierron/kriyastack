@@ -77,10 +77,10 @@ Vidya represents learning and evidence-based knowledge.
 
 | Role/avatar | Description |
 | --- | --- |
-| **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture"> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
-| **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes"> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra turns only Ron-approved needs into bounded Issues with agreed outcomes and acceptance criteria, coordinates handoffs, and keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
-| **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis"> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
-| **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path"> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
+| **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture."> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
+| **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra turns only Ron-approved needs into bounded Issues with agreed outcomes and acceptance criteria, coordinates handoffs, and keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
+| **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
+| **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
 
 - **Vidya** is the advisory technical research specialist for bounded,
   task-relevant questions. Request it through explicit Copilot-orchestrated
@@ -109,16 +109,18 @@ separate account system or live activity integration.
   not require special terminal setup or use an image as the only identity.
 - **GitHub comments:** start the comment body with the speaking role label,
   such as `**Karma** — implementation update.` Where practical, include the
-  matching approved avatar using the manifest's exact alt text. These are
-  presentation cues only: GitHub continues to show the authenticated account
-  as the comment author, and no agent-specific account is implied.
+  matching approved avatar using the manifest's exact alt text and a
+  GitHub-supported HTML `<img src="..." width="96" alt="...">` element so it
+  renders compactly. These are presentation cues only: GitHub continues to
+  show the authenticated account as the comment author, and no agent-specific
+  account is implied.
 
   Example (the account byline is GitHub UI, not part of the comment body):
 
   > GitHub author byline: `@breierron` (authenticated account)
   >
   > Comment body: **Karma** — implementation update.
-  > ![Karma: four ascending colored steps linked by a rising teal path.](https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png)
+  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
 
 - **Activity is handoff-only:** use only `ACTIVE (snapshot)`,
   `COMPLETE (snapshot)`, or `BLOCKED (snapshot)` when a dated, attributable

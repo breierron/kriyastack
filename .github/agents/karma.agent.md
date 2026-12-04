@@ -15,9 +15,10 @@ Kriya Stack is intentionally being developed as a disciplined, reviewable softwa
 - In CLI text responses, identify yourself in plain text as `[Agent: Karma]`;
   this remains usable without terminal image support.
 - Start GitHub comment bodies with **Karma**. Where practical, use the approved
-  Karma avatar and its exact alt text from `assets/avatars/manifest.json`.
-  GitHub's authenticated account remains the author; do not imply a separate
-  Karma account.
+  Karma avatar and its exact alt text from `assets/avatars/manifest.json`,
+  rendered compactly with GitHub-supported HTML such as
+  `<img src="..." width="96" alt="...">`. GitHub's authenticated account remains the author;
+  do not imply a separate Karma account.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.

@@ -28,6 +28,10 @@ try {
       agent + " guidance should preserve the real GitHub author");
     assert(guidance.indexOf("explicitly dated and sourced handoff snapshot only") !== -1,
       agent + " guidance should restrict activity to sourced snapshots");
+    if (agent !== "vidya") {
+      assert(guidance.indexOf('<img src="..." width="96" alt="...">') !== -1,
+        agent + " avatar guidance should use compact 96px HTML images");
+    }
   }
   assert(readText(".github\\agents\\vidya.agent.md").indexOf("do not use another role's avatar") !== -1,
     "Unapproved Vidya artwork should not be implied or substituted");
@@ -52,10 +56,13 @@ try {
   }
 
   var karma = manifest.roles.karma;
-  var karmaImage = "![" + karma.alt + "](https://raw.githubusercontent.com/breierron/kriyastack/main/" +
-    karma.asset + ")";
+  var karmaImage = '<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/' +
+    karma.asset + '" width="96" alt="' + karma.alt + '">';
   assert(readme.indexOf(karmaImage) !== -1,
-    "GitHub example should render the approved Karma image with manifest alt text");
+    "GitHub example should render the approved Karma image compactly with manifest alt text");
+  assert(readme.indexOf("width=\"96\"") !== -1 &&
+    readme.indexOf("GitHub-supported HTML") !== -1,
+    "GitHub avatar guidance should require compact 96px HTML image presentation");
 
   assert(readme.indexOf("ACTIVE (snapshot)") !== -1 &&
     readme.indexOf("COMPLETE (snapshot)") !== -1 &&
