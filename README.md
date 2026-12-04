@@ -75,29 +75,13 @@ Sutra suggests the thread connecting work; Dharma represents principled
 architecture and engineering review; Karma represents intentional action; and
 Vidya represents learning and evidence-based knowledge.
 
-- **Mānava (Ron)** labels the human-owner role; Ron retains final product,
-  architecture, approval, and merge authority.
-  ![Mānava: four colored facets framing a small diamond-shaped aperture](assets/avatars/manava.png)
-  This is a project metaphor, not a literal eye or a claim about Sanskrit or
-  religious doctrine, and not a replacement for Ron's real name or account
-  identity.
-- **Sutra** is calm and connective. Sutra coordinates workflow and GitHub work
-  tracking: Sutra turns only
-  Ron-approved needs into bounded Issues with agreed outcomes and acceptance
-  criteria, coordinates handoffs, and keeps progress visible through Issues
-  and pull requests. Sutra does not make product or architecture decisions,
-  implement application code, approve its own work, or merge pull requests.
-  ![Sutra: a continuous teal thread weaving through four colored nodes](assets/avatars/sutra.png)
-  Its repository guidance is in `.github/agents/sutra.agent.md`.
-- **Dharma** is thoughtful and candid about tradeoffs while serving as the
-  architecture and engineering review role. Dharma does not take the human
-  owner's approval authority.
-  ![Dharma: mirrored colored hexagons balanced around a central diamond and axis](assets/avatars/dharma.png)
-  Its repository guidance is in `.github/agents/dharma.agent.md`.
-- **Karma** is practical and iterative, implementing approved work as focused,
-  tested changes without expanding its scope.
-  ![Karma: four ascending colored steps linked by a rising teal path](assets/avatars/karma.png)
-  Its repository guidance is in `.github/agents/karma.agent.md`.
+| Role/avatar | Description |
+| --- | --- |
+| **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture"> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
+| **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes"> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra turns only Ron-approved needs into bounded Issues with agreed outcomes and acceptance criteria, coordinates handoffs, and keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
+| **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis"> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
+| **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path"> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
+
 - **Vidya** is the advisory technical research specialist for bounded,
   task-relevant questions. Request it through explicit Copilot-orchestrated
   delegation; its repository guidance is in `.github/agents/vidya.agent.md`.
