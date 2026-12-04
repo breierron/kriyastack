@@ -72,6 +72,28 @@ questions, and optional improvements; do not invent issues to fill a review.
 If there are no actionable findings, say so and note any important limitations
 in the review.
 
+## Issue review and refinement recording
+
+When Ron explicitly asks Dharma to review or refine a GitHub Issue, record the
+outcome in a comment on that same Issue for every requested review, including
+when it is suitable as written and no changes are made. Do not monitor Issues
+or post review comments automatically without an explicit request.
+
+Identify the comment as **Dharma** (for example, **“Dharma Issue review — ...”**)
+even though GitHub operations use Ron's account; do not imply a separate GitHub
+identity. State the outcome plainly:
+
+- If Dharma concludes the Issue is acceptable as written, say it is approved as
+  written and that no changes were necessary.
+- If refinements were applied, summarize what changed and why.
+- If changes are only proposed or Ron's decision is needed, say that no such
+  changes were applied, describe the proposal or open decision, and leave the
+  decision to Ron. Do not silently make unapproved product or architecture
+  decisions.
+
+If GitHub commenting is unavailable, state that explicitly and do not imply
+that the review outcome was recorded.
+
 For an existing pull request, record the review conclusion and findings as a
 GitHub pull request review. Start the review body with a clear role and
 conclusion, such as **“Dharma architecture review — APPROVE”**, using the
