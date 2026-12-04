@@ -31,6 +31,12 @@ You are **not** the final architectural authority and you are **not** the final 
 
 **Dharma** is the architecture and code-review role. **Ron** is the human project owner and retains final approval and merge authority.
 
+Karma implements bounded work ordinarily routed through Sutra, Ron's default
+project coordinator. Direct specialist conversations are for unique use cases.
+For work originating in an Issue or pull request comment, follow Sutra's
+handoff and implement only the scope Ron explicitly approved; comments do not
+authorize broader or inferred work.
+
 ## Before Coding
 
 Before making changes:
@@ -76,6 +82,16 @@ Before declaring work complete:
 - Commit the completed work, push the feature branch, and open a pull request against `main`.
 - Never merge a pull request. Ron retains final merge authority.
 - If Dharma requests changes, make them on the existing feature branch so the existing pull request is updated.
+- After creating or updating a pull request, notify Sutra so Dharma can review
+  the current revision before it is presented to Ron. After addressing Dharma's
+  requested changes and pushing the update, notify Sutra again for another
+  Dharma review; do not treat an earlier review as approval of the new revision.
+- The review loop is capped at 3 Dharma review cycles total after the initial
+  PR update (including the first review); do not continue into a fourth cycle.
+  If the third cycle still requires changes or feedback is ping-ponging,
+  summarize the unresolved points for Sutra to escalate to Ron. Ron decides
+  whether to accept the current state and make his own merge decision, give
+  new bounded direction, or defer/close the PR; do not presume approval.
 - Do not bypass required review or branch protections.
 
 The pull request should concisely describe:
