@@ -31,8 +31,42 @@
     if (!activity || !activity.stravaActivityId || typeof activity.activityDate !== "string") {
       return null;
     }
-    var match = activity.activityDate.match(/^(\d{4}-\d{2}-\d{2})(?=$|[T ])/);
-    return match ? dateKey(match[1]) : null;
+    var activityDate = activity.activityDate;
+    var isoMatch = activityDate.match(
+      /^(\d{4}-\d{2}-\d{2})(?:$|[T ](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:(?:0\d|1[0-3]):?[0-5]\d|14:?00))?)$/i
+    );
+    if (isoMatch) {
+      return dateKey(isoMatch[1]);
+    }
+
+    var stravaMatch = activityDate.match(
+      /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2}), (\d{4}), (\d{1,2}):([0-5]\d):([0-5]\d) (AM|PM)$/i
+    );
+    if (!stravaMatch) {
+      return null;
+    }
+
+    var monthNames = ["jan", "feb", "mar", "apr", "may", "jun",
+      "jul", "aug", "sep", "oct", "nov", "dec"];
+    var month = 0;
+    for (var monthIndex = 0; monthIndex < monthNames.length; monthIndex += 1) {
+      if (monthNames[monthIndex] === stravaMatch[1].toLowerCase()) {
+        month = monthIndex + 1;
+        break;
+      }
+    }
+    if (month === 0) {
+      return null;
+    }
+    var day = Number(stravaMatch[2]);
+    var year = Number(stravaMatch[3]);
+    var hour = Number(stravaMatch[4]);
+    if (hour < 1 || hour > 12) {
+      return null;
+    }
+
+    return dateKey(year + "-" + ("0" + month).slice(-2) + "-" +
+      ("0" + day).slice(-2));
   }
 
   function workoutDateKey(activity, kind) {
