@@ -87,7 +87,13 @@ doctrine.
 This repository contains project guidance and a small skateboard browser
 application. Open `index.html` directly in a browser to use it. The application
 stores planned and completed activities separately in browser `localStorage`;
-this storage choice is limited to the skateboard version.
+this storage choice is limited to the skateboard version. It can import run
+activities from the `activities.csv` file in a downloaded Strava export.
+Imports are additive and use the Strava activity ID to avoid adding the same
+run again; imported dates and metrics remain local to the browser.
+
+On Windows, run `cscript.exe //nologo tests\strava-import.test.js` to run the
+focused CSV import tests.
 
 ## License
 
