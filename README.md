@@ -69,6 +69,8 @@ authority.
 
 The project uses these role names as development metaphors:
 
+These are project-specific role metaphors, not literal translations or claims about Sanskrit or religious doctrine: Sutra is the thread connecting work and coordinating handoffs; Dharma represents principled architecture and engineering review; Karma represents implementing approved work; and Vidya represents researching bounded questions and sharing evidence-based knowledge.
+
 - **Ron** is the human owner and retains final approval and merge authority.
 - **Sutra** coordinates workflow and GitHub work tracking: Sutra turns only
   Ron-approved needs into bounded Issues with agreed outcomes and acceptance
