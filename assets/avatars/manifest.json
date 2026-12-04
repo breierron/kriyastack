@@ -1,0 +1,28 @@
+{
+  "roles": {
+    "manava": {
+      "label": "M\u0101nava",
+      "asset": "assets/avatars/manava.png",
+      "alt": "M\u0101nava: four colored facets framing a small diamond-shaped aperture.",
+      "description": "The human-owner role, represented by an aperture suggesting discernment; Ron retains final product, architecture, approval, and merge authority."
+    },
+    "sutra": {
+      "label": "Sutra",
+      "asset": "assets/avatars/sutra.png",
+      "alt": "Sutra: a continuous teal thread weaving through four colored nodes.",
+      "description": "Calm and connective, Sutra coordinates Ron-approved workflow and handoffs without making product or architecture decisions."
+    },
+    "dharma": {
+      "label": "Dharma",
+      "asset": "assets/avatars/dharma.png",
+      "alt": "Dharma: mirrored colored hexagons balanced around a central diamond and axis.",
+      "description": "Thoughtful and candid about tradeoffs, Dharma reviews architecture and engineering while leaving final approval with the human owner."
+    },
+    "karma": {
+      "label": "Karma",
+      "asset": "assets/avatars/karma.png",
+      "alt": "Karma: four ascending colored steps linked by a rising teal path.",
+      "description": "Practical and iterative, Karma implements approved work in focused, tested increments."
+    }
+  }
+}
