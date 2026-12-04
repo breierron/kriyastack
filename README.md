@@ -66,10 +66,10 @@ These names are project metaphors, not claims about religious doctrine.
 
 ## Current repository status
 
-This repository is at the foundation stage. It contains project guidance but
-does not yet contain application code. Mentions of possible capabilities or
-technologies describe direction only; they are not authorization to implement
-them without an approved task.
+This repository contains project guidance and a small skateboard browser
+application. Open `index.html` directly in a browser to use it. The application
+stores planned and completed activities separately in browser `localStorage`;
+this storage choice is limited to the skateboard version.
 
 ## License
 
