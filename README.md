@@ -1,0 +1,77 @@
+# Kriya Stack
+
+**Intentional action, measured over time.**
+
+Kriya Stack is a personal betterment platform and an experiment in agentic
+software engineering. Its first potential use is helping plan workouts, record
+what actually happened, and learn from the difference. The broader idea is to
+support other intentional areas of life over time, without building them before
+they are useful.
+
+The name *Kriya* reflects intentional action. *Stack* reflects both the
+technology behind the application and the expectation that capabilities can
+grow in layers.
+
+## Project goals
+
+- Build a useful personal system, beginning with a small, practical fitness
+  capability.
+- Explore a disciplined engineering workflow in which people and specialized
+  agents collaborate on requirements, design, implementation, and review.
+- Keep project decisions and implementation history understandable to another
+  engineer.
+
+Planned and completed activity are distinct concepts. Possible early activity
+types include outdoor or treadmill running, yoga, and strength workouts.
+Manual data import may be sufficient at first; integrations and additional
+betterment domains should be considered only when they solve a demonstrated
+need.
+
+## How the project should grow
+
+Build the smallest useful version, learn from it, and add capabilities
+incrementally: skateboard -> scooter -> bicycle -> car. Avoid building for
+hypothetical scale or future features.
+
+The current focus is repository and development-workflow foundations. No
+application runtime, framework, data store, or deployment architecture has
+been selected. Technologies discussed for possible future use are candidates,
+not commitments.
+
+## Engineering principles
+
+- Prefer understandable solutions and focused, reviewable changes.
+- Keep costs and operational complexity appropriate for a personal project.
+- Deliver small working increments rather than a large unfinished design.
+- Automate or integrate only when the benefit justifies the complexity.
+- Keep credentials and other secrets out of the repository.
+- Treat agents as collaborators; human review and approval remain essential.
+- Document significant decisions when they are made.
+
+## Development workflow
+
+The intended loop is: define the problem, resolve significant design questions,
+assign bounded implementation work, implement and validate it, review and
+revise, then have the human owner approve and merge. The first implementation
+should be small enough to exercise this workflow as well as deliver value.
+
+The project uses these role names as development metaphors:
+
+- **Ron** is the human owner and retains final approval and merge authority.
+- **Dharma** is a planned architecture and review agent/role and has not been implemented yet.
+- **Karma** implements approved work as focused, tested changes. Its repository
+  guidance is in `.github/agents/karma.agent.md`.
+
+These names are project metaphors, not claims about religious doctrine.
+
+## Current repository status
+
+This repository is at the foundation stage. It contains project guidance but
+does not yet contain application code. Mentions of possible capabilities or
+technologies describe direction only; they are not authorization to implement
+them without an approved task.
+
+## License
+
+No license has been selected. Do not assume that repository contents may be
+copied, redistributed, or reused based on repository visibility alone.
