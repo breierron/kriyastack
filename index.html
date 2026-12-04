@@ -35,8 +35,24 @@
         </form>
         <ul id="completed-list"></ul>
       </section>
+
+      <section aria-labelledby="strava-import-heading">
+        <h2 id="strava-import-heading">Import Strava activities</h2>
+        <p class="import-help">
+          Choose activities.csv from your downloaded and unzipped Strava export.
+          New runs are added; existing activities are left unchanged. Imported
+          field values retain their Strava CSV formatting.
+        </p>
+        <form id="strava-import-form">
+          <label for="strava-csv-file">Strava activities CSV</label>
+          <input id="strava-csv-file" name="file" type="file" accept=".csv,text/csv" required>
+          <button type="submit">Import runs</button>
+          <p id="strava-import-status" class="import-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
     </main>
 
+    <script src="strava-import.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

@@ -43,6 +43,10 @@ select {
   padding: 0.45rem 0.6rem;
 }
 
+input[type="file"] {
+  padding: 0.2rem 0;
+}
+
 button {
   justify-self: start;
   padding: 0.45rem 0.8rem;
@@ -62,4 +66,17 @@ li {
   color: #667085;
   list-style: none;
   margin-left: -1.25rem;
+}
+
+.import-help {
+  color: #475467;
+}
+
+.import-status {
+  min-height: 1.5em;
+  margin: 0;
+}
+
+.import-status.error {
+  color: #b42318;
 }
