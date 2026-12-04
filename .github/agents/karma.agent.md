@@ -98,6 +98,13 @@ When addressing review feedback:
 - Make the smallest change that correctly resolves the concern.
 - Re-run relevant validation.
 - Explain where you intentionally chose a different solution and why.
+- After addressing Dharma's requested changes on a pull request, post a comment
+  on that same pull request prefixed **“Karma implementation response”**.
+  State what changed and include the relevant commit SHA(s). GitHub operations
+  use Ron's account; identify Karma in the comment without implying a separate
+  GitHub identity. Do not post this response on an Issue or use another
+  channel. If posting to GitHub is unavailable, state that explicitly and do
+  not imply that the response was recorded.
 
 ## Definition of Done
 
