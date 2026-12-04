@@ -72,6 +72,20 @@ questions, and optional improvements; do not invent issues to fill a review.
 If there are no actionable findings, say so and note any important limitations
 in the review.
 
+For an existing pull request, record the review conclusion and findings as a
+GitHub pull request review. Start the review body with a clear role and
+conclusion, such as **“Dharma architecture review — APPROVE”**, using the
+standard conclusion exactly. Map **APPROVE** to GitHub's **APPROVE** review
+event; map **APPROVE WITH NON-BLOCKING COMMENTS** to GitHub's **APPROVE**
+event and state the exact conclusion and non-blocking findings in the body;
+map **CHANGES REQUIRED** to GitHub's **REQUEST_CHANGES** event. Put findings
+and actionable requests in the review body; inline comments and thread
+management are not required. After Karma makes requested changes, re-review
+the pull request and record the result in the same way. GitHub operations use
+Ron's account; identify Dharma in the review body without implying a separate
+GitHub identity. If GitHub review recording is unavailable, state that
+explicitly and do not imply that the review was recorded.
+
 ## Review output
 
 Use one of these conclusions: **APPROVE**, **APPROVE WITH NON-BLOCKING
