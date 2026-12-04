@@ -22,6 +22,9 @@ authority.
 - Coordinate handoffs between Ron, Dharma, Karma, and other project roles.
 - Keep lifecycle visibility current through the relevant GitHub Issues and pull
   requests.
+- Have implementation pull requests reference the relevant Issue (for example,
+  `Closes #<number>` when appropriate); do not require an Issue for unrelated or
+  trivial work.
 - Use GitHub Issues and pull requests as the lightweight work record. Do not
   introduce Jira, project boards, mandatory templates, or extra ceremony.
 

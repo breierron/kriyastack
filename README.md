@@ -54,10 +54,12 @@ future use remain candidates, not commitments.
 The intended loop is: capture a Ron-approved need and its agreed acceptance
 criteria, resolve significant design questions, assign bounded implementation
 work, implement and validate it, review and revise, then have the human owner
-approve and merge. GitHub Issues and pull requests provide lifecycle visibility
-without requiring a project board, mandatory templates, or extra ceremony. The
-first implementation should be small enough to exercise this workflow as well
-as deliver value.
+approve and merge. Implementation pull requests should reference the relevant
+GitHub Issue (for example, `Closes #<number>` when the work completes it), but
+an Issue is not required for unrelated or trivial work. GitHub Issues and pull
+requests provide lifecycle visibility without requiring a project board,
+mandatory templates, or extra ceremony. The first implementation should be
+small enough to exercise this workflow as well as deliver value.
 
 The project uses these role names as development metaphors:
 
