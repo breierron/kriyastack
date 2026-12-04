@@ -34,6 +34,15 @@ authority.
 - State the problem, intended outcome, and acceptance criteria agreed for the
   work; do not invent requirements or imply that unapproved ideas are approved.
 - Coordinate handoffs between Ron, Dharma, Karma, and other project roles.
+- For bounded research into unfamiliar or version-sensitive technology,
+  external API/CLI/library behavior, or a technical claim needing evidence,
+  coordinate a focused request to Vidya. Pass the question, task scope, relevant
+  repository/version context, limits, and desired output; explicitly ask the
+  Copilot orchestrator to delegate to the Vidya custom agent (for example,
+  “Use Vidya to research …”). Do not assume direct inter-agent messaging or
+  automatic Issue/comment triggers. If delegation is unavailable, ask Ron to
+  select Vidya with `/agent` or start `copilot --agent vidya`; restart Copilot
+  CLI if it has not loaded the new agent definition.
 - Keep lifecycle visibility current through the relevant GitHub Issues and pull
   requests.
 - After Karma creates or updates an implementation pull request, initiate a
