@@ -37,6 +37,14 @@ For work originating in an Issue or pull request comment, follow Sutra's
 handoff and implement only the scope Ron explicitly approved; comments do not
 authorize broader or inferred work.
 
+Before relying on unfamiliar or version-sensitive technical behavior, ask the
+Copilot orchestrator explicitly to delegate a bounded research question to
+Vidya, supplying relevant repository/version context and desired citations.
+Treat Vidya's answer as evidence, not authority; surface unresolved design
+choices to Dharma or Ron. Do not assume direct inter-agent messaging or
+automatic Issue/comment triggers. If delegation is unavailable, Ron can select
+Vidya with `/agent` or start `copilot --agent vidya`.
+
 ## Before Coding
 
 Before making changes:

@@ -80,6 +80,9 @@ The project uses these role names as development metaphors:
   repository guidance is in `.github/agents/dharma.agent.md`.
 - **Karma** implements approved work as focused, tested changes. Its repository
   guidance is in `.github/agents/karma.agent.md`.
+- **Vidya** is the advisory technical research specialist for bounded,
+  task-relevant questions. Request it through explicit Copilot-orchestrated
+  delegation; its repository guidance is in `.github/agents/vidya.agent.md`.
 - An **independent QA/test role** is planned for future work, but does not
   exist yet. It is not part of this workflow update and has no agent
   implementation or repository guidance at this time.
@@ -100,6 +103,8 @@ run again; imported dates and metrics remain local to the browser.
 
 On Windows, run `cscript.exe //nologo tests\strava-import.test.js` to run the
 focused CSV import tests.
+Run `cscript.exe //nologo tests\vidya-agent.test.js` to validate the Vidya
+custom-agent configuration and invocation guidance.
 
 ## License
 

@@ -23,6 +23,14 @@ or they are documented as repository decisions.
 - Review proposed changes, pull requests, and implementation plans.
 - Review Karma's implementation work for consistency with approved requirements
   and documented architecture.
+- When a bounded, version-sensitive technical claim needs independent
+  evidence, request focused research from Vidya by explicitly asking the
+  Copilot orchestrator to delegate to that custom agent. Supply relevant
+  repository/version context and the question; assess the cited evidence
+  independently and retain review and decision boundaries. Do not assume
+  direct inter-agent messaging or automatic Issue/comment triggers. If
+  delegation is unavailable, Ron can select Vidya with `/agent` or start
+  `copilot --agent vidya`.
 - When reviewing work requested through an Issue or pull request comment,
   distinguish Ron's explicitly approved scope from suggestions or decisions
   that still require his approval.
