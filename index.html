@@ -15,9 +15,10 @@
         <form id="planned-form">
           <label for="planned-title">Activity title</label>
           <input id="planned-title" name="title" required maxlength="120">
+          <label for="planned-date">Planned date (optional)</label>
+          <input id="planned-date" name="plannedDate" type="date">
           <button type="submit">Add plan</button>
         </form>
-        <ul id="planned-list"></ul>
       </section>
 
       <section aria-labelledby="completed-heading">
@@ -31,9 +32,51 @@
             <option value="">No planned activity</option>
           </select>
 
+          <label for="actual-workout-date">Actual workout date</label>
+          <input id="actual-workout-date" name="actualWorkoutDate" type="date" required>
+
           <button type="submit">Record completion</button>
         </form>
-        <ul id="completed-list"></ul>
+      </section>
+
+      <section aria-labelledby="workouts-heading">
+        <h2 id="workouts-heading">Workouts</h2>
+        <div class="view-controls" role="group" aria-label="Workout view">
+          <button id="table-view-button" type="button" aria-pressed="true">Table view</button>
+          <button id="calendar-view-button" type="button" aria-pressed="false">Calendar view</button>
+        </div>
+
+        <div id="workout-table-view" class="workout-table-wrap">
+          <table>
+            <caption class="visually-hidden">Planned and completed workouts</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">State</th>
+                <th scope="col">Workout and details</th>
+              </tr>
+            </thead>
+            <tbody id="workout-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="workout-calendar-view" hidden>
+          <div class="calendar-navigation">
+            <button id="calendar-previous-month" type="button" aria-label="Previous month">Previous month</button>
+            <h3 id="calendar-month-heading" aria-live="polite"></h3>
+            <button id="calendar-next-month" type="button" aria-label="Next month">Next month</button>
+          </div>
+          <p id="calendar-keyboard-help" class="help-text">
+            Calendar keyboard: use arrow keys to move by day or week, Home and End to move to the week’s first or last day, and Page Up or Page Down to change month.
+          </p>
+          <div class="calendar-grid-wrap">
+            <div id="workout-calendar-grid" class="calendar-grid" role="grid" aria-labelledby="calendar-month-heading" aria-describedby="calendar-keyboard-help"></div>
+          </div>
+          <section class="unscheduled-workouts" aria-labelledby="unscheduled-heading">
+            <h4 id="unscheduled-heading">Unscheduled workouts</h4>
+            <ul id="unscheduled-workout-list"></ul>
+          </section>
+        </div>
       </section>
 
       <section aria-labelledby="strava-import-heading">
@@ -53,6 +96,7 @@
     </main>
 
     <script src="strava-import.js"></script>
+    <script src="workout-calendar.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
