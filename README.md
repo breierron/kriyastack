@@ -98,6 +98,38 @@ The project should keep growing incrementally: skateboard -> scooter ->
 bicycle -> car. These names are project metaphors, not claims about religious
 doctrine.
 
+## Agent identity and activity presentation
+
+These are presentation conventions for the existing agents and CLI, not a
+separate account system or live activity integration.
+
+- **CLI text:** identify the selected agent in plain text, for example
+  `[Agent: Dharma]`. Switching agents changes the label (for example,
+  `[Agent: Karma]`). Keep the text usable without terminal image support; do
+  not require special terminal setup or use an image as the only identity.
+- **GitHub comments:** start the comment body with the speaking role label,
+  such as `**Karma** — implementation update.` Where practical, include the
+  matching approved avatar using the manifest's exact alt text. These are
+  presentation cues only: GitHub continues to show the authenticated account
+  as the comment author, and no agent-specific account is implied.
+
+  Example (the account byline is GitHub UI, not part of the comment body):
+
+  > GitHub author byline: `@breierron` (authenticated account)
+  >
+  > Comment body: **Karma** — implementation update.
+  > ![Karma: four ascending colored steps linked by a rising teal path.](https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png)
+
+- **Activity is handoff-only:** use only `ACTIVE (snapshot)`,
+  `COMPLETE (snapshot)`, or `BLOCKED (snapshot)` when a dated, attributable
+  handoff snapshot is useful. These mean the handoff recorded work in progress,
+  completion, or a blocker, respectively. Include an ISO-8601 timestamp and
+  the source; update or remove the existing snapshot when it changes. Do not
+  imply live sensing, invent a status or timestamp, or create repetitive
+  status comments.
+  Example format (placeholders, not a current status):
+  `ACTIVE (snapshot) — <ISO-8601 timestamp> — Source: <handoff event or comment>.`
+
 ## Current repository status
 
 This repository contains project guidance and a small skateboard browser
@@ -114,6 +146,8 @@ Run `cscript.exe //nologo tests\vidya-agent.test.js` to validate the Vidya
 custom-agent configuration and invocation guidance.
 Run `cscript.exe //nologo tests\role-avatars.test.js` to validate the role
 avatar mapping and PNG assets.
+Run `cscript.exe //nologo tests\agent-presentation.test.js` to validate the
+agent identity, comment, and handoff-snapshot presentation examples.
 
 ## License
 
