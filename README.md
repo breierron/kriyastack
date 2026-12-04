@@ -51,20 +51,34 @@ future use remain candidates, not commitments.
 
 ## Development workflow
 
-The intended loop is: define the problem, resolve significant design questions,
-assign bounded implementation work, implement and validate it, review and
-revise, then have the human owner approve and merge. The first implementation
-should be small enough to exercise this workflow as well as deliver value.
+The intended loop is: capture a Ron-approved need and its agreed acceptance
+criteria, resolve significant design questions, assign bounded implementation
+work, implement and validate it, review and revise, then have the human owner
+approve and merge. GitHub Issues and pull requests provide lifecycle visibility
+without requiring a project board, mandatory templates, or extra ceremony. The
+first implementation should be small enough to exercise this workflow as well
+as deliver value.
 
 The project uses these role names as development metaphors:
 
 - **Ron** is the human owner and retains final approval and merge authority.
+- **Sutra** coordinates workflow and GitHub work tracking: Sutra turns only
+  Ron-approved needs into bounded Issues with agreed outcomes and acceptance
+  criteria, coordinates handoffs, and keeps progress visible through Issues
+  and pull requests. Sutra does not make product or architecture decisions,
+  implement application code, approve its own work, or merge pull requests.
+  Its repository guidance is in `.github/agents/sutra.agent.md`.
 - **Dharma** is the architecture and engineering review agent/role. Its
   repository guidance is in `.github/agents/dharma.agent.md`.
 - **Karma** implements approved work as focused, tested changes. Its repository
   guidance is in `.github/agents/karma.agent.md`.
+- An **independent QA/test role** is planned for future work, but does not
+  exist yet. It is not part of this workflow update and has no agent
+  implementation or repository guidance at this time.
 
-These names are project metaphors, not claims about religious doctrine.
+The project should keep growing incrementally: skateboard -> scooter ->
+bicycle -> car. These names are project metaphors, not claims about religious
+doctrine.
 
 ## Current repository status
 
