@@ -14,15 +14,7 @@
         return emptyState();
       }
 
-      var parsed = JSON.parse(saved);
-      if (!parsed || !Array.isArray(parsed.planned) || !Array.isArray(parsed.completed)) {
-        return emptyState();
-      }
-
-      return {
-        planned: parsed.planned,
-        completed: parsed.completed
-      };
+      return window.KriyaWorkoutCalendar.normalizeState(JSON.parse(saved));
     } catch (error) {
       return emptyState();
     }
@@ -39,13 +31,51 @@
     return "activity-" + Date.now() + "-" + Math.random().toString(16).slice(2);
   }
 
-  function addTextItem(list, text, empty) {
+  function addTextItem(list, text, className) {
     var item = document.createElement("li");
-    if (empty) {
-      item.className = "empty";
+    if (className) {
+      item.className = className;
     }
     item.textContent = text;
     list.appendChild(item);
+  }
+
+  function todayDateKey() {
+    var today = new Date();
+    return today.getFullYear() + "-" +
+      ("0" + (today.getMonth() + 1)).slice(-2) + "-" +
+      ("0" + today.getDate()).slice(-2);
+  }
+
+  function dateFromKey(value) {
+    var parts = value.split("-");
+    return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  }
+
+  function monthHeading(date) {
+    var months = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+    return months[date.getMonth()] + " " + date.getFullYear();
+  }
+
+  function longDateLabel(value) {
+    return dateFromKey(value).toLocaleDateString(undefined, {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function workoutText(entry) {
+    return entry.kind === "completed" ?
+      completedActivityText(entry.record) : String(entry.record.title || "Untitled workout");
+  }
+
+  function workoutTitle(entry) {
+    return String(entry.record.title || "Untitled workout");
   }
 
   function completedActivityText(activity) {
@@ -114,41 +144,200 @@
     status.setAttribute("role", isError ? "alert" : "status");
   }
 
-  function render(state) {
-    var plannedList = document.querySelector("#planned-list");
-    var completedList = document.querySelector("#completed-list");
-    var referenceSelect = document.querySelector("#planned-reference");
+  var tableBody = document.querySelector("#workout-table-body");
+  var referenceSelect = document.querySelector("#planned-reference");
+  var calendarGrid = document.querySelector("#workout-calendar-grid");
+  var unscheduledList = document.querySelector("#unscheduled-workout-list");
+  var tableView = document.querySelector("#workout-table-view");
+  var calendarView = document.querySelector("#workout-calendar-view");
+  var tableButton = document.querySelector("#table-view-button");
+  var calendarButton = document.querySelector("#calendar-view-button");
+  var calendarHeading = document.querySelector("#calendar-month-heading");
+  var calendarMonth = new Date();
+  calendarMonth.setDate(1);
+  var activeCalendarDate = todayDateKey();
 
-    plannedList.replaceChildren();
-    completedList.replaceChildren();
+  function renderReferenceOptions(state) {
     while (referenceSelect.options.length > 1) {
       referenceSelect.remove(1);
     }
+    state.planned.forEach(function (activity) {
+      var option = document.createElement("option");
+      option.value = activity.id;
+      option.textContent = activity.title;
+      referenceSelect.appendChild(option);
+    });
+  }
 
-    if (state.planned.length === 0) {
-      addTextItem(plannedList, "No planned activities.", true);
-    } else {
-      state.planned.forEach(function (activity) {
-        addTextItem(plannedList, activity.title);
-
-        var option = document.createElement("option");
-        option.value = activity.id;
-        option.textContent = activity.title;
-        referenceSelect.appendChild(option);
-      });
+  function renderTable(entries) {
+    tableBody.replaceChildren();
+    if (entries.length === 0) {
+      var emptyRow = document.createElement("tr");
+      var emptyCell = document.createElement("td");
+      emptyCell.colSpan = 3;
+      emptyCell.className = "empty";
+      emptyCell.textContent = "No workouts yet.";
+      emptyRow.appendChild(emptyCell);
+      tableBody.appendChild(emptyRow);
+      return;
     }
 
-    if (state.completed.length === 0) {
-      addTextItem(completedList, "No completed activities.", true);
-    } else {
-      state.completed.forEach(function (activity) {
-        addTextItem(completedList, completedActivityText(activity));
-      });
+    entries.forEach(function (entry) {
+      var row = document.createElement("tr");
+      var dateCell = document.createElement("td");
+      var stateCell = document.createElement("th");
+      var workoutCell = document.createElement("td");
+      dateCell.textContent = entry.dateKey || "Unscheduled";
+      stateCell.scope = "row";
+      stateCell.className = entry.kind === "planned" ? "planned-state" : "completed-state";
+      stateCell.textContent = entry.kind === "planned" ? "Planned" : "Completed";
+      workoutCell.textContent = workoutText(entry);
+      row.appendChild(dateCell);
+      row.appendChild(stateCell);
+      row.appendChild(workoutCell);
+      tableBody.appendChild(row);
+    });
+  }
+
+  function renderCalendar(entries, focusDate) {
+    var weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var grouped = {};
+    var days = window.KriyaWorkoutCalendar.monthDays(
+      calendarMonth.getFullYear(),
+      calendarMonth.getMonth()
+    );
+    calendarGrid.replaceChildren();
+    calendarHeading.textContent = monthHeading(calendarMonth);
+
+    var headingRow = document.createElement("div");
+    headingRow.setAttribute("role", "row");
+    weekdays.forEach(function (weekday) {
+      var heading = document.createElement("div");
+      heading.setAttribute("role", "columnheader");
+      heading.textContent = weekday;
+      headingRow.appendChild(heading);
+    });
+    calendarGrid.appendChild(headingRow);
+
+    entries.forEach(function (entry) {
+      if (!entry.dateKey) {
+        return;
+      }
+      var key = "$" + entry.dateKey;
+      if (!grouped[key]) {
+        grouped[key] = [];
+      }
+      grouped[key].push(entry);
+    });
+
+    var preferredFocus = focusDate || activeCalendarDate;
+    var focusIsInGrid = days.some(function (day) {
+      return day.dateKey === preferredFocus;
+    });
+    if (!focusIsInGrid) {
+      var firstDay = days.filter(function (day) {
+        return day.inMonth;
+      })[0];
+      preferredFocus = firstDay.dateKey;
     }
+    activeCalendarDate = preferredFocus;
+
+    for (var week = 0; week < 6; week += 1) {
+      var weekRow = document.createElement("div");
+      weekRow.setAttribute("role", "row");
+      for (var dayIndex = 0; dayIndex < 7; dayIndex += 1) {
+        var day = days[week * 7 + dayIndex];
+        var cell = document.createElement("div");
+        var dayNumber = document.createElement("time");
+        var eventList = document.createElement("ul");
+        var dayEntries = grouped["$" + day.dateKey] || [];
+        var accessibleDayLabel = longDateLabel(day.dateKey);
+        var accessibleEvents = [];
+        dayEntries.forEach(function (entry) {
+          accessibleEvents.push(
+            (entry.kind === "planned" ? "Planned: " : "Completed: ") + workoutTitle(entry)
+          );
+        });
+        if (accessibleEvents.length > 0) {
+          accessibleDayLabel += ", " + accessibleEvents.join("; ");
+        } else {
+          accessibleDayLabel += ", no workouts";
+        }
+        cell.setAttribute("role", "gridcell");
+        cell.setAttribute("tabindex", day.dateKey === preferredFocus ? "0" : "-1");
+        cell.setAttribute("data-date", day.dateKey);
+        cell.setAttribute("aria-label", accessibleDayLabel);
+        cell.className = "calendar-day" + (day.inMonth ? "" : " outside-month");
+        dayNumber.setAttribute("datetime", day.dateKey);
+        dayNumber.className = "calendar-day-number";
+        dayNumber.textContent = String(Number(day.dateKey.substring(8, 10)));
+        cell.appendChild(dayNumber);
+        eventList.className = "calendar-workouts";
+        dayEntries.forEach(function (entry) {
+          var item = document.createElement("li");
+          var stateLabel = document.createElement("span");
+          var title = document.createElement("span");
+          item.className = entry.kind === "planned" ? "planned-workout" : "completed-workout";
+          stateLabel.className = "workout-state";
+          stateLabel.textContent = entry.kind === "planned" ? "Planned: " : "Completed: ";
+          title.textContent = workoutTitle(entry);
+          item.appendChild(stateLabel);
+          item.appendChild(title);
+          eventList.appendChild(item);
+        });
+        cell.appendChild(eventList);
+        weekRow.appendChild(cell);
+      }
+      calendarGrid.appendChild(weekRow);
+    }
+
+    if (focusDate) {
+      var focusCell = calendarGrid.querySelector('[data-date="' + focusDate + '"]');
+      if (focusCell) {
+        focusCell.focus();
+      }
+    }
+  }
+
+  function renderUnscheduled(entries) {
+    unscheduledList.replaceChildren();
+    var unscheduled = entries.filter(function (entry) {
+      return !entry.dateKey;
+    });
+    if (unscheduled.length === 0) {
+      addTextItem(unscheduledList, "No unscheduled workouts.", "empty");
+      return;
+    }
+    unscheduled.forEach(function (entry) {
+      addTextItem(
+        unscheduledList,
+        (entry.kind === "planned" ? "Planned: " : "Completed: ") + workoutText(entry),
+        entry.kind === "planned" ? "planned-state" : "completed-state"
+      );
+    });
+  }
+
+  function render(state, focusDate) {
+    renderReferenceOptions(state);
+    var entries = window.KriyaWorkoutCalendar.collectWorkouts(state);
+    renderTable(entries);
+    renderCalendar(entries, focusDate);
+    renderUnscheduled(entries);
+  }
+
+  function updateView(mode) {
+    return window.KriyaWorkoutCalendar.setViewMode(
+      mode,
+      tableView,
+      calendarView,
+      tableButton,
+      calendarButton
+    );
   }
 
   var storage = window.localStorage;
   var state = loadState(storage);
+  document.querySelector("#actual-workout-date").value = todayDateKey();
 
   document.querySelector("#planned-form").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -158,12 +347,20 @@
       return;
     }
 
-    state.planned.push({
+    var activity = {
       id: createId(),
       title: title
-    });
+    };
+    var plannedDate = window.KriyaWorkoutCalendar.dateKey(
+      document.querySelector("#planned-date").value
+    );
+    if (plannedDate) {
+      activity.plannedDate = plannedDate;
+    }
+    state.planned.push(activity);
     saveState(storage, state);
     input.value = "";
+    document.querySelector("#planned-date").value = "";
     render(state);
   });
 
@@ -188,15 +385,32 @@
         plannedActivityId = null;
       }
     }
-    state.completed.push({
+    var activity = {
       id: createId(),
       title: title,
       plannedActivityId: plannedActivityId,
       plannedActivityTitle: plannedActivityTitle
-    });
+    };
+    var actualWorkoutDate = window.KriyaWorkoutCalendar.dateKey(
+      document.querySelector("#actual-workout-date").value
+    );
+    if (actualWorkoutDate) {
+      activity.actualWorkoutDate = actualWorkoutDate;
+    }
+    if (plannedActivityId) {
+      var referencedPlan = state.planned.find(function (candidate) {
+        return candidate.id === plannedActivityId;
+      });
+      var plannedDate = referencedPlan && window.KriyaWorkoutCalendar.dateKey(referencedPlan.plannedDate);
+      if (plannedDate) {
+        activity.plannedDate = plannedDate;
+      }
+    }
+    state.completed.push(activity);
     saveState(storage, state);
     input.value = "";
     document.querySelector("#planned-reference").value = "";
+    document.querySelector("#actual-workout-date").value = todayDateKey();
     render(state);
   });
 
@@ -236,18 +450,16 @@
         return;
       }
 
-      var nextState = {
-        planned: state.planned,
-        completed: state.completed.concat(result.activities)
-      };
+      var previousCompleted = state.completed;
+      state.completed = state.completed.concat(result.activities);
       try {
-        saveState(storage, nextState);
+        saveState(storage, state);
       } catch (error) {
+        state.completed = previousCompleted;
         setImportStatus("Import failed while saving activities: " + error.message, true);
         return;
       }
 
-      state = nextState;
       render(state);
       setImportStatus(
         "Imported " + result.activities.length + " new runs. Skipped " +
@@ -260,5 +472,42 @@
     reader.readAsText(file);
   });
 
+  tableButton.addEventListener("click", function () {
+    updateView("table");
+  });
+  calendarButton.addEventListener("click", function () {
+    updateView("calendar");
+  });
+  document.querySelector("#calendar-previous-month").addEventListener("click", function () {
+    calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
+    activeCalendarDate = calendarMonth.getFullYear() + "-" +
+      ("0" + (calendarMonth.getMonth() + 1)).slice(-2) + "-01";
+    renderCalendar(window.KriyaWorkoutCalendar.collectWorkouts(state));
+  });
+  document.querySelector("#calendar-next-month").addEventListener("click", function () {
+    calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
+    activeCalendarDate = calendarMonth.getFullYear() + "-" +
+      ("0" + (calendarMonth.getMonth() + 1)).slice(-2) + "-01";
+    renderCalendar(window.KriyaWorkoutCalendar.collectWorkouts(state));
+  });
+  calendarGrid.addEventListener("keydown", function (event) {
+    if (!event.target || !event.target.getAttribute("data-date")) {
+      return;
+    }
+    var nextDate = window.KriyaWorkoutCalendar.moveDate(
+      event.target.getAttribute("data-date"),
+      event.key
+    );
+    if (!nextDate) {
+      return;
+    }
+    event.preventDefault();
+    activeCalendarDate = nextDate;
+    var nextDateParts = nextDate.split("-");
+    calendarMonth = new Date(Number(nextDateParts[0]), Number(nextDateParts[1]) - 1, 1);
+    renderCalendar(window.KriyaWorkoutCalendar.collectWorkouts(state), nextDate);
+  });
+
   render(state);
+  updateView("table");
 })();

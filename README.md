@@ -148,6 +148,22 @@ Run `cscript.exe //nologo tests\vidya-agent.test.js` to validate the Vidya
 custom-agent configuration and invocation guidance.
 Run `cscript.exe //nologo tests\role-avatars.test.js` to validate the role
 avatar mapping and PNG assets.
+Run `cscript.exe //nologo tests\workout-calendar.test.js` to validate workout
+date handling, backward compatibility, imported fields, calendar navigation,
+and view switching.
+
+The browser app supports optional planned dates and an editable actual date
+when recording a completion. The Workouts section switches between a table and
+a native month grid; undated records remain in the table and in the calendar's
+Unscheduled workouts list. Calendar dates use local date-only values
+(`YYYY-MM-DD`), and imported Strava date text and metrics are retained.
+
+In the calendar, Tab enters at the active date cell; Left/Right move one day,
+Up/Down move one week, Home/End move to the first/last day of the week, and
+Page Up/Page Down change month. Previous month and Next month are separate
+buttons. Planned and Completed labels distinguish workout states in addition
+to the visual border treatment.
+
 Run `cscript.exe //nologo tests\agent-presentation.test.js` to validate the
 agent identity, comment, and handoff-snapshot presentation examples.
 
