@@ -51,21 +51,44 @@ future use remain candidates, not commitments.
 
 ## Development workflow
 
-The intended loop is: capture a Ron-approved need and its agreed acceptance
-criteria, resolve significant design questions, assign bounded implementation
-work, implement and validate it, review and revise, then have the human owner
-approve and merge. Implementation pull requests should reference the relevant
-GitHub Issue (for example, `Closes #<number>` when the work completes it), but
-an Issue is not required for unrelated or trivial work. GitHub Issues and pull
-requests provide lifecycle visibility without requiring a project board,
-mandatory templates, or extra ceremony. The first implementation should be
-small enough to exercise this workflow as well as deliver value.
+The intended loop is: capture a request and refine its acceptance criteria,
+resolve significant design questions, obtain Ron's explicit approval in the
+relevant Issue's comments, then assign bounded implementation work, implement
+and validate it, review and revise, and have the human owner approve and merge.
+Implementation pull requests should reference the relevant GitHub Issue (for
+example, `Closes #<number>` when the work completes it), but an Issue is not
+required for unrelated or trivial work. GitHub Issues and pull requests provide
+lifecycle visibility without requiring a project board, mandatory templates,
+or extra ceremony. The first implementation should be small enough to exercise
+this workflow as well as deliver value.
 
 For ordinary project work, Ron's default entry point is Sutra. Ron brings work
 to Sutra, who coordinates handoffs to Dharma, Karma, and other specialists when
 their roles apply; direct specialist conversations are for unique use cases.
 Ron remains the human owner with final product, architecture, and merge
 authority.
+
+### Issue approval gate
+
+Research, recommendations, and refinement are not execution authorization.
+Before implementation or another consequential project write (including
+repository edits, Wiki publication, or creating/updating an implementation
+pull request), verify an explicit approval comment on the **same relevant
+Issue**. The comment must be authored by Ron's GitHub account (`@breierron`),
+clearly approve the scope, and match the Issue's intended outcome and
+acceptance criteria. For example: “Approved: proceed with the scope and
+acceptance criteria in this Issue.” Assignment, labels, an open Issue or PR,
+approval in another conversation, and silence do not satisfy the gate.
+
+Before approval, agents may research, propose options, refine the Issue's
+outcome or acceptance criteria, and ask Ron to approve in its comments; these
+activities do not authorize implementation or other consequential writes. If
+the intended outcome, acceptance criteria, constraints, or implementation
+scope materially change after approval, pause and obtain Ron's explicit
+approval of the revised scope in the same Issue before proceeding. Apply this
+gate in current and future agent instructions, and state how the approval was
+verified. Approval never grants merge authority: Ron makes the final merge
+decision.
 
 The project uses these role names as development metaphors:
 
@@ -78,7 +101,7 @@ Vidya represents learning and evidence-based knowledge.
 | Role/avatar | Description |
 | --- | --- |
 | **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture."> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
-| **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra turns only Ron-approved needs into bounded Issues with agreed outcomes and acceptance criteria, coordinates handoffs, and keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
+| **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra captures and refines requests as bounded Issues, then routes implementation only after Ron explicitly approves the scope in that Issue's comments. Sutra keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
 | **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
 | **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
 
@@ -166,6 +189,8 @@ to the visual border treatment.
 
 Run `cscript.exe //nologo tests\agent-presentation.test.js` to validate the
 agent identity, comment, and handoff-snapshot presentation examples.
+Run `cscript.exe //nologo tests\approval-gate.test.js` to validate the Issue
+approval gate across repository and agent guidance.
 
 ## License
 
