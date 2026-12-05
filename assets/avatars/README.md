@@ -1,11 +1,12 @@
 # Role avatar assets
 
-The four 512×512 PNGs in this directory are the exact original previews
-attached by Dharma to the Issue #12 comment
+The five 512×512 PNGs in this directory are unchanged original artwork.
+Four are the exact original previews attached by Dharma to the Issue #12 comment
 [“Dharma-created avatar candidates for Ron's validation”](https://github.com/breierron/kriyastack/issues/12#issuecomment-7424648945).
 Ron approved them for a first draft, and Dharma's pre-implementation
-assessment found them ready to use. The files are stored unchanged at stable,
-role-based paths.
+assessment found them ready to use. Dharma supplied the original Vidya PNG
+for [PR #29](https://github.com/breierron/kriyastack/pull/29) at Ron's request.
+The files are stored at stable, role-based paths.
 
 | Role | File | SHA-256 |
 | --- | --- | --- |
@@ -13,6 +14,7 @@ role-based paths.
 | Sutra | `sutra.png` | `C0E4E43115FE8655A0195B139274F0B2CF09FD56BED971D68C9A66D36B52EE7E` |
 | Dharma | `dharma.png` | `DF6535D9FDABEF0A1C7E8F85F578F6DE8ECDED63F1444C73E274AE3BF9270B66` |
 | Karma | `karma.png` | `C66DCE0D7CB8ABB0CB68D0EC4C58629249CB7656FFB844F99EEB7B98D5D6ABFD` |
+| Vidya | `vidya.png` | `3AC7012E01C90A5D6D1EAE2218CFEED6BDA4CAA865BE79499CE8462C07E6B18F` |
 
 Dharma created the original abstract artwork for this project. No third-party
 assets or dependencies are included. No editable source file was supplied,
