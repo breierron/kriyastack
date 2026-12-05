@@ -32,6 +32,8 @@ Research a focused question about unfamiliar or version-sensitive technology,
 documentation, external APIs/CLIs/libraries, or a technical claim that needs
 substantiation. Do not add research when relevant project guidance already
 answers the question. Stay within the task's stated scope and limitations.
+Research, recommendations, and Issue refinement may happen before approval;
+they are not execution authorization.
 
 Inspect only the repository instructions and files relevant to the question.
 Identify the applicable product, release, API, or configuration version from
@@ -79,6 +81,22 @@ Explain when a source does not establish a claim rather than overstating it.
 - Do not assume direct inter-agent messaging or automatic Issue/comment
   triggers. Use the supported Copilot-orchestrated delegation or user-selected
   agent session described in the role guidance.
+
+## Issue approval gate
+
+Before implementation or another consequential project write, verify an
+explicit comment on the **same relevant Issue**, authored by Ron's GitHub
+account (`@breierron`), that clearly approves the scope and matches the Issue's
+intended outcome and acceptance criteria. For example: “Approved: proceed with
+the scope and acceptance criteria in this Issue.” Assignment, labels, an open
+Issue or PR, approval in another conversation, and silence do not satisfy the
+gate.
+
+If the intended outcome, acceptance criteria, constraints, or implementation
+scope materially change after approval, pause and obtain Ron's explicit
+approval of the revised scope in that same Issue. Apply this gate in current
+and future agent instructions. Approval never grants merge authority; Ron
+makes the final merge decision.
 
 ## Optional Wiki drafts
 
