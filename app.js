@@ -1,36 +1,6 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "kriyaStack.activities.v1";
-
-  function emptyState() {
-    return { planned: [], completed: [] };
-  }
-
-  function loadState(storage) {
-    try {
-      var saved = storage.getItem(STORAGE_KEY);
-      if (!saved) {
-        return emptyState();
-      }
-
-      return window.KriyaWorkoutCalendar.normalizeState(JSON.parse(saved));
-    } catch (error) {
-      return emptyState();
-    }
-  }
-
-  function saveState(storage, state) {
-    storage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function createId() {
-    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-      return crypto.randomUUID();
-    }
-    return "activity-" + Date.now() + "-" + Math.random().toString(16).slice(2);
-  }
-
   function addTextItem(list, text, className) {
     var item = document.createElement("li");
     if (className) {
@@ -335,8 +305,8 @@
     );
   }
 
-  var storage = window.localStorage;
-  var state = loadState(storage);
+  var service = window.KriyaWorkoutService.create();
+  var state = service.load();
   document.querySelector("#actual-workout-date").value = todayDateKey();
 
   document.querySelector("#planned-form").addEventListener("submit", function (event) {
@@ -347,18 +317,10 @@
       return;
     }
 
-    var activity = {
-      id: createId(),
-      title: title
-    };
-    var plannedDate = window.KriyaWorkoutCalendar.dateKey(
+    state = service.addPlanned(
+      state, title,
       document.querySelector("#planned-date").value
     );
-    if (plannedDate) {
-      activity.plannedDate = plannedDate;
-    }
-    state.planned.push(activity);
-    saveState(storage, state);
     input.value = "";
     document.querySelector("#planned-date").value = "";
     render(state);
@@ -372,42 +334,10 @@
       return;
     }
 
-    var plannedReference = document.querySelector("#planned-reference");
-    var plannedActivityId = plannedReference.value || null;
-    var plannedActivityTitle = null;
-    if (plannedActivityId) {
-      var planned = state.planned.find(function (candidate) {
-        return candidate.id === plannedActivityId;
-      });
-      if (planned) {
-        plannedActivityTitle = planned.title;
-      } else {
-        plannedActivityId = null;
-      }
-    }
-    var activity = {
-      id: createId(),
-      title: title,
-      plannedActivityId: plannedActivityId,
-      plannedActivityTitle: plannedActivityTitle
-    };
-    var actualWorkoutDate = window.KriyaWorkoutCalendar.dateKey(
+    state = service.complete(
+      state, title, document.querySelector("#planned-reference").value || null,
       document.querySelector("#actual-workout-date").value
     );
-    if (actualWorkoutDate) {
-      activity.actualWorkoutDate = actualWorkoutDate;
-    }
-    if (plannedActivityId) {
-      var referencedPlan = state.planned.find(function (candidate) {
-        return candidate.id === plannedActivityId;
-      });
-      var plannedDate = referencedPlan && window.KriyaWorkoutCalendar.dateKey(referencedPlan.plannedDate);
-      if (plannedDate) {
-        activity.plannedDate = plannedDate;
-      }
-    }
-    state.completed.push(activity);
-    saveState(storage, state);
     input.value = "";
     document.querySelector("#planned-reference").value = "";
     document.querySelector("#actual-workout-date").value = todayDateKey();
@@ -435,9 +365,13 @@
     reader.onload = function () {
       var result;
       try {
-        result = window.StravaCsvImport.importActivities(String(reader.result || ""), state.completed);
+        result = service.importCsv(state, String(reader.result || ""));
       } catch (error) {
-        setImportStatus("Import failed: " + error.message, true);
+        setImportStatus(
+          (error.savingActivities ? "Import failed while saving activities: " : "Import failed: ") +
+            error.message,
+          true
+        );
         return;
       }
 
@@ -450,16 +384,7 @@
         return;
       }
 
-      var previousCompleted = state.completed;
-      state.completed = state.completed.concat(result.activities);
-      try {
-        saveState(storage, state);
-      } catch (error) {
-        state.completed = previousCompleted;
-        setImportStatus("Import failed while saving activities: " + error.message, true);
-        return;
-      }
-
+      state = result.state;
       render(state);
       setImportStatus(
         "Imported " + result.activities.length + " new runs. Skipped " +
