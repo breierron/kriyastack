@@ -12,11 +12,14 @@ function assertContains(text, expected, message) {
 }
 
 try {
+  var readme = readRepositoryFile("README.md");
   var agent = readRepositoryFile(".github\\agents\\vidya.agent.md");
   var sutra = readRepositoryFile(".github\\agents\\sutra.agent.md");
   var dharma = readRepositoryFile(".github\\agents\\dharma.agent.md");
   var karma = readRepositoryFile(".github\\agents\\karma.agent.md");
 
+  assertContains(readme, "| **Vidya**", "The README role table should include Vidya");
+  assertContains(readme, "No approved avatar.", "The README should explain that Vidya has no approved avatar");
   assertContains(agent, "name: Vidya", "The agent should use the recommended display name");
   assertContains(agent, "target: github-copilot", "The agent should target the Copilot host");
   assertContains(
