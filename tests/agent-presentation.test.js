@@ -28,13 +28,9 @@ try {
       agent + " guidance should preserve the real GitHub author");
     assert(guidance.indexOf("explicitly dated and sourced handoff snapshot only") !== -1,
       agent + " guidance should restrict activity to sourced snapshots");
-    if (agent !== "vidya") {
-      assert(guidance.indexOf('<img src="..." width="96" alt="...">') !== -1,
-        agent + " avatar guidance should use compact 96px HTML images");
-    }
+    assert(guidance.indexOf('<img src="..." width="96" alt="...">') !== -1,
+      agent + " avatar guidance should use compact 96px HTML images");
   }
-  assert(readText(".github\\agents\\vidya.agent.md").indexOf("do not use another role's avatar") !== -1,
-    "Unapproved Vidya artwork should not be implied or substituted");
 
   assert(readme.indexOf("[Agent: Dharma]") !== -1 && readme.indexOf("[Agent: Karma]") !== -1,
     "CLI example should show identity changing when the selected agent changes");

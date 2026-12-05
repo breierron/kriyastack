@@ -23,6 +23,12 @@
       "asset": "assets/avatars/karma.png",
       "alt": "Karma: four ascending colored steps linked by a rising teal path.",
       "description": "Practical and iterative, Karma implements approved work in focused, tested increments."
+    },
+    "vidya": {
+      "label": "Vidya",
+      "asset": "assets/avatars/vidya.png",
+      "alt": "Vidya: a teal magnifying glass and evidence diamonds above an open book.",
+      "description": "Vidya researches bounded technical questions and returns cited evidence and advisory analysis."
     }
   }
 }

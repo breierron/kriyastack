@@ -49,6 +49,10 @@ try {
     karma: {
       label: "Karma",
       alt: "Karma: four ascending colored steps linked by a rising teal path."
+    },
+    vidya: {
+      label: "Vidya",
+      alt: "Vidya: a teal magnifying glass and evidence diamonds above an open book."
     }
   };
   var roleKeys = [];
@@ -58,7 +62,7 @@ try {
       roleKeys.push(role);
     }
   }
-  assertEqual(roleKeys.sort().join(","), "dharma,karma,manava,sutra", "The manifest should contain exactly the four approved roles");
+  assertEqual(roleKeys.sort().join(","), "dharma,karma,manava,sutra,vidya", "The manifest should contain exactly the five roles");
 
   for (role in expectedRoles) {
     if (expectedRoles.hasOwnProperty(role)) {

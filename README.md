@@ -104,6 +104,7 @@ Vidya represents learning and evidence-based knowledge.
 | **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra captures and refines requests as bounded Issues, then routes implementation only after Ron explicitly approves the scope in that Issue's comments. Sutra keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
 | **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
 | **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
+| **Vidya**<br><img src="assets/avatars/vidya.png" width="96" alt="Vidya: a teal magnifying glass and evidence diamonds above an open book."> | The advisory technical research specialist for bounded, task-relevant questions. Vidya uses current repository context and authoritative sources to return cited evidence and uncertainty, without implementing code or making decisions. Its repository guidance is in `.github/agents/vidya.agent.md`. |
 
 - **Vidya** is the advisory technical research specialist for bounded,
   task-relevant questions. Request it through explicit Copilot-orchestrated
@@ -112,7 +113,7 @@ Vidya represents learning and evidence-based knowledge.
   exist yet. It is not part of this workflow update and has no agent
   implementation or repository guidance at this time.
 
-The approved 512×512 PNGs are kept at `assets/avatars/{manava,sutra,dharma,karma}.png`.
+The 512×512 PNGs are kept at `assets/avatars/{manava,sutra,dharma,karma,vidya}.png`.
 `assets/avatars/manifest.json` maps each role to its stable path, useful alt
 text, and concise description. See `assets/avatars/README.md` for provenance
 and reuse status; do not make duplicate artwork for future use such as #13.
