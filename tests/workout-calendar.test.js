@@ -114,19 +114,59 @@ try {
   assertEqual(calendar.moveDate("2026-03-04", "End"), "2026-03-07", "End should move to the week's last day");
   assertEqual(calendar.moveDate("2026-01-31", "PageDown"), "2026-02-28", "Month navigation should clamp to a valid date");
 
+  var workouts = [];
+  for (var workoutIndex = 1; workoutIndex <= 51; workoutIndex += 1) {
+    workouts.push({ id: "workout-" + workoutIndex });
+  }
+  var firstPage = calendar.paginateWorkouts(workouts, 1, 25);
+  assertEqual(firstPage.entries.length, 25, "The first page should contain 25 workouts");
+  assertEqual(firstPage.start, 1, "The first page should start at 1");
+  assertEqual(firstPage.end, 25, "The first page should end at 25");
+  assertEqual(firstPage.total, 51, "The page result should report the complete count");
+  assertEqual(firstPage.totalPages, 3, "The page result should report all pages");
+  var lastPage = calendar.paginateWorkouts(workouts, 3, 25);
+  assertEqual(lastPage.entries.length, 1, "The partial last page should contain its remaining workout");
+  assertEqual(lastPage.start, 51, "The partial last page should start at the remaining workout");
+  assertEqual(lastPage.end, 51, "The partial last page should end at the remaining workout");
+  assertEqual(calendar.paginateWorkouts(workouts, 99, 25).page, 3,
+    "A page beyond the dataset should clamp to the last page");
+  assertEqual(calendar.paginateWorkouts(workouts, 0, 25).page, 1,
+    "A page before the dataset should clamp to the first page");
+  var emptyPage = calendar.paginateWorkouts([], 4, 25);
+  assertEqual(emptyPage.entries.length, 0, "An empty dataset should have no page entries");
+  assertEqual(emptyPage.start, 0, "An empty dataset should report a zero start");
+  assertEqual(emptyPage.end, 0, "An empty dataset should report a zero end");
+  assertEqual(emptyPage.total, 0, "An empty dataset should report zero total");
+  assertEqual(emptyPage.totalPages, 1, "An empty dataset should retain one disabled page");
+  var updatedPage = calendar.paginateWorkouts(workouts.slice(0, 25), 3, 25);
+  assertEqual(updatedPage.page, 1, "A dataset update should clamp an invalid selected page");
+  assertEqual(updatedPage.entries.length, 25, "A clamped updated dataset should remain visible");
+  var expandedPage = calendar.paginateWorkouts(workouts.slice(0, 26), 1, 25);
+  assertEqual(expandedPage.total, 26, "An expanded dataset should report its new total");
+  assertEqual(expandedPage.totalPages, 2, "An expanded dataset should expose its new page");
+
   var tableView = { hidden: false };
   var calendarView = { hidden: true };
+  var paginationView = { hidden: false };
   var tableButton = { attributes: {}, setAttribute: function (name, value) { this.attributes[name] = value; } };
   var calendarButton = { attributes: {}, setAttribute: function (name, value) { this.attributes[name] = value; } };
-  assertEqual(calendar.setViewMode("calendar", tableView, calendarView, tableButton, calendarButton),
+  assertEqual(calendar.setViewMode(
+    "calendar", tableView, calendarView, tableButton, calendarButton, paginationView
+  ),
     "calendar", "The calendar view should activate");
   assertEqual(tableView.hidden, true, "Activating the calendar should hide the table");
   assertEqual(calendarView.hidden, false, "Activating the calendar should show the calendar");
+  assertEqual(paginationView.hidden, true,
+    "Activating the calendar should hide pagination controls");
   assertEqual(calendarButton.attributes["aria-pressed"], "true", "The active calendar control should be announced");
-  assertEqual(calendar.setViewMode("table", tableView, calendarView, tableButton, calendarButton),
+  assertEqual(calendar.setViewMode(
+    "table", tableView, calendarView, tableButton, calendarButton, paginationView
+  ),
     "table", "The table view should activate");
   assertEqual(tableView.hidden, false, "Activating the table should show the table");
   assertEqual(calendarView.hidden, true, "Activating the table should hide the calendar");
+  assertEqual(paginationView.hidden, false,
+    "Activating the table should show pagination controls");
   assertEqual(tableButton.attributes["aria-pressed"], "true", "The active table control should be announced");
 
   WScript.Echo("Workout calendar date, compatibility, keyboard, and view tests passed.");

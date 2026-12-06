@@ -178,8 +178,9 @@ and view switching.
 
 The browser app supports optional planned dates and an editable actual date
 when recording a completion. The Workouts section switches between a table and
-a native month grid; undated records remain in the table and in the calendar's
-Unscheduled workouts list. Calendar dates use local date-only values
+a native month grid; the table shows 25 workouts per page while the calendar
+and its Unscheduled workouts list remain complete. Undated records remain in
+both views. Calendar dates use local date-only values
 (`YYYY-MM-DD`), and imported Strava date text and metrics are retained.
 
 In the calendar, Tab enters at the active date cell; Left/Right move one day,
