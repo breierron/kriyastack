@@ -183,10 +183,15 @@
       ("0" + date.getDate()).slice(-2);
   }
 
-  function setViewMode(mode, tableView, calendarView, tableButton, calendarButton) {
+  function setViewMode(
+    mode, tableView, calendarView, tableButton, calendarButton, paginationView
+  ) {
     var isCalendar = mode === "calendar";
     tableView.hidden = isCalendar;
     calendarView.hidden = !isCalendar;
+    if (paginationView) {
+      paginationView.hidden = isCalendar;
+    }
     tableButton.setAttribute("aria-pressed", isCalendar ? "false" : "true");
     calendarButton.setAttribute("aria-pressed", isCalendar ? "true" : "false");
     return isCalendar ? "calendar" : "table";

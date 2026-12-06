@@ -122,6 +122,7 @@
   var calendarView = document.querySelector("#workout-calendar-view");
   var tableButton = document.querySelector("#table-view-button");
   var calendarButton = document.querySelector("#calendar-view-button");
+  var paginationView = document.querySelector(".table-pagination");
   var previousPageButton = document.querySelector("#workout-previous-page");
   var nextPageButton = document.querySelector("#workout-next-page");
   var pageStatus = document.querySelector("#workout-page-status");
@@ -313,7 +314,8 @@
       tableView,
       calendarView,
       tableButton,
-      calendarButton
+      calendarButton,
+      paginationView
     );
   }
 
