@@ -122,10 +122,15 @@
   var calendarView = document.querySelector("#workout-calendar-view");
   var tableButton = document.querySelector("#table-view-button");
   var calendarButton = document.querySelector("#calendar-view-button");
+  var previousPageButton = document.querySelector("#workout-previous-page");
+  var nextPageButton = document.querySelector("#workout-next-page");
+  var pageStatus = document.querySelector("#workout-page-status");
   var calendarHeading = document.querySelector("#calendar-month-heading");
   var calendarMonth = new Date();
   calendarMonth.setDate(1);
   var activeCalendarDate = todayDateKey();
+  var tablePage = 1;
+  var tablePageSize = 25;
 
   function renderReferenceOptions(state) {
     while (referenceSelect.options.length > 1) {
@@ -140,8 +145,15 @@
   }
 
   function renderTable(entries) {
+    var pagination = window.KriyaWorkoutCalendar.paginateWorkouts(
+      entries, tablePage, tablePageSize
+    );
+    tablePage = pagination.page;
+    pageStatus.textContent = pagination.start + "-" + pagination.end + " of " + pagination.total;
+    previousPageButton.disabled = pagination.page <= 1;
+    nextPageButton.disabled = pagination.page >= pagination.totalPages;
     tableBody.replaceChildren();
-    if (entries.length === 0) {
+    if (pagination.total === 0) {
       var emptyRow = document.createElement("tr");
       var emptyCell = document.createElement("td");
       emptyCell.colSpan = 3;
@@ -152,7 +164,7 @@
       return;
     }
 
-    entries.forEach(function (entry) {
+    pagination.entries.forEach(function (entry) {
       var row = document.createElement("tr");
       var dateCell = document.createElement("td");
       var stateCell = document.createElement("th");
@@ -402,6 +414,14 @@
   });
   calendarButton.addEventListener("click", function () {
     updateView("calendar");
+  });
+  previousPageButton.addEventListener("click", function () {
+    tablePage -= 1;
+    renderTable(window.KriyaWorkoutCalendar.collectWorkouts(state));
+  });
+  nextPageButton.addEventListener("click", function () {
+    tablePage += 1;
+    renderTable(window.KriyaWorkoutCalendar.collectWorkouts(state));
   });
   document.querySelector("#calendar-previous-month").addEventListener("click", function () {
     calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);

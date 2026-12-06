@@ -103,6 +103,34 @@
     return entries;
   }
 
+  function paginateWorkouts(entries, requestedPage, pageSize) {
+    var size = Number(pageSize);
+    if (!isFinite(size) || size < 1) {
+      size = 25;
+    }
+    size = Math.floor(size);
+
+    var total = entries.length;
+    var totalPages = total === 0 ? 1 : Math.ceil(total / size);
+    var page = Number(requestedPage);
+    if (!isFinite(page) || page < 1) {
+      page = 1;
+    }
+    page = Math.min(Math.floor(page), totalPages);
+    var startIndex = total === 0 ? 0 : (page - 1) * size;
+    var endIndex = Math.min(startIndex + size, total);
+
+    return {
+      page: page,
+      pageSize: size,
+      total: total,
+      totalPages: totalPages,
+      start: total === 0 ? 0 : startIndex + 1,
+      end: endIndex,
+      entries: entries.slice(startIndex, endIndex)
+    };
+  }
+
   function monthDays(year, month) {
     var first = new Date(year, month, 1);
     var start = new Date(year, month, 1 - first.getDay());
@@ -170,6 +198,7 @@
     importedDateKey: importedDateKey,
     workoutDateKey: workoutDateKey,
     collectWorkouts: collectWorkouts,
+    paginateWorkouts: paginateWorkouts,
     monthDays: monthDays,
     moveDate: moveDate,
     setViewMode: setViewMode
