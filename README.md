@@ -175,6 +175,8 @@ avatar mapping and PNG assets.
 Run `cscript.exe //nologo tests\workout-calendar.test.js` to validate workout
 date handling, backward compatibility, imported fields, calendar navigation,
 and view switching.
+Run `cscript.exe //nologo tests\workout-view.test.js` to validate the
+presentation boundary between the Workouts view and app orchestration.
 
 The browser app supports optional planned dates and an editable actual date
 when recording a completion. The Workouts section switches between a table and
@@ -188,6 +190,12 @@ Up/Down move one week, Home/End move to the first/last day of the week, and
 Page Up/Page Down change month. Previous month and Next month are separate
 buttons. Planned and Completed labels distinguish workout states in addition
 to the visual border treatment.
+
+The Workouts section is presentation-only code in `workout-view.js`: it owns
+table pagination, the complete calendar and unscheduled views, view controls,
+calendar keyboard behavior, and workout display formatting. `app.js` retains
+service state, forms, and import orchestration; Plan, Record, and Import remain
+in the direct-open page.
 
 Run `cscript.exe //nologo tests\agent-presentation.test.js` to validate the
 agent identity, comment, and handoff-snapshot presentation examples.
