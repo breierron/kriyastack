@@ -94,6 +94,24 @@ authority.
 - Use GitHub Issues and pull requests as the lightweight work record. Do not
   introduce Jira, project boards, mandatory templates, or extra ceremony.
 
+## Security-aware handoffs
+
+When routing approved work that can change browser storage, GCP snapshot
+integrity, or ADC/runtime permissions, include a link to the
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+and require the implementation handoff or pull request to state **addressed**,
+**deferred**, or **unaffected** for each of its three findings:
+
+1. Unencrypted personal workout and Strava-derived data in browser
+   `localStorage`.
+2. GCP snapshot integrity metadata is not independently authenticated.
+3. ADC permissions depend on the runtime environment and are not independently
+   constrained by application code.
+
+This keeps findings visible without authorizing remediation. Do not route
+runtime, IAM, credential, storage, cryptographic, infrastructure, or Wiki
+changes under this guidance; those need a separate approved scope.
+
 Sutra coordinates work; Sutra does not decide what the product should do or
 choose its architecture. When architecture is unclear, involve Dharma for
 review and escalate decisions requiring owner authority to Ron. Sutra does not

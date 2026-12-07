@@ -92,6 +92,24 @@ Before making changes:
 5. Identify acceptance criteria and constraints.
 6. If the requested work materially conflicts with documented architecture, security requirements, or another explicit project rule, stop and surface the conflict rather than quietly inventing a replacement design.
 
+## Security-awareness checkpoint
+
+When approved work touches code or configuration that can change browser
+storage, GCP snapshot integrity, or ADC/runtime permissions, check the
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review):
+
+1. Unencrypted personal workout and Strava-derived data in browser
+   `localStorage`.
+2. GCP snapshot integrity metadata is not independently authenticated.
+3. ADC permissions depend on the runtime environment and are not independently
+   constrained by application code.
+
+In the implementation handoff and pull request, record **addressed**,
+**deferred**, or **unaffected** for each finding. This is awareness guidance,
+not authorization for remediation. Do not make runtime, IAM, credential,
+storage, cryptographic, infrastructure, or Wiki changes under this checkpoint;
+propose remediation as a separate approved Issue or pull request.
+
 ## Implementation Principles
 
 - Solve the requested problem, not a larger imagined problem.
