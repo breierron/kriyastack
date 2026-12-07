@@ -203,6 +203,8 @@ Run `cscript.exe //nologo tests\agent-presentation.test.js` to validate the
 agent identity, comment, and handoff-snapshot presentation examples.
 Run `cscript.exe //nologo tests\approval-gate.test.js` to validate the Issue
 approval gate across repository and agent guidance.
+Run `cscript.exe //nologo tests\skills.test.js` to validate repository-discovered
+Copilot skill structure and lifecycle guidance.
 
 ## Personal GCP persistence prototype
 

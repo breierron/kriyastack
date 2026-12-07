@@ -27,6 +27,12 @@ or they are documented as repository decisions.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.
+- When Dharma authors a GitHub comment or an authored document section, begin it
+  with the approved Dharma avatar and bold name, using the exact asset and alt
+  text from `assets/avatars/manifest.json`:
+  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis."> **Dharma**`.
+  GitHub still shows the authenticated account as author; this identifies the
+  project role and does not imply an independent identity or authority.
 
 ## Role and authority
 

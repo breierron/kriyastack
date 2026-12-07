@@ -1,0 +1,113 @@
+var fso = new ActiveXObject("Scripting.FileSystemObject");
+var repositoryRoot = fso.GetParentFolderName(fso.GetParentFolderName(WScript.ScriptFullName));
+
+function read(relativePath) {
+  return fso.OpenTextFile(fso.BuildPath(repositoryRoot, relativePath), 1).ReadAll()
+    .replace(/\s+/g, " ");
+}
+
+function readRaw(relativePath) {
+  return fso.OpenTextFile(fso.BuildPath(repositoryRoot, relativePath), 1).ReadAll();
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+
+function assertContains(text, expected, message) {
+  assert(text.indexOf(expected) >= 0, message + " (missing: " + expected + ")");
+}
+
+function manifestRole(manifestText, role) {
+  var roleMatch = new RegExp(
+    '"' + role + '"\\s*:\\s*\\{([\\s\\S]*?)\\n\\s*\\}', "i"
+  ).exec(manifestText);
+  if (!roleMatch) {
+    throw new Error("Missing role in avatar manifest: " + role);
+  }
+  function value(name) {
+    var match = new RegExp('"' + name + '"\\s*:\\s*"([^"]+)"', "i").exec(roleMatch[1]);
+    if (!match) {
+      throw new Error("Missing " + name + " for avatar role: " + role);
+    }
+    return match[1];
+  }
+  return { label: value("label"), asset: value("asset"), alt: value("alt") };
+}
+
+try {
+  var skills = [
+    "github-issue-lifecycle",
+    "github-pull-request-lifecycle"
+  ];
+  var requiredText = [
+    "README",
+    "role-specific",
+    "same",
+    "@breierron",
+    "acceptance criteria",
+    "Closes #<number>",
+    "Dharma",
+    "Ron",
+    "merge authority",
+    "automatic Issue or pull-request monitoring"
+  ];
+  var index;
+  var text;
+  var manifestText = readRaw("assets\\avatars\\manifest.json");
+  var roleFiles = ["sutra", "dharma", "karma", "vidya"];
+  var roleIndex;
+  var role;
+  var roleText;
+
+  for (index = 0; index < skills.length; index += 1) {
+    text = read(".github\\skills\\" + skills[index] + "\\SKILL.md");
+    assert(text.indexOf("---") === 0, skills[index] + " should have frontmatter");
+    assertContains(text, "name: " + skills[index], skills[index] + " should declare its name");
+    assertContains(text, "description:", skills[index] + " should declare a description");
+    for (var requiredIndex = 0; requiredIndex < requiredText.length; requiredIndex += 1) {
+      assertContains(text, requiredText[requiredIndex],
+        skills[index] + " should preserve lifecycle guidance");
+    }
+    assert(text.indexOf("automatic monitoring") < 0,
+      skills[index] + " should not imply automatic monitoring");
+    if (skills[index] === "github-pull-request-lifecycle") {
+      assertContains(text, "three",
+        "The pull-request skill should document the review-cycle limit");
+    }
+    assert(text.indexOf("skill invocation authorizes") >= 0 ||
+      text.indexOf("skill does not create") >= 0,
+      skills[index] + " should not create an authority layer");
+    assertContains(text, "Agent attribution",
+      skills[index] + " should define agent attribution");
+    assertContains(text, "authenticated GitHub account",
+      skills[index] + " should distinguish account and role");
+    assertContains(text, "assets/avatars/manifest.json",
+      skills[index] + " should require manifest avatar metadata");
+  }
+
+  for (roleIndex = 0; roleIndex < roleFiles.length; roleIndex += 1) {
+    role = roleFiles[roleIndex];
+    roleText = read(".github\\agents\\" + role + ".agent.md");
+    var manifestRoleData = manifestRole(manifestText, role);
+    assertContains(roleText, "authored document section",
+      role + " should define document attribution");
+    assertContains(roleText, "**" + manifestRoleData.label + "**",
+      role + " should use its bold approved label");
+    assertContains(roleText, manifestRoleData.asset,
+      role + " should use its approved avatar asset");
+    assertContains(roleText, 'alt="' + manifestRoleData.alt + '"',
+      role + " should use the exact approved avatar alt text");
+    assertContains(roleText, "authenticated account",
+      role + " should distinguish account and role");
+    assertContains(roleText, "independent identity or authority",
+      role + " should not imply independent identity or authority");
+  }
+
+  WScript.Echo("Copilot skill discovery and lifecycle guidance tests passed.");
+} catch (error) {
+  WScript.Echo("Copilot skill discovery and lifecycle guidance tests failed: " + error.message);
+  WScript.Quit(1);
+}
