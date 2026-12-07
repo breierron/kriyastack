@@ -107,7 +107,8 @@
       completedActivityText(entry.record) : String(entry.record.title || "Untitled workout");
   }
 
-  function create() {
+  function create(options) {
+    options = options || {};
     var tableBody = document.querySelector("#workout-table-body");
     var calendarGrid = document.querySelector("#workout-calendar-grid");
     var unscheduledList = document.querySelector("#unscheduled-workout-list");
@@ -140,7 +141,7 @@
       if (pagination.total === 0) {
         var emptyRow = document.createElement("tr");
         var emptyCell = document.createElement("td");
-        emptyCell.colSpan = 3;
+        emptyCell.colSpan = 4;
         emptyCell.className = "empty";
         emptyCell.textContent = "No workouts yet.";
         emptyRow.appendChild(emptyCell);
@@ -153,14 +154,32 @@
         var dateCell = document.createElement("td");
         var stateCell = document.createElement("th");
         var workoutCell = document.createElement("td");
+        var actionsCell = document.createElement("td");
+        var editButton = document.createElement("button");
+        var deleteButton = document.createElement("button");
         dateCell.textContent = entry.dateKey || "Unscheduled";
         stateCell.scope = "row";
         stateCell.className = entry.kind === "planned" ? "planned-state" : "completed-state";
         stateCell.textContent = entry.kind === "planned" ? "Planned" : "Completed";
         workoutCell.textContent = workoutText(entry);
+        editButton.type = "button";
+        editButton.className = "edit-workout";
+        editButton.textContent = "Edit";
+        editButton.setAttribute("aria-label", "Edit " + workoutTitle(entry));
+        editButton.setAttribute("data-workout-kind", entry.kind);
+        editButton.setAttribute("data-workout-id", entry.record.id);
+        deleteButton.type = "button";
+        deleteButton.className = "delete-workout";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", "Delete " + workoutTitle(entry));
+        deleteButton.setAttribute("data-workout-kind", entry.kind);
+        deleteButton.setAttribute("data-workout-id", entry.record.id);
+        actionsCell.appendChild(editButton);
+        actionsCell.appendChild(deleteButton);
         row.appendChild(dateCell);
         row.appendChild(stateCell);
         row.appendChild(workoutCell);
+        row.appendChild(actionsCell);
         tableBody.appendChild(row);
       });
     }
@@ -299,6 +318,15 @@
       renderCalendar(allEntries, focusDate);
       renderUnscheduled(allEntries);
     }
+
+    tableBody.addEventListener("click", function (event) {
+      var button = event.target;
+      var kind = button.getAttribute("data-workout-kind");
+      var id = button.getAttribute("data-workout-id");
+      if (kind && id && typeof options.onAction === "function") {
+        options.onAction(button.className, kind, id);
+      }
+    });
 
     tableButton.addEventListener("click", function () {
       updateView("table");
