@@ -2,6 +2,10 @@
 
 <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**
 
+**Status:** Dated checkpoint; not a monitoring system
+**Issue:** [#50](https://github.com/breierron/kriyastack/issues/50)
+**Provenance:** Repository record of the separately published Wiki checkpoint
+
 ## Scope
 
 This change adds a lightweight checkpoint to the Wiki's
