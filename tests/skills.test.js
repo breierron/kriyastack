@@ -76,6 +76,26 @@ try {
     if (skills[index] === "github-pull-request-lifecycle") {
       assertContains(text, "three",
         "The pull-request skill should document the review-cycle limit");
+      var handoffTerms = [
+        "Optional implementation handoff/evidence checklist",
+        "Issue and approved scope",
+        "same-Issue Ron approval verified",
+        "validation performed and limitations",
+        "applicable security status",
+        "current commit and pull request",
+        "Dharma's conclusion",
+        "Ron's remaining decision",
+        "Verification before authority",
+        "current repository, Wiki, Issue, and pull-request facts",
+        "recommendations are advisory",
+        "memory or Chronicle output",
+        "approved decisions require an explicit current approval record",
+        "Neither memory nor Chronicle output authorizes"
+      ];
+      for (var handoffIndex = 0; handoffIndex < handoffTerms.length; handoffIndex += 1) {
+        assertContains(text, handoffTerms[handoffIndex],
+          "The pull-request skill should define optional evidence guidance");
+      }
     }
     assert(text.indexOf("skill invocation authorizes") >= 0 ||
       text.indexOf("skill does not create") >= 0,

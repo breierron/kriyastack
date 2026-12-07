@@ -40,6 +40,38 @@ Run the relevant automated tests and available lint, static-analysis, and
 build checks. Report unavailable checks honestly; do not weaken validation to
 make a pull request pass.
 
+### Optional implementation handoff/evidence checklist
+
+When useful, an implementation handoff or pull-request description may briefly
+record:
+
+- Issue and approved scope;
+- same-Issue Ron approval verified;
+- validation performed and limitations;
+- applicable security status for each finding;
+- current commit and pull request;
+- Dharma's conclusion; and
+- Ron's remaining decision.
+
+This checklist is optional, advisory, and adaptable. It is not a mandatory
+template, approval mechanism, or substitute for the current project records.
+
+### Verification before authority
+
+Before relying on a statement, distinguish its source and authority:
+
+- current repository, Wiki, Issue, and pull-request facts must be verified
+  against those current records;
+- recommendations are advisory options, not decisions;
+- memory or Chronicle output may be an optional evidence aid, but is advisory
+  only and must be checked against current repository, Wiki, Issue, and
+  pull-request records; and
+- approved decisions require an explicit current approval record, such as
+  Ron's same-Issue approval, and are the only basis for authorized scope.
+
+Neither memory nor Chronicle output authorizes implementation, publication,
+approval, or merging.
+
 For code or configuration that can change browser storage, GCP snapshot
 integrity, or ADC/runtime permissions, link the
 [Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
