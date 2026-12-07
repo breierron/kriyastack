@@ -40,7 +40,8 @@ function manifestRole(manifestText, role) {
 try {
   var skills = [
     "github-issue-lifecycle",
-    "github-pull-request-lifecycle"
+    "github-pull-request-lifecycle",
+    "flow-review-standup"
   ];
   var requiredText = [
     "README",
@@ -67,9 +68,12 @@ try {
     assert(text.indexOf("---") === 0, skills[index] + " should have frontmatter");
     assertContains(text, "name: " + skills[index], skills[index] + " should declare its name");
     assertContains(text, "description:", skills[index] + " should declare a description");
-    for (var requiredIndex = 0; requiredIndex < requiredText.length; requiredIndex += 1) {
-      assertContains(text, requiredText[requiredIndex],
-        skills[index] + " should preserve lifecycle guidance");
+    if (skills[index] === "github-issue-lifecycle" ||
+        skills[index] === "github-pull-request-lifecycle") {
+      for (var requiredIndex = 0; requiredIndex < requiredText.length; requiredIndex += 1) {
+        assertContains(text, requiredText[requiredIndex],
+          skills[index] + " should preserve lifecycle guidance");
+      }
     }
     assert(text.indexOf("automatic monitoring") < 0,
       skills[index] + " should not imply automatic monitoring");
@@ -98,7 +102,9 @@ try {
       }
     }
     assert(text.indexOf("skill invocation authorizes") >= 0 ||
-      text.indexOf("skill does not create") >= 0,
+      text.indexOf("skill does not create") >= 0 ||
+      text.indexOf("do not create a second") >= 0 ||
+      text.indexOf("do not create a separate") >= 0,
       skills[index] + " should not create an authority layer");
     assertContains(text, "Agent attribution",
       skills[index] + " should define agent attribution");
@@ -106,6 +112,29 @@ try {
       skills[index] + " should link the canonical attribution guidance");
     assertContains(text, "assets/avatars/manifest.json",
       skills[index] + " should require manifest avatar metadata");
+    if (skills[index] === "flow-review-standup") {
+      var flowTerms = [
+        "read-only",
+        "Snapshot:",
+        "Active:",
+        "Last-known:",
+        "Blocked:",
+        "Aging:",
+        "Unknown:",
+        "Next pull:",
+        "Ron decision needed:",
+        "source's timestamp",
+        "not a scheduled",
+        "Do not infer a state transition",
+        "Judgment notes",
+        "No Issue, PR, label, comment, dependency",
+        "unaffected"
+      ];
+      for (var flowIndex = 0; flowIndex < flowTerms.length; flowIndex += 1) {
+        assertContains(text, flowTerms[flowIndex],
+          "The flow-review skill should preserve bounded evidence guidance");
+      }
+    }
   }
 
   for (roleIndex = 0; roleIndex < roleFiles.length; roleIndex += 1) {
