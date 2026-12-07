@@ -67,11 +67,19 @@
   }
 
   function create(storage) {
-    var adapter = localStorageAdapter(storage || root.localStorage);
+    var options = storage && storage.mode ? storage : { mode: "local", storage: storage };
+    var mode = options.mode || "local";
+    if (mode !== "local" && mode !== "gcp") {
+      throw new Error("Persistence mode must be local or gcp.");
+    }
+    var adapter = mode === "local" ? localStorageAdapter(options.storage || root.localStorage) :
+      options.adapter;
+    if (!adapter || typeof adapter.load !== "function" || typeof adapter.save !== "function") {
+      throw new Error("GCP mode requires an explicit persistence adapter.");
+    }
 
     function save(state) {
-      adapter.save(state);
-      return state;
+      return adapter.save(state);
     }
 
     return {
