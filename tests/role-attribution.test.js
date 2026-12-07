@@ -48,11 +48,15 @@ try {
     guidance = read(references[index]).replace(/\s+/g, " ");
     assert(guidance.indexOf("role-attribution.md") !== -1,
       references[index] + " should link the canonical attribution guidance");
-    assert(guidance.indexOf("authenticated") !== -1 &&
-      guidance.indexOf("account") !== -1,
-      references[index] + " should preserve authenticated-account attribution");
-    assert(guidance.indexOf("formal GitHub review event") !== -1,
-      references[index] + " should preserve the formal-review limitation");
+    if (references[index].indexOf(".github\\skills\\") !== -1) {
+      assert(guidance.indexOf("not a formal GitHub review event") === -1 &&
+        guidance.indexOf("independent account, identity, authority") === -1,
+        references[index] + " should not duplicate canonical attribution rules");
+    } else {
+      assert(guidance.indexOf("exact alt text") !== -1 &&
+        guidance.indexOf("GitHub-supported HTML") !== -1,
+        references[index] + " should preserve local avatar presentation guidance");
+    }
   }
 
   WScript.Echo("Canonical role-attribution and formal-review guidance tests passed.");

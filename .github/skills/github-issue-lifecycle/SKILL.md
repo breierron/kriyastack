@@ -13,21 +13,14 @@ layer.
 ## Agent attribution
 
 The canonical role-attribution and formal-review limitations are in
-[`docs/role-attribution.md`](../../../docs/role-attribution.md). The authenticated
-GitHub account remains the author shown by GitHub; role labels and avatars do
-not create a separate account, identity, authority, or approval mechanism. A
-labelled comment is attributed project-role content, not a formal GitHub
-review event.
+[`docs/role-attribution.md`](../../../docs/role-attribution.md). Follow it for
+the shared account, identity, authority, and formal-review distinctions.
 
 When an agent authors a GitHub comment or an authored document section, begin
 it with the responsible agent's approved avatar and bold name. Use the exact
 avatar and alt text from `assets/avatars/manifest.json`, for example:
 
 `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**`
-
-The authenticated GitHub account remains the author shown by GitHub. The
-avatar and name identify the project role only; they do not imply an
-independent account, identity, authority, or approval.
 
 ## Capture and refine
 
