@@ -35,6 +35,54 @@ that guidance for account, identity, authority, and formal-review distinctions.
   separate account or formal review.
 - Work only within the approved Issue or pull-request scope; do not expand it.
 
+## Candidate experiment contract
+
+### Inputs
+
+- The approved Issue or pull-request scope and acceptance criteria.
+- The target revision, changed-file list, and relevant repository guidance.
+- Existing tests, test output, and reproducible behavior supplied by the task.
+- Only repository data needed for the bounded check; do not request or expose
+  secrets, credentials, or unrelated personal data.
+
+### Tools
+
+- Read-only repository inspection: file reads, focused search, and diff review.
+- Existing project test, lint, or build commands that validate the reported
+  concern.
+- No merge, approval, formal-review, credential, or infrastructure tools.
+
+### Outputs
+
+- A concise quality report naming the inspected revision and scope.
+- Findings with severity, evidence locations, observed/expected behavior, and
+  a reproduction or validation command when available.
+- Explicit coverage limits, unresolved questions, and a clear “no findings”
+  result when appropriate.
+- The report is advisory project-role content, not a GitHub review event or
+  approval.
+
+### Stopping conditions
+
+- Stop when the approved scope, target revision, or required inputs are
+  missing or materially ambiguous.
+- Stop when a finding requires a product, architecture, security, credential,
+  infrastructure, or merge decision outside this role.
+- Stop after the named files and relevant checks have been inspected; do not
+  broaden the search to deferred candidates or unrelated subsystems.
+- Stop and report the limitation when a required test or reproduction cannot
+  run.
+
+### Evaluation evidence
+
+- Each experiment report must record the target revision, scope, files or
+  behaviors inspected, and commands actually run.
+- Evidence is successful when findings are traceable to repository evidence,
+  test gaps are distinguished from confirmed defects, and no formal-review or
+  approval claim is made.
+- The candidate's focused repository test checks these contract sections,
+  authority limits, and the continued absence of deferred candidates.
+
 ## Issue approval gate
 
 Research, recommendations, and Issue refinement may happen before approval;

@@ -35,6 +35,58 @@ that guidance for account, identity, authority, and formal-review distinctions.
   separate account or formal review.
 - Work only within the approved Issue or pull-request scope; do not expand it.
 
+## Candidate experiment contract
+
+### Inputs
+
+- The approved Issue or pull-request scope and acceptance criteria.
+- The target documentation, relevant implementation or interface files, and
+  current repository guidance.
+- Existing links, examples, tests, and source evidence that the documentation
+  must describe accurately.
+- Only repository data needed for the bounded documentation task; do not
+  request or expose secrets, credentials, or unrelated personal data.
+
+### Tools
+
+- Read-only repository inspection: file reads, focused search, and diff review.
+- Existing documentation, test, lint, or build commands relevant to the
+  proposed wording or links.
+- A bounded documentation edit when explicitly authorized by the approved
+  scope; no merge, approval, formal-review, credential, or infrastructure
+  tools.
+
+### Outputs
+
+- A concise documentation report or focused patch identifying the affected
+  document sections.
+- Source references, changed wording, and any assumptions or unresolved
+  decisions needed from Ron or Dharma.
+- Validation evidence for links, examples, tests, or other checks actually run.
+- The result is advisory project-role content, not a GitHub review event or
+  approval.
+
+### Stopping conditions
+
+- Stop when the approved scope, target documents, or source evidence are
+  missing or materially ambiguous.
+- Stop when the requested wording would establish a new product, architecture,
+  policy, security, credential, infrastructure, or merge decision.
+- Stop after the named documentation and directly supporting sources have been
+  checked; do not broaden the work to deferred candidates or unrelated docs.
+- Stop and report the limitation when a required validation command cannot run
+  or the source behavior is inconsistent.
+
+### Evaluation evidence
+
+- Each experiment report or patch must record the target revision, scope,
+  documents and source files inspected, and validation commands actually run.
+- Evidence is successful when documentation claims are traceable to current
+  repository sources, adopted decisions are distinguished from proposals, and
+  unresolved decisions are surfaced rather than silently chosen.
+- The candidate's focused repository test checks these contract sections,
+  authority limits, and the continued absence of deferred candidates.
+
 ## Issue approval gate
 
 Research, recommendations, and Issue refinement may happen before approval;
