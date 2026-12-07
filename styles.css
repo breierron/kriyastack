@@ -15,6 +15,37 @@ main {
   padding: 2rem 1rem;
 }
 
+.primary-navigation ul,
+.primary-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.primary-navigation a {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  color: #175cd3;
+  border-radius: 4px;
+}
+
+.primary-navigation a[aria-current="page"] {
+  color: #ffffff;
+  background: #175cd3;
+}
+
+.app-status {
+  min-height: 1.5em;
+  margin: 1rem 0 0;
+}
+
+.app-status.error {
+  color: #b42318;
+}
+
 section {
   margin-top: 2rem;
   padding: 1.25rem;
@@ -34,6 +65,10 @@ select,
 button {
   min-height: 2.25rem;
   font: inherit;
+}
+
+td button + button {
+  margin-left: 0.5rem;
 }
 
 input,

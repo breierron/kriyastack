@@ -10,7 +10,17 @@
     <main>
       <h1>Kriya Stack</h1>
 
-      <section aria-labelledby="planned-heading">
+      <nav aria-label="Primary">
+        <ul class="primary-navigation">
+          <li><a href="#plan" data-page-link="plan">Plan</a></li>
+          <li><a href="#record" data-page-link="record">Record</a></li>
+          <li><a href="#workouts" data-page-link="workouts">Workouts</a></li>
+          <li><a href="#import" data-page-link="import">Import</a></li>
+        </ul>
+      </nav>
+      <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
+
+      <section id="plan" data-page aria-labelledby="planned-heading">
         <h2 id="planned-heading">Planned activities</h2>
         <form id="planned-form">
           <label for="planned-title">Activity title</label>
@@ -21,7 +31,7 @@
         </form>
       </section>
 
-      <section aria-labelledby="completed-heading">
+      <section id="record" data-page aria-labelledby="completed-heading">
         <h2 id="completed-heading">Completed activities</h2>
         <form id="completed-form">
           <label for="completed-title">Activity title</label>
@@ -39,7 +49,7 @@
         </form>
       </section>
 
-      <section aria-labelledby="workouts-heading">
+      <section id="workouts" data-page aria-labelledby="workouts-heading">
         <h2 id="workouts-heading">Workouts</h2>
         <div class="view-controls" role="group" aria-label="Workout view">
           <button id="table-view-button" type="button" aria-pressed="true">Table view</button>
@@ -54,6 +64,7 @@
                 <th scope="col">Date</th>
                 <th scope="col">State</th>
                 <th scope="col">Workout and details</th>
+                <th scope="col">Actions</th>
               </tr>
             </thead>
             <tbody id="workout-table-body"></tbody>
@@ -82,9 +93,22 @@
             <ul id="unscheduled-workout-list"></ul>
           </section>
         </div>
+        <section id="edit-workout-panel" aria-labelledby="edit-workout-heading" hidden>
+          <h3 id="edit-workout-heading">Edit workout</h3>
+          <form id="edit-workout-form">
+            <input id="edit-workout-kind" type="hidden">
+            <input id="edit-workout-id" type="hidden">
+            <label for="edit-workout-title">Activity title</label>
+            <input id="edit-workout-title" name="title" required maxlength="120">
+            <label for="edit-workout-date">Workout date</label>
+            <input id="edit-workout-date" name="date" type="date">
+            <button type="submit">Save changes</button>
+            <button id="cancel-edit-workout" type="button">Cancel</button>
+          </form>
+        </section>
       </section>
 
-      <section aria-labelledby="strava-import-heading">
+      <section id="import" data-page aria-labelledby="strava-import-heading">
         <h2 id="strava-import-heading">Import Strava activities</h2>
         <p class="import-help">
           Choose activities.csv from your downloaded and unzipped Strava export.
@@ -97,6 +121,12 @@
           <button type="submit">Import runs</button>
           <p id="strava-import-status" class="import-status" role="status" aria-live="polite"></p>
         </form>
+      </section>
+
+      <section aria-labelledby="development-heading" class="development-actions">
+        <h2 id="development-heading">Development actions</h2>
+        <p>These actions are for local test data only.</p>
+        <button id="delete-all-test-data" type="button">Delete all test data</button>
       </section>
     </main>
 

@@ -177,6 +177,8 @@ date handling, backward compatibility, imported fields, calendar navigation,
 and view switching.
 Run `cscript.exe //nologo tests\workout-view.test.js` to validate the
 presentation boundary between the Workouts view and app orchestration.
+Run `cscript.exe //nologo tests\frontend-crud.test.js` to validate common
+navigation, accessible page visibility, and local workout CRUD wiring.
 
 The browser app supports optional planned dates and an editable actual date
 when recording a completion. The Workouts section switches between a table and

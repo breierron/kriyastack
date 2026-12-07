@@ -41,6 +41,31 @@
     return next;
   }
 
+  function withUpdatedActivity(state, collection, id, changes) {
+    var activities = state[collection].map(function (activity) {
+      if (activity.id !== id) {
+        return activity;
+      }
+      var updated = {};
+      for (var key in activity) {
+        if (Object.prototype.hasOwnProperty.call(activity, key)) {
+          updated[key] = activity[key];
+        }
+      }
+      for (var changeKey in changes) {
+        if (Object.prototype.hasOwnProperty.call(changes, changeKey)) {
+          if (changes[changeKey] === undefined) {
+            delete updated[changeKey];
+          } else {
+            updated[changeKey] = changes[changeKey];
+          }
+        }
+      }
+      return updated;
+    });
+    return withActivities(state, collection, activities);
+  }
+
   function create(storage) {
     var adapter = localStorageAdapter(storage || root.localStorage);
 
@@ -83,6 +108,38 @@
           activity.plannedDate = plannedDate;
         }
         return save(withActivities(state, "completed", state.completed.concat([activity])));
+      },
+      update: function (state, kind, id, changes) {
+        var collection = kind === "planned" ? "planned" : "completed";
+        var normalized = {};
+        if (Object.prototype.hasOwnProperty.call(changes, "title")) {
+          normalized.title = String(changes.title).trim();
+        }
+        if (collection === "planned" &&
+            Object.prototype.hasOwnProperty.call(changes, "plannedDate")) {
+          normalized.plannedDate = root.KriyaWorkoutCalendar.dateKey(changes.plannedDate);
+        }
+        if (collection === "completed" &&
+            Object.prototype.hasOwnProperty.call(changes, "actualWorkoutDate")) {
+          normalized.actualWorkoutDate =
+            root.KriyaWorkoutCalendar.dateKey(changes.actualWorkoutDate);
+        }
+        return save(withUpdatedActivity(state, collection, id, normalized));
+      },
+      remove: function (state, kind, id) {
+        var collection = kind === "planned" ? "planned" : "completed";
+        return save(withActivities(
+          state,
+          collection,
+          state[collection].filter(function (activity) {
+            return activity.id !== id;
+          })
+        ));
+      },
+      deleteAllTestData: function (state) {
+        return save(withActivities(
+          withActivities(state, "planned", []), "completed", []
+        ));
       },
       importCsv: function (state, text) {
         var result = root.StravaCsvImport.importActivities(text, state.completed);

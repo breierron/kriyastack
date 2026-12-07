@@ -106,6 +106,43 @@
     service.save(reloaded);
     equal(service.load().completed.length, 5, "Explicit save round-trips the state");
 
+    var crudStored = JSON.stringify({
+      planned: [{ id: "plan-edit", title: "Plan", plannedDate: "2026-04-01", note: "keep" },
+        { id: "plan-keep", title: "Keep plan" }],
+      completed: [{ id: "done-edit", title: "Imported run", actualWorkoutDate: "2026-04-02",
+        stravaActivityId: "strava-1", distance: "5", importedField: true },
+        { id: "done-keep", title: "Keep completion" }],
+      otherData: { retained: true }
+    });
+    var crudService = window.KriyaWorkoutService.create({
+      getItem: function () { return crudStored; },
+      setItem: function (name, value) { crudStored = value; }
+    });
+    var crudState = crudService.load();
+    crudState = crudService.update(crudState, "planned", "plan-edit", {
+      title: "Edited plan", plannedDate: "2026-04-03"
+    });
+    equal(crudState.planned[0].id, "plan-edit", "Editing preserves planned IDs");
+    equal(crudState.planned[0].plannedDate, "2026-04-03", "Editing changes planned dates");
+    equal(crudState.planned[0].note, "keep", "Editing preserves unrelated planned fields");
+    crudState = crudService.update(crudState, "completed", "done-edit", {
+      title: "Edited run", actualWorkoutDate: "2026-04-04"
+    });
+    equal(crudState.completed[0].stravaActivityId, "strava-1",
+      "Editing preserves imported IDs");
+    equal(crudState.completed[0].distance, "5",
+      "Editing preserves imported metrics");
+    crudState = crudService.remove(crudState, "planned", "plan-edit");
+    equal(crudState.planned.length, 1, "Single deletion removes one planned record");
+    equal(crudState.planned[0].id, "plan-keep", "Single deletion preserves other records");
+    equal(crudService.load().completed[0].title, "Edited run",
+      "Edits survive reload through the service");
+    crudState = crudService.deleteAllTestData(crudState);
+    equal(crudState.planned.length, 0, "Delete all test data clears plans");
+    equal(crudState.completed.length, 0, "Delete all test data clears completions");
+    assert(crudService.load().otherData.retained,
+      "Delete all test data preserves unrelated local state");
+
     var snapshot = stored;
     failWrite = true;
     try {
