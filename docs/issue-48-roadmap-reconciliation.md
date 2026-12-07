@@ -2,10 +2,10 @@
 
 <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**
 
-**Reconciled:** 2026-12-07  
+**Reconciled:** 2026-12-07T21:22:00Z
 **Issue:** [#48](https://github.com/breierron/kriyastack/issues/48)  
 **Source of truth:** GitHub Issues, pull requests, repository state, and the
-complete Wiki read on 2026-12-07.  
+complete Wiki read at the snapshot timestamp above.
 **Published roadmap:** [Kriya Stack Completion Roadmap](https://github.com/breierron/kriyastack/wiki/Kriya-Stack-Completion-Roadmap)
 
 This record accompanies the Wiki reconciliation. It is documentation evidence,
@@ -44,22 +44,22 @@ At the snapshot date, the open Issues are:
 - **#57** — Validate the extracted application against the plugin contract.
 - **#58** — Remove migrated application code; destructive and separately gated.
 - **#59** — Reconcile application Issues after extraction.
-- **#60** — Define the future persistence implementation scope.
 
 ### Closed Issues
 
 The closed Issues are **#4, #5, #7, #9, #10, #12, #13, #14, #15, #16,
 #17, #18, #19, #20, #21, #27, #31, #32, #35, #37, #39, #41, #42, #45, #46,
-and #61**. Their titles and closure evidence remain in GitHub; #20 is
-historical architecture context and #61 published the transition roadmap.
+#60, and #61**. Their titles and closure evidence remain in GitHub; #5 is
+closed tracking work, #20 is historical architecture context, #60 records
+future persistence scope, and #61 published the transition roadmap.
 
 ### Pull requests
 
-All currently listed pull requests are merged: **#6, #8, #11, #22, #23, #24,
-#25, #26, #28, #29, #30, #33, #34, #36, #38, #43, #44, and #47**. There are
-no open pull requests in the snapshot. The application and workflow changes
-listed by the prior roadmap are therefore reflected in merged GitHub history,
-not pending work.
+At the exact snapshot timestamp, the listed pull requests were all merged:
+**#6, #8, #11, #22, #23, #24, #25, #26, #28, #29, #30, #33, #34, #36, #38,
+#43, #44, and #47**. PR **#62** was opened at 2026-12-07T21:23:07Z and PR
+**#63** at 2026-12-07T21:23:23Z, both after this snapshot. They are later
+workflow activity, not omissions from the reconciled inventory.
 
 ## Dependencies and next actions
 
@@ -73,8 +73,8 @@ flowchart TD
   C --> E["#57 extracted-app validation"]
   D --> E
   E --> F["#58 destructive removal<br/>separate approval"]
-  F --> G["#59 application-Issue reconciliation"]
-  G --> H["#60 future persistence scope"]
+  F -->   G["#59 application-Issue reconciliation"]
+  G -. historical planning context .-> H["#60 closed persistence scope"]
   I["#40 import diagnosis"] -. independent evidence .-> G
   Q["#5 QA gap"] -. future decision .-> R
 ```
@@ -82,9 +82,11 @@ flowchart TD
 The immediate next action is to review the separate workflow/documentation
 Issues **#49-#52** without treating this PR as authorization for them. The
 repository-boundary sequence remains **#53 → #54 → (#55 and #56) → #57 →
-#58 → #59 → #60**. Issue #40 may gather diagnostic evidence independently but
-is not ready for a fix. Issue #5 remains a visible future decision and does
-not authorize a QA role.
+#58 → #59**. Issue #60 is closed planning context; any persistence
+implementation still requires a new, separately approved Issue in the owning
+repository. Issue #40 may gather diagnostic evidence independently but is not
+ready for a fix. Issue #5 is closed; any future QA work requires a new Issue
+with its own explicit approval.
 
 Issue #50 is intentionally not implemented in this change. Its freshness
 checkpoint must remain a separate approved scope, even though #48 records this
@@ -92,7 +94,8 @@ snapshot date and source.
 
 ## Limitations
 
-- GitHub state is a dated snapshot and can change after publication.
+- GitHub state is the exact 2026-12-07T21:22:00Z snapshot; PRs #62 and #63
+  were created afterward and are explained above.
 - The Wiki is not a pull-request branch; this repository PR records the
   evidence while the approved roadmap page is published in the Wiki.
 - No application, agent, workflow, or security-remediation files were changed.
