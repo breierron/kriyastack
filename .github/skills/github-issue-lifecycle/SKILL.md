@@ -53,6 +53,25 @@ work only; it never grants merge authority.
 - Validate the acceptance criteria with relevant tests, lint, or build checks.
 - Keep follow-up work in a new Issue rather than silently expanding scope.
 
+## Security-awareness checkpoint
+
+When an approved implementation or handoff touches code or configuration that
+can change browser storage, GCP snapshot integrity, or ADC/runtime
+permissions, check the three findings summarized in the
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review):
+
+1. Unencrypted personal workout and Strava-derived data in browser
+   `localStorage`.
+2. GCP snapshot integrity metadata that is not independently authenticated.
+3. ADC permissions that depend on the runtime environment and are not
+   independently constrained by application code.
+
+The implementation handoff or pull request must record **addressed**,
+**deferred**, or **unaffected** for each finding. This checkpoint is
+awareness guidance only; it does not authorize remediation or runtime, IAM,
+credential, storage, cryptographic, infrastructure, or Wiki changes. Any
+remediation proposal needs a separate approved Issue or pull request.
+
 ## Handoff and closure
 
 After Karma creates or updates an implementation pull request, Sutra should

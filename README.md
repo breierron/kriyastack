@@ -122,6 +122,26 @@ The project should keep growing incrementally: skateboard -> scooter ->
 bicycle -> car. These names are project metaphors, not claims about religious
 doctrine.
 
+## Security boundaries for future work
+
+The [Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+identified three medium-severity findings that remain visible during future
+work:
+
+1. Browser `localStorage` contains unencrypted personal workout and
+   Strava-derived data.
+2. GCP snapshot integrity metadata is not independently authenticated.
+3. ADC permissions depend on the runtime environment and are not independently
+   constrained by application code.
+
+These are awareness guidance, not authorization for remediation. For code or
+configuration that can change browser storage, GCP snapshot integrity, or
+ADC/runtime permissions, an implementation handoff or pull request must state
+whether each finding is **addressed**, **deferred**, or **unaffected**. Any
+remediation proposal requires its own approved Issue or pull request. This
+guidance does not authorize changes to runtime behavior, IAM, credentials,
+storage, cryptography, infrastructure, or the Wiki.
+
 ## Agent identity and activity presentation
 
 These are presentation conventions for the existing agents and CLI, not a
@@ -205,6 +225,8 @@ Run `cscript.exe //nologo tests\approval-gate.test.js` to validate the Issue
 approval gate across repository and agent guidance.
 Run `cscript.exe //nologo tests\skills.test.js` to validate repository-discovered
 Copilot skill structure and lifecycle guidance.
+Run `cscript.exe //nologo tests\security-guidance.test.js` to validate the
+security-awareness findings, handoff statuses, and scope boundaries.
 
 ## Personal GCP persistence prototype
 

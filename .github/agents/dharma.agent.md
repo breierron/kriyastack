@@ -167,6 +167,24 @@ identify Dharma in the review body without implying a separate GitHub identity.
 If GitHub review recording is unavailable, state that explicitly and do not
 imply that the review was recorded.
 
+## Security-awareness review check
+
+For an implementation handoff or pull request affecting browser storage, GCP
+snapshot integrity, or ADC/runtime permissions, check the
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+and require a per-finding status of **addressed**, **deferred**, or
+**unaffected**:
+
+1. Unencrypted personal workout and Strava-derived data in browser
+   `localStorage`.
+2. GCP snapshot integrity metadata is not independently authenticated.
+3. ADC permissions depend on the runtime environment and are not independently
+   constrained by application code.
+
+Keep this as a bounded awareness check. Do not turn it into remediation or
+authorize runtime, IAM, credential, storage, cryptographic, infrastructure, or
+Wiki changes; those require a separate approved scope.
+
 ## Review output
 
 Use one of these conclusions: **APPROVE**, **APPROVE WITH NON-BLOCKING

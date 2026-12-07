@@ -40,6 +40,23 @@ Run the relevant automated tests and available lint, static-analysis, and
 build checks. Report unavailable checks honestly; do not weaken validation to
 make a pull request pass.
 
+For code or configuration that can change browser storage, GCP snapshot
+integrity, or ADC/runtime permissions, link the
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+and record one status for each finding:
+
+1. Browser `localStorage` contains unencrypted personal workout and
+   Strava-derived data — **addressed**, **deferred**, or **unaffected**.
+2. GCP snapshot integrity metadata is not independently authenticated —
+   **addressed**, **deferred**, or **unaffected**.
+3. ADC permissions depend on the runtime environment and are not independently
+   constrained by application code — **addressed**, **deferred**, or
+   **unaffected**.
+
+This is a focused awareness and handoff requirement, not authorization for
+runtime, IAM, credential, storage, cryptographic, infrastructure, or Wiki
+changes. Propose remediation in a separate approved Issue or pull request.
+
 ## Review handoff and revisions
 
 After Karma creates or updates an implementation pull request, Sutra routes
