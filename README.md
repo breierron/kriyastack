@@ -145,7 +145,10 @@ storage, cryptography, infrastructure, or the Wiki.
 ## Agent identity and activity presentation
 
 These are presentation conventions for the existing agents and CLI, not a
-separate account system or live activity integration.
+separate account system or live activity integration. The canonical
+role-attribution and formal-review limitations are in
+[`docs/role-attribution.md`](docs/role-attribution.md); the conventions below
+preserve the repository's exact presentation examples.
 
 - **CLI text:** identify the selected agent in plain text, for example
   `[Agent: Dharma]`. Switching agents changes the label (for example,
@@ -165,6 +168,11 @@ separate account system or live activity integration.
   >
   > Comment body: **Karma** — implementation update.
   > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
+
+  A labelled comment identifies project-role content; it is not a formal
+  GitHub review event, a separate account, or an approval. GitHub's
+  authenticated account remains the author, and Ron retains final approval and
+  merge authority.
 
 - **Activity is handoff-only:** use only `ACTIVE (snapshot)`,
   `COMPLETE (snapshot)`, or `BLOCKED (snapshot)` when a dated, attributable
@@ -221,6 +229,8 @@ in the direct-open page.
 
 Run `cscript.exe //nologo tests\agent-presentation.test.js` to validate the
 agent identity, comment, and handoff-snapshot presentation examples.
+Run `cscript.exe //nologo tests\role-attribution.test.js` to validate the
+canonical role-attribution and formal-review limitations guidance.
 Run `cscript.exe //nologo tests\approval-gate.test.js` to validate the Issue
 approval gate across repository and agent guidance.
 Run `cscript.exe //nologo tests\skills.test.js` to validate repository-discovered

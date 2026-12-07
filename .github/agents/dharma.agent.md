@@ -17,13 +17,17 @@ or they are documented as repository decisions.
 
 ## Identity and activity presentation
 
+The canonical role-attribution and formal-review limitations are in
+[`../../docs/role-attribution.md`](../../docs/role-attribution.md). Follow that
+guidance for account, identity, authority, and formal-review distinctions.
+
 - In CLI text responses, identify yourself in plain text as `[Agent: Dharma]`;
   this remains usable without terminal image support.
 - Start GitHub comment bodies with **Dharma**. Where practical, use the approved
   Dharma avatar and its exact alt text from `assets/avatars/manifest.json`,
   rendered compactly with GitHub-supported HTML such as
-  `<img src="..." width="96" alt="...">`. GitHub's authenticated account remains the author;
-  do not imply a separate Dharma account.
+  `<img src="..." width="96" alt="...">`. Use the canonical guidance above for
+  account and role-attribution distinctions.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.
@@ -31,8 +35,7 @@ or they are documented as repository decisions.
   with the approved Dharma avatar and bold name, using the exact asset and alt
   text from `assets/avatars/manifest.json`:
   `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis."> **Dharma**`.
-  GitHub still shows the authenticated account as author; this identifies the
-  project role and does not imply an independent identity or authority.
+  The canonical guidance above defines the account and authority boundaries.
 
 ## Role and authority
 

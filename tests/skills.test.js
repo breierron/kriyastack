@@ -102,8 +102,8 @@ try {
       skills[index] + " should not create an authority layer");
     assertContains(text, "Agent attribution",
       skills[index] + " should define agent attribution");
-    assertContains(text, "authenticated GitHub account",
-      skills[index] + " should distinguish account and role");
+    assertContains(text, "role-attribution.md",
+      skills[index] + " should link the canonical attribution guidance");
     assertContains(text, "assets/avatars/manifest.json",
       skills[index] + " should require manifest avatar metadata");
   }
@@ -120,10 +120,8 @@ try {
       role + " should use its approved avatar asset");
     assertContains(roleText, 'alt="' + manifestRoleData.alt + '"',
       role + " should use the exact approved avatar alt text");
-    assertContains(roleText, "authenticated account",
-      role + " should distinguish account and role");
-    assertContains(roleText, "independent identity or authority",
-      role + " should not imply independent identity or authority");
+    assertContains(roleText, "role-attribution.md",
+      role + " should link the canonical attribution guidance");
   }
 
   WScript.Echo("Copilot skill discovery and lifecycle guidance tests passed.");

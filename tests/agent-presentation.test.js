@@ -24,8 +24,8 @@ try {
     guidance = readText(".github\\agents\\" + agent + ".agent.md");
     assert(guidance.indexOf("[Agent: " + agent.charAt(0).toUpperCase() + agent.substring(1) + "]") !== -1,
       agent + " CLI guidance should identify the role in text");
-    assert(guidance.indexOf("authenticated account remains the author") !== -1,
-      agent + " guidance should preserve the real GitHub author");
+    assert(guidance.indexOf("role-attribution.md") !== -1,
+      agent + " guidance should link the canonical role-attribution guidance");
     assert(guidance.indexOf("explicitly dated and sourced handoff snapshot only") !== -1,
       agent + " guidance should restrict activity to sourced snapshots");
     assert(guidance.indexOf('<img src="..." width="96" alt="...">') !== -1,
