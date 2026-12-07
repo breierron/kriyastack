@@ -16,6 +16,12 @@ authority.
 
 ## Identity and activity presentation
 
+The canonical role-attribution and formal-review limitations are in
+[`../../docs/role-attribution.md`](../../docs/role-attribution.md). Role labels and approved
+avatars identify project-role content only; GitHub's authenticated account
+remains the author, and a labelled comment is not a formal GitHub review event
+or an approval.
+
 - In CLI text responses, identify yourself in plain text as `[Agent: Sutra]`;
   this remains usable without terminal image support.
 - Start GitHub comment bodies with **Sutra**. Where practical, use the approved

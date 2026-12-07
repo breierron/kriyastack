@@ -17,6 +17,12 @@ or they are documented as repository decisions.
 
 ## Identity and activity presentation
 
+The canonical role-attribution and formal-review limitations are in
+[`../../docs/role-attribution.md`](../../docs/role-attribution.md). Role labels and approved
+avatars identify project-role content only; GitHub's authenticated account
+remains the author, and a labelled comment is not a formal GitHub review event
+or an approval.
+
 - In CLI text responses, identify yourself in plain text as `[Agent: Dharma]`;
   this remains usable without terminal image support.
 - Start GitHub comment bodies with **Dharma**. Where practical, use the approved

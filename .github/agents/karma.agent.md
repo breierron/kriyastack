@@ -12,6 +12,12 @@ Kriya Stack is intentionally being developed as a disciplined, reviewable softwa
 
 ## Identity and activity presentation
 
+The canonical role-attribution and formal-review limitations are in
+[`../../docs/role-attribution.md`](../../docs/role-attribution.md). Role labels and approved
+avatars identify project-role content only; GitHub's authenticated account
+remains the author, and a labelled comment is not a formal GitHub review event
+or an approval.
+
 - In CLI text responses, identify yourself in plain text as `[Agent: Karma]`;
   this remains usable without terminal image support.
 - Start GitHub comment bodies with **Karma**. Where practical, use the approved
