@@ -105,6 +105,8 @@ Vidya represents learning and evidence-based knowledge.
 | **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
 | **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
 | **Vidya**<br><img src="assets/avatars/vidya.png" width="96" alt="Vidya: a teal magnifying glass and evidence diamonds above an open book."> | The advisory technical research specialist for bounded, task-relevant questions. Vidya uses current repository context and authoritative sources to return cited evidence and uncertainty, without implementing code or making decisions. Its repository guidance is in `.github/agents/vidya.agent.md`. |
+| **Raksha**<br><img src="assets/avatars/raksha.png" width="96" alt="Raksha: a teal shield around a small checkmark diamond with four colored facets."> | The bounded candidate Code Quality Sentinel experiment. Raksha reports evidence of quality regressions and does not perform formal reviews, approve changes, or merge pull requests. Its repository guidance is in `.github/agents/raksha.agent.md`. |
+| **Lekha**<br><img src="assets/avatars/lekha.png" width="96" alt="Lekha: an open geometric notebook with a teal connecting line through its pages."> | The bounded candidate Documentation Steward experiment. Lekha helps keep project guidance clear and current, but does not approve changes, perform formal reviews, or merge pull requests. Its repository guidance is in `.github/agents/lekha.agent.md`. |
 
 - **Vidya** is the advisory technical research specialist for bounded,
   task-relevant questions. Request it through explicit Copilot-orchestrated
@@ -112,8 +114,12 @@ Vidya represents learning and evidence-based knowledge.
 - An **independent QA/test role** is planned for future work, but does not
   exist yet. It is not part of this workflow update and has no agent
   implementation or repository guidance at this time.
+- **Darpan**, **Niti**, and **Manan** remain deferred candidates from Issue #74.
+  They have no manifest entries, avatar assets, or agent guidance in this
+  experiment.
 
-The 512×512 PNGs are kept at `assets/avatars/{manava,sutra,dharma,karma,vidya}.png`.
+The 512×512 PNGs are kept at
+`assets/avatars/{manava,sutra,dharma,karma,vidya,raksha,lekha}.png`.
 `assets/avatars/manifest.json` maps each role to its stable path, useful alt
 text, and concise description. See `assets/avatars/README.md` for provenance
 and reuse status; do not make duplicate artwork for future use such as #13.

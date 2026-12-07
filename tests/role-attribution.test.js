@@ -20,7 +20,9 @@ try {
     ".github\\agents\\sutra.agent.md",
     ".github\\agents\\dharma.agent.md",
     ".github\\agents\\karma.agent.md",
-    ".github\\agents\\vidya.agent.md"
+    ".github\\agents\\vidya.agent.md",
+    ".github\\agents\\raksha.agent.md",
+    ".github\\agents\\lekha.agent.md"
   ];
   var index;
   var guidance;
