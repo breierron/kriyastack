@@ -70,6 +70,18 @@ function fakeStore() {
   var backup = migration.backup(state);
   assert.ok(backup.indexOf("backupVersion") !== -1);
   assert.ok(backup.indexOf("private_key") === -1);
+  var fresh = fakeStore();
+  var freshAdapter = gcp.create({ store: fresh });
+  var migrated = await migration.migrate(state, freshAdapter, { duplicates: "skip" });
+  assert.strictEqual(migrated.imported, 2, "Initial migration imports when current.json is absent");
+  await assert.rejects(function () {
+    return migration.migrate(state, {
+      load: async function () { return { records: [] }; },
+      save: async function () { throw new Error("permission denied"); }
+    }, { duplicates: "skip" });
+  }, function (error) {
+    return error.backup && error.message === "permission denied";
+  });
   assert.ok(serviceSource.indexOf('mode !== "local" && mode !== "gcp"') !== -1);
   console.log("GCP persistence, manifest, migration, and mode-boundary tests passed.");
 }()).catch(function (error) {

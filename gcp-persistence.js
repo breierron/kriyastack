@@ -22,13 +22,29 @@ function createGcpPersistence(options) {
     try {
       await store.putCurrent("manifests/current.json", pointer, currentGeneration);
     } catch (error) {
-      error.code = error.code || "GENERATION_CONFLICT";
-      throw new Error("Cloud snapshot was published, but current.json generation conflict prevented activation.");
+      var isConflict = error.code === 409 || error.code === 412 ||
+        error.code === "GENERATION_CONFLICT" || /precondition|generation/i.test(error.message || "");
+      var failure = new Error(isConflict ?
+        "Cloud snapshot was published, but current.json generation conflict prevented activation." :
+        "Cloud snapshot was published, but current.json could not be activated: " + error.message);
+      failure.code = error.code;
+      failure.cause = error;
+      throw failure;
     }
     try {
       var readBack = await load();
-      if (readBack.records.length !== result.manifest.rowCount) {
-        throw new Error("Read-back row count did not match the published snapshot.");
+      if (readBack.manifest.snapshotId !== result.snapshotId ||
+          readBack.records.length !== result.manifest.rowCount) {
+        throw new Error("Read-back did not select the newly activated snapshot.");
+      }
+      var actual = readBack.records.map(function (record) {
+        return JSON.stringify(record);
+      }).sort();
+      var published = records.fromState(state, "gcp").map(function (record) {
+        return JSON.stringify(record);
+      }).sort();
+      if (JSON.stringify(actual) !== JSON.stringify(published)) {
+        throw new Error("Read-back records did not match the published snapshot.");
       }
     } catch (error) {
       throw new Error("Cloud write read-back verification failed: " + error.message);

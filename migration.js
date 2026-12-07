@@ -39,28 +39,48 @@ function preview(state, remoteRecords) {
 async function migrate(state, adapter, options) {
   options = options || {};
   validate(state);
-  var existing = await adapter.load();
-  var existingRecords = existing.records || records.fromState(existing, "gcp");
-  var plan = preview(state, existingRecords);
-  if (plan.duplicateIds.length && options.duplicates !== "skip") {
-    if (options.duplicates !== "replace") {
+  var backupText = backup(state);
+  try {
+    var existing;
+    try {
+      existing = await adapter.load();
+    } catch (error) {
+      if (error.code === 404 || /current\.json|missing object/i.test(error.message || "")) {
+        existing = { records: [] };
+      } else {
+        throw error;
+      }
+    }
+    var existingRecords = existing.records || records.fromState(existing, "gcp");
+    var plan = preview(state, existingRecords);
+    if (plan.duplicateIds.length && options.duplicates !== "skip" &&
+        options.duplicates !== "replace") {
       throw new Error("Duplicate IDs require explicit duplicates: 'skip' or 'replace'.");
     }
+    var imported = plan.records.filter(function (record) {
+      return options.duplicates === "replace" || plan.duplicateIds.indexOf(record.id) === -1;
+    });
+    var selected = existingRecords.filter(function (record) {
+      return options.duplicates === "replace" ?
+        plan.duplicateIds.indexOf(record.id) === -1 : true;
+    }).concat(imported);
+    var nextState = records.toState(selected);
+    await adapter.save(nextState);
+    var verified = await adapter.load();
+    var verifiedRecords = verified.records || records.fromState(verified, "gcp");
+    if (verifiedRecords.length !== selected.length ||
+        JSON.stringify(verifiedRecords.map(function (record) {
+          return JSON.stringify(record);
+        }).sort()) !== JSON.stringify(selected.map(function (record) {
+          return JSON.stringify(record);
+        }).sort())) {
+      throw new Error("Migration read-back verification failed.");
+    }
+    return { backup: backupText, imported: imported.length, duplicates: plan.duplicateIds };
+  } catch (error) {
+    error.backup = backupText;
+    throw error;
   }
-  var imported = plan.records.filter(function (record) {
-    return options.duplicates === "replace" || plan.duplicateIds.indexOf(record.id) === -1;
-  });
-  var selected = existingRecords.filter(function (record) {
-    return options.duplicates === "replace" ?
-      plan.duplicateIds.indexOf(record.id) === -1 : true;
-  }).concat(imported);
-  var nextState = records.toState(selected);
-  await adapter.save(nextState);
-  var verified = await adapter.load();
-  if ((verified.records || records.fromState(verified, "gcp")).length !== selected.length) {
-    throw new Error("Migration read-back verification failed.");
-  }
-  return { backup: backup(state), imported: imported.length, duplicates: plan.duplicateIds };
 }
 
 module.exports = { backup: backup, validate: validate, preview: preview, migrate: migrate };
