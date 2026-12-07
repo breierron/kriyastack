@@ -204,6 +204,36 @@ agent identity, comment, and handoff-snapshot presentation examples.
 Run `cscript.exe //nologo tests\approval-gate.test.js` to validate the Issue
 approval gate across repository and agent guidance.
 
+## Personal GCP persistence prototype
+
+Issue #37 adds exactly two persistence modes at the service boundary:
+`local` (the existing browser Local Storage adapter) and `gcp` (the
+Node-only adapter). The browser does not load the GCP helper and never receives
+ADC credentials or client-delivered cloud configuration. The GCP adapter uses
+only project `kriyastack-dev` and bucket `gs://kriyastack-dev-workouts`.
+
+For local development, install the documented dependencies and authenticate
+the Google Cloud CLI with user Application Default Credentials:
+
+```text
+gcloud auth application-default login
+gcloud config set project kriyastack-dev
+npm install
+npm run test:gcp
+```
+
+Do not paste, copy, commit, or serve the ADC JSON file. Do not add it to
+Local Storage, browser assets, logs, or test fixtures. The helper reads ADC
+through the Google client library in the local Node process only. The helper
+uses immutable date-partitioned Parquet parts, a manifest, and a
+generation-checked `manifests/current.json`; cloud errors are returned to the
+caller and never fall back to Local Storage.
+
+Migration is deliberately explicit: create the JSON backup, validate and
+preview it, choose duplicate handling (`skip` or `replace`), run the cloud
+import, and perform read-back verification. A migration does not clear or
+rewrite the Local Storage copy.
+
 ## License
 
 No license has been selected. Do not assume that repository contents may be
