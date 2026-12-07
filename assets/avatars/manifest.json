@@ -29,6 +29,18 @@
       "asset": "assets/avatars/vidya.png",
       "alt": "Vidya: a teal magnifying glass and evidence diamonds above an open book.",
       "description": "Vidya researches bounded technical questions and returns cited evidence and advisory analysis."
+    },
+    "raksha": {
+      "label": "Raksha",
+      "asset": "assets/avatars/raksha.png",
+      "alt": "Raksha: a teal shield around a small checkmark diamond with four colored facets.",
+      "description": "Raksha is a code quality sentinel that reports evidence of regressions without formal review or merge authority."
+    },
+    "lekha": {
+      "label": "Lekha",
+      "asset": "assets/avatars/lekha.png",
+      "alt": "Lekha: an open geometric notebook with a teal connecting line through its pages.",
+      "description": "Lekha is a documentation steward that keeps project guidance clear and current without formal approval authority."
     }
   }
 }

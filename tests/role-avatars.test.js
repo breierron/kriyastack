@@ -53,6 +53,14 @@ try {
     vidya: {
       label: "Vidya",
       alt: "Vidya: a teal magnifying glass and evidence diamonds above an open book."
+    },
+    raksha: {
+      label: "Raksha",
+      alt: "Raksha: a teal shield around a small checkmark diamond with four colored facets."
+    },
+    lekha: {
+      label: "Lekha",
+      alt: "Lekha: an open geometric notebook with a teal connecting line through its pages."
     }
   };
   var roleKeys = [];
@@ -62,7 +70,7 @@ try {
       roleKeys.push(role);
     }
   }
-  assertEqual(roleKeys.sort().join(","), "dharma,karma,manava,sutra,vidya", "The manifest should contain exactly the five roles");
+  assertEqual(roleKeys.sort().join(","), "dharma,karma,lekha,manava,raksha,sutra,vidya", "The manifest should contain exactly the seven adopted roles");
 
   for (role in expectedRoles) {
     if (expectedRoles.hasOwnProperty(role)) {

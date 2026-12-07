@@ -14,7 +14,7 @@ function readText(relativePath) {
 try {
   var readme = readText("README.md");
   var manifest = new Function("return (" + readText("assets\\avatars\\manifest.json") + ");")();
-  var expectedAgents = ["sutra", "dharma", "karma", "vidya"];
+  var expectedAgents = ["sutra", "dharma", "karma", "vidya", "raksha", "lekha"];
   var i;
   var agent;
   var guidance;

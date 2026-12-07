@@ -15,7 +15,7 @@ function assertContains(text, expected, message) {
 
 try {
   var readme = readText("README.md");
-  var agents = ["sutra", "dharma", "karma", "vidya"];
+  var agents = ["sutra", "dharma", "karma", "vidya", "raksha", "lekha"];
   var requiredGateDetails = [
     "same relevant",
     "Ron",
