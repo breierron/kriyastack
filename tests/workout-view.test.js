@@ -30,6 +30,14 @@ try {
     appSource.indexOf("moveDate") < 0 &&
     appSource.indexOf("workout-table-body") < 0,
     "The app should not own workout presentation details");
+  assert(viewSource.indexOf('var currentView = "table";') >= 0,
+    "The workout view should start in table mode");
+  assert(viewSource.indexOf('if (currentView !== "table")') >= 0,
+    "Table pagination controls should not operate in calendar mode");
+  assert(viewSource.indexOf('if (currentView !== "calendar")') >= 0,
+    "Calendar navigation controls should not operate in table mode");
+  assert(viewSource.indexOf('currentView = window.KriyaWorkoutCalendar.setViewMode') >= 0,
+    "Switching views should update the active view state");
 
   WScript.Echo("Workout view boundary tests passed.");
 } catch (error) {

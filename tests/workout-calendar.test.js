@@ -151,6 +151,18 @@ try {
   var tableButton = { attributes: {}, setAttribute: function (name, value) { this.attributes[name] = value; } };
   var calendarButton = { attributes: {}, setAttribute: function (name, value) { this.attributes[name] = value; } };
   assertEqual(calendar.setViewMode(
+    "table", tableView, calendarView, tableButton, calendarButton, paginationView
+  ),
+    "table", "The initial table view should be active");
+  assertEqual(tableView.hidden, false, "The initial table should be visible");
+  assertEqual(calendarView.hidden, true, "The initial calendar should be hidden");
+  assertEqual(paginationView.hidden, false,
+    "The initial table pagination should be visible");
+  assertEqual(tableButton.attributes["aria-pressed"], "true",
+    "The initial table control should be announced");
+  assertEqual(calendarButton.attributes["aria-pressed"], "false",
+    "The initial calendar control should be unpressed");
+  assertEqual(calendar.setViewMode(
     "calendar", tableView, calendarView, tableButton, calendarButton, paginationView
   ),
     "calendar", "The calendar view should activate");
@@ -168,6 +180,8 @@ try {
   assertEqual(paginationView.hidden, false,
     "Activating the table should show pagination controls");
   assertEqual(tableButton.attributes["aria-pressed"], "true", "The active table control should be announced");
+  assertEqual(calendarButton.attributes["aria-pressed"], "false",
+    "The inactive calendar control should be unpressed");
 
   WScript.Echo("Workout calendar date, compatibility, keyboard, and view tests passed.");
 } catch (error) {

@@ -126,6 +126,7 @@
     var tablePage = 1;
     var tablePageSize = 25;
     var state = { planned: [], completed: [] };
+    var currentView = "table";
 
     calendarMonth.setDate(1);
 
@@ -306,9 +307,10 @@
     }
 
     function updateView(mode) {
-      return window.KriyaWorkoutCalendar.setViewMode(
+      currentView = window.KriyaWorkoutCalendar.setViewMode(
         mode, tableView, calendarView, tableButton, calendarButton, paginationView
       );
+      return currentView;
     }
 
     function render(nextState, focusDate) {
@@ -335,26 +337,41 @@
       updateView("calendar");
     });
     previousPageButton.addEventListener("click", function () {
+      if (currentView !== "table") {
+        return;
+      }
       tablePage -= 1;
       renderTable(entries());
     });
     nextPageButton.addEventListener("click", function () {
+      if (currentView !== "table") {
+        return;
+      }
       tablePage += 1;
       renderTable(entries());
     });
     document.querySelector("#calendar-previous-month").addEventListener("click", function () {
+      if (currentView !== "calendar") {
+        return;
+      }
       calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
       activeCalendarDate = calendarMonth.getFullYear() + "-" +
         ("0" + (calendarMonth.getMonth() + 1)).slice(-2) + "-01";
       renderCalendar(entries());
     });
     document.querySelector("#calendar-next-month").addEventListener("click", function () {
+      if (currentView !== "calendar") {
+        return;
+      }
       calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
       activeCalendarDate = calendarMonth.getFullYear() + "-" +
         ("0" + (calendarMonth.getMonth() + 1)).slice(-2) + "-01";
       renderCalendar(entries());
     });
     calendarGrid.addEventListener("keydown", function (event) {
+      if (currentView !== "calendar") {
+        return;
+      }
       if (!event.target || !event.target.getAttribute("data-date")) {
         return;
       }
