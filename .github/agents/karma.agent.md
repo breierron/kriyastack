@@ -22,6 +22,12 @@ Kriya Stack is intentionally being developed as a disciplined, reviewable softwa
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.
+- When Karma authors a GitHub comment or an authored document section, begin it
+  with the approved Karma avatar and bold name, using the exact asset and alt
+  text from `assets/avatars/manifest.json`:
+  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**`.
+  GitHub still shows the authenticated account as author; this identifies the
+  project role and does not imply an independent identity or authority.
 
 Repository state and current repository guidance are authoritative. Previous
 discussion, brainstorms, and proposed technologies are context rather than

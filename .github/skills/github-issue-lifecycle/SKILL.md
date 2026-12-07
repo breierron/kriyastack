@@ -10,6 +10,18 @@ repository README and the role-specific files under `.github/agents/` remain
 authoritative if guidance differs. This skill does not create a new authority
 layer.
 
+## Agent attribution
+
+When an agent authors a GitHub comment or an authored document section, begin
+it with the responsible agent's approved avatar and bold name. Use the exact
+avatar and alt text from `assets/avatars/manifest.json`, for example:
+
+`<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**`
+
+The authenticated GitHub account remains the author shown by GitHub. The
+avatar and name identify the project role only; they do not imply an
+independent account, identity, authority, or approval.
+
 ## Capture and refine
 
 - Keep the Issue focused on one intended outcome.
