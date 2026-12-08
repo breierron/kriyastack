@@ -47,6 +47,7 @@ taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyas
 | Dated roadmap evidence | [`docs/issue-48-roadmap-reconciliation.md`](docs/issue-48-roadmap-reconciliation.md) | Historical snapshot; not a current inventory |
 | Documentation freshness evidence | [`docs/issue-50-freshness-checkpoint.md`](docs/issue-50-freshness-checkpoint.md) | Dated checkpoint; not a monitoring system |
 | Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
+| Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md) | Issue #96 Sutra study, additive manifest shape, and read-only Darpan proposal |
 | Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review) | Preserved record; remediation requires separate approval |
 | Consuming application | `index.html`, `app.js`, workout modules, and persistence helpers | Prototype and transition context |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |

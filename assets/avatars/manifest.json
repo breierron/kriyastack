@@ -1,4 +1,23 @@
 {
+  "identityModel": {
+    "version": "1.0",
+    "status": "proposal",
+    "source": "docs/issue-96-visual-personality.md",
+    "fields": [
+      "role",
+      "label",
+      "scriptName",
+      "meaning",
+      "inspiration",
+      "asset",
+      "assetVersion",
+      "alt",
+      "status",
+      "sourceReviewed",
+      "changeRationale"
+    ],
+    "authorityNote": "Metadata describes project-role presentation only; it does not create an account, authority, or approval mechanism."
+  },
   "roles": {
     "manava": {
       "label": "M\u0101nava",
@@ -11,6 +30,43 @@
       "asset": "assets/avatars/sutra.png",
       "alt": "Sutra: a continuous teal thread weaving through four colored nodes.",
       "description": "Calm and connective, Sutra coordinates Ron-approved workflow and handoffs without making product or architecture decisions.",
+      "visualPersonality": {
+        "assetVersion": "1.0",
+        "status": "current icon; study in progress",
+        "scriptName": "सूत्र",
+        "meaning": "thread / connecting line",
+        "inspiration": "A thread that connects evidence, people, and decisions.",
+        "stableTraits": [
+          "A continuous teal thread connects distinct colored nodes.",
+          "Open geometry and clear spacing suggest connection without implying a human face.",
+          "A calm, legible composition supports coordination and traceability."
+        ],
+        "evolvingTraits": [
+          "Subtle geometry, posture, expression, or composition may mature in a reviewed version.",
+          "Color accents and supporting typography may change only when accessibility and role recognition remain intact.",
+          "A version may add context for a new surface without replacing the canonical square icon."
+        ],
+        "prohibitedSignals": [
+          "No photorealistic person, human consciousness, private emotion, or sentience claim.",
+          "No visual cue of product, architecture, approval, review, merge, or account authority.",
+          "No unreviewed replacement, automatic generation, or silent retirement of an earlier asset."
+        ],
+        "concepts": [
+          {
+            "version": "1.0",
+            "status": "current",
+            "asset": "assets/avatars/sutra.png",
+            "changeRationale": "Baseline square icon adopted before the visual-personality study."
+          },
+          {
+            "version": "1.1-concept",
+            "status": "proposal; no asset created",
+            "asset": null,
+            "changeRationale": "Study a restrained, more characterful thread-and-node composition while preserving the icon as the canonical identity."
+          }
+        ],
+        "sourceReviewed": "2026-12-07"
+      },
       "headers": {
         "version": "1.0",
         "name": "SUTRA",
