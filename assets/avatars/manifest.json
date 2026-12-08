@@ -10,7 +10,31 @@
       "label": "Sutra",
       "asset": "assets/avatars/sutra.png",
       "alt": "Sutra: a continuous teal thread weaving through four colored nodes.",
-      "description": "Calm and connective, Sutra coordinates Ron-approved workflow and handoffs without making product or architecture decisions."
+      "description": "Calm and connective, Sutra coordinates Ron-approved workflow and handoffs without making product or architecture decisions.",
+      "headers": {
+        "version": "1.0",
+        "name": "SUTRA",
+        "script": "सूत्र",
+        "definition": "thread / connecting line",
+        "inspiration": "A thread that connects evidence, people, and decisions.",
+        "sourceIcon": "assets/avatars/sutra.png",
+        "dark": {
+          "asset": "assets/headers/sutra-github-dark.svg",
+          "alt": "SUTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sutra thread icon.",
+          "surface": "GitHub/comment"
+        },
+        "light": {
+          "asset": "assets/headers/sutra-wiki-light.svg",
+          "alt": "SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sutra thread icon.",
+          "surface": "Wiki/document"
+        },
+        "reviewed": "2026-12-08",
+        "status": "current guidance",
+        "usedIn": [
+          "docs/issue-94-authorship-standard.md",
+          "README.md"
+        ]
+      }
     },
     "dharma": {
       "label": "Dharma",

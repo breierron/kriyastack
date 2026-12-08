@@ -46,6 +46,7 @@ taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyas
 | Skills and lifecycle guidance | [`.github/skills/`](.github/skills/) | Current reusable workflow guidance |
 | Dated roadmap evidence | [`docs/issue-48-roadmap-reconciliation.md`](docs/issue-48-roadmap-reconciliation.md) | Historical snapshot; not a current inventory |
 | Documentation freshness evidence | [`docs/issue-50-freshness-checkpoint.md`](docs/issue-50-freshness-checkpoint.md) | Dated checkpoint; not a monitoring system |
+| Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
 | Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review) | Preserved record; remediation requires separate approval |
 | Consuming application | `index.html`, `app.js`, workout modules, and persistence helpers | Prototype and transition context |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
@@ -169,9 +170,25 @@ candidate assets are kept alongside them at `assets/avatars/{raksha,lekha}.png`.
 text, and concise description. See `assets/avatars/README.md` for provenance
 and reuse status; do not make duplicate artwork for future use such as #13.
 
+The approved Sutra header variants reuse `assets/avatars/sutra.png`: the dark
+[GitHub/comment header](assets/headers/sutra-github-dark.svg) and the light
+[Wiki/document header](assets/headers/sutra-wiki-light.svg). Their identity
+text, accessibility metadata, review date, and usage record are kept in the
+manifest.
+
 The project should keep growing incrementally: skateboard -> scooter ->
 bicycle -> car. These names are project metaphors, not claims about religious
 doctrine.
+
+Issue #94 adds a text-first authorship and provenance standard for new or
+materially revised repository documents and Wiki pages. The complete pilot is
+[`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md).
+It preserves historical records, does not claim private chain-of-thought, and
+does not migrate existing documents without separate approval. Sutra's
+dark GitHub/comment and light Wiki/document headers are recorded in
+[`assets/avatars/manifest.json`](assets/avatars/manifest.json) and reuse the
+existing square icon; their use is governed by the canonical
+[`docs/role-attribution.md`](docs/role-attribution.md).
 
 ## Security boundaries for future work
 
