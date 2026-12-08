@@ -34,8 +34,11 @@
         "assetVersion": "1.0",
         "status": "current icon; study in progress",
         "scriptName": "सूत्र",
+        "iast": "Sūtra",
         "meaning": "thread / connecting line",
         "inspiration": "A thread that connects evidence, people, and decisions.",
+        "sourceNote": "Vidya research brief; Monier-Williams Sanskrit-English Dictionary entry reviewed 2026-12-07.",
+        "authorityBoundary": "Coordinate approved workflow; do not make product or architecture decisions, approve, or merge.",
         "stableTraits": [
           "A continuous teal thread connects distinct colored nodes.",
           "Open geometry and clear spacing suggest connection without implying a human face.",
@@ -69,11 +72,13 @@
       },
       "headers": {
         "version": "1.0",
+        "assetVersion": "1.0",
         "name": "SUTRA",
         "script": "सूत्र",
         "definition": "thread / connecting line",
         "inspiration": "A thread that connects evidence, people, and decisions.",
         "sourceIcon": "assets/avatars/sutra.png",
+        "sourceReviewed": "2026-12-07",
         "dark": {
           "asset": "assets/headers/sutra-github-dark.svg",
           "alt": "SUTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sutra thread icon.",
@@ -96,31 +101,196 @@
       "label": "Dharma",
       "asset": "assets/avatars/dharma.png",
       "alt": "Dharma: mirrored colored hexagons balanced around a central diamond and axis.",
-      "description": "Thoughtful and candid about tradeoffs, Dharma reviews architecture and engineering while leaving final approval with the human owner."
+      "description": "Thoughtful and candid about tradeoffs, Dharma reviews architecture and engineering while leaving final approval with the human owner.",
+      "visualPersonality": {
+        "assetVersion": "1.0",
+        "scriptName": "धर्म",
+        "iast": "Dharma",
+        "meaning": "order, rule, duty, virtue, justice; essential quality",
+        "inspiration": "A balanced axis for checking work against documented principles and boundaries.",
+        "sourceReviewed": "2026-12-07",
+        "sourceNote": "Vidya research brief; Macdonell, Apte, and Monier-Williams dictionary references listed in Issue #98.",
+        "status": "current guidance",
+        "authorityBoundary": "Review evidence and tradeoffs; do not approve, merge, or replace Ron's authority."
+      },
+      "headers": {
+        "version": "1.0",
+        "name": "DHARMA",
+        "script": "धर्म",
+        "iast": "Dharma",
+        "definition": "dictionary gloss: order, rule, duty, virtue, justice; essential quality",
+        "inspiration": "A balanced axis for checking work against documented principles and boundaries.",
+        "sourceIcon": "assets/avatars/dharma.png",
+        "sourceReviewed": "2026-12-07",
+        "assetVersion": "1.0",
+        "status": "current guidance",
+        "dark": {
+          "asset": "assets/headers/dharma-github-dark.svg",
+          "alt": "DHARMA धर्म — Dharma. Dictionary gloss: order, rule, duty, virtue, justice, essential quality. A dark GitHub and comment header using the Dharma role icon; project metaphor: a balanced axis for principled review.",
+          "surface": "GitHub/comment"
+        },
+        "light": {
+          "asset": "assets/headers/dharma-wiki-light.svg",
+          "alt": "DHARMA धर्म — Dharma. Dictionary gloss: order, rule, duty, virtue, justice, essential quality. A light Wiki and document header using the Dharma role icon; project metaphor: a balanced axis for principled review.",
+          "surface": "Wiki/document"
+        }
+      }
     },
     "karma": {
       "label": "Karma",
       "asset": "assets/avatars/karma.png",
       "alt": "Karma: four ascending colored steps linked by a rising teal path.",
-      "description": "Practical and iterative, Karma implements approved work in focused, tested increments."
+      "description": "Practical and iterative, Karma implements approved work in focused, tested increments.",
+      "visualPersonality": {
+        "assetVersion": "1.0",
+        "scriptName": "कर्म",
+        "iast": "Karma (lemma karman)",
+        "meaning": "action, work, deed, function, duty, practice",
+        "inspiration": "Ascending steps turn approved intent into concrete, tested work.",
+        "sourceReviewed": "2026-12-07",
+        "sourceNote": "Vidya research brief; Macdonell, Apte, and Monier-Williams dictionary references listed in Issue #98.",
+        "status": "current guidance",
+        "authorityBoundary": "Implement approved scope; do not expand it, approve it, or merge it."
+      },
+      "headers": {
+        "version": "1.0",
+        "name": "KARMA",
+        "script": "कर्म",
+        "iast": "Karma (lemma karman)",
+        "definition": "dictionary gloss: action, work, deed, function, duty, practice",
+        "inspiration": "Ascending steps turn approved intent into concrete, tested work.",
+        "sourceIcon": "assets/avatars/karma.png",
+        "sourceReviewed": "2026-12-07",
+        "assetVersion": "1.0",
+        "status": "current guidance",
+        "dark": {
+          "asset": "assets/headers/karma-github-dark.svg",
+          "alt": "KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.",
+          "surface": "GitHub/comment"
+        },
+        "light": {
+          "asset": "assets/headers/karma-wiki-light.svg",
+          "alt": "KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A light Wiki and document header using the Karma role icon; project metaphor: ascending steps for approved implementation.",
+          "surface": "Wiki/document"
+        }
+      }
     },
     "vidya": {
       "label": "Vidya",
       "asset": "assets/avatars/vidya.png",
       "alt": "Vidya: a teal magnifying glass and evidence diamonds above an open book.",
-      "description": "Vidya researches bounded technical questions and returns cited evidence and advisory analysis."
+      "description": "Vidya researches bounded technical questions and returns cited evidence and advisory analysis.",
+      "visualPersonality": {
+        "assetVersion": "1.0",
+        "scriptName": "विद्या",
+        "iast": "Vidyā",
+        "meaning": "knowledge, learning, science",
+        "inspiration": "An open book and lens connect learning with checked evidence.",
+        "sourceReviewed": "2026-12-07",
+        "sourceNote": "Vidya research brief; Macdonell, Apte, and Monier-Williams dictionary references listed in Issue #98.",
+        "status": "current guidance",
+        "authorityBoundary": "Return cited advisory evidence; do not decide, implement, approve, or merge."
+      },
+      "headers": {
+        "version": "1.0",
+        "name": "VIDYA",
+        "script": "विद्या",
+        "iast": "Vidyā",
+        "definition": "dictionary gloss: knowledge, learning, science",
+        "inspiration": "An open book and lens connect learning with checked evidence.",
+        "sourceIcon": "assets/avatars/vidya.png",
+        "sourceReviewed": "2026-12-07",
+        "assetVersion": "1.0",
+        "status": "current guidance",
+        "dark": {
+          "asset": "assets/headers/vidya-github-dark.svg",
+          "alt": "VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.",
+          "surface": "GitHub/comment"
+        },
+        "light": {
+          "asset": "assets/headers/vidya-wiki-light.svg",
+          "alt": "VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A light Wiki and document header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.",
+          "surface": "Wiki/document"
+        }
+      }
     },
     "raksha": {
       "label": "Raksha",
       "asset": "assets/avatars/raksha.png",
       "alt": "Raksha: a teal shield around a small checkmark diamond with four colored facets.",
-      "description": "Raksha is a code quality sentinel that reports evidence of regressions without formal review or merge authority."
+      "description": "Raksha is a code quality sentinel that reports evidence of regressions without formal review or merge authority.",
+      "visualPersonality": {
+        "assetVersion": "1.0",
+        "scriptName": "रक्षा",
+        "iast": "Rakṣā",
+        "meaning": "protection, preservation, guarding, care",
+        "inspiration": "A shield marks quality boundaries while the report remains evidence, not a guarantee.",
+        "sourceReviewed": "2026-12-07",
+        "sourceNote": "Vidya research brief; Macdonell, Apte, and Monier-Williams dictionary references listed in Issue #98.",
+        "status": "current guidance",
+        "authorityBoundary": "Report quality evidence; do not perform formal review, approve, or merge."
+      },
+      "headers": {
+        "version": "1.0",
+        "name": "RAKSHA",
+        "script": "रक्षा",
+        "iast": "Rakṣā",
+        "definition": "dictionary gloss: protection, preservation, guarding, care",
+        "inspiration": "A shield marks quality boundaries while the report remains evidence, not a guarantee.",
+        "sourceIcon": "assets/avatars/raksha.png",
+        "sourceReviewed": "2026-12-07",
+        "assetVersion": "1.0",
+        "status": "current guidance",
+        "dark": {
+          "asset": "assets/headers/raksha-github-dark.svg",
+          "alt": "RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security.",
+          "surface": "GitHub/comment"
+        },
+        "light": {
+          "asset": "assets/headers/raksha-wiki-light.svg",
+          "alt": "RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A light Wiki and document header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security.",
+          "surface": "Wiki/document"
+        }
+      }
     },
     "lekha": {
       "label": "Lekha",
       "asset": "assets/avatars/lekha.png",
       "alt": "Lekha: an open geometric notebook with a teal connecting line through its pages.",
-      "description": "Lekha is a documentation steward that keeps project guidance clear and current without formal approval authority."
+      "description": "Lekha is a documentation steward that keeps project guidance clear and current without formal approval authority.",
+      "visualPersonality": {
+        "assetVersion": "1.0",
+        "scriptName": "लेखा",
+        "iast": "Lekhā",
+        "meaning": "line, stroke, writing, delineation, mark",
+        "inspiration": "Lines and open pages make guidance clear, traceable, and navigable.",
+        "sourceReviewed": "2026-12-07",
+        "sourceNote": "Vidya research brief; Macdonell, Apte, and Monier-Williams dictionary references listed in Issue #98.",
+        "status": "current guidance",
+        "authorityBoundary": "Improve documentation clarity; do not approve, formally review, or merge."
+      },
+      "headers": {
+        "version": "1.0",
+        "name": "LEKHA",
+        "script": "लेखा",
+        "iast": "Lekhā",
+        "definition": "dictionary gloss: line, stroke, writing, delineation, mark",
+        "inspiration": "Lines and open pages make guidance clear, traceable, and navigable.",
+        "sourceIcon": "assets/avatars/lekha.png",
+        "sourceReviewed": "2026-12-07",
+        "assetVersion": "1.0",
+        "status": "current guidance",
+        "dark": {
+          "asset": "assets/headers/lekha-github-dark.svg",
+          "alt": "LEKHA लेखा — Lekhā. Dictionary gloss: line, stroke, writing, delineation, mark. A dark GitHub and comment header using the Lekha role icon; project metaphor: open pages and lines for traceable documentation.",
+          "surface": "GitHub/comment"
+        },
+        "light": {
+          "asset": "assets/headers/lekha-wiki-light.svg",
+          "alt": "LEKHA लेखा — Lekhā. Dictionary gloss: line, stroke, writing, delineation, mark. A light Wiki and document header using the Lekha role icon; project metaphor: open pages and lines for traceable documentation.",
+          "surface": "Wiki/document"
+        }
+      }
     }
   }
 }
