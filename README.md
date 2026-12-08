@@ -2,42 +2,86 @@
 
 **Intentional action, measured over time.**
 
-Kriya Stack is a personal betterment platform and an experiment in agentic
-software engineering. Its first potential use is helping plan workouts, record
-what actually happened, and learn from the difference. The broader idea is to
-support other intentional areas of life over time, without building them before
-they are useful.
+Kriya Stack is an engineering platform for disciplined, reviewable software
+work by people and specialized agents. It provides the repository guidance,
+roles, approval gates, Issues, pull requests, skills, and decision records that
+help a project move from an idea to a bounded implementation without silently
+expanding scope.
 
-The name *Kriya* reflects intentional action. *Stack* reflects both the
-technology behind the application and the expectation that capabilities can
-grow in layers.
+This repository also contains a small workout application prototype. That
+application is a consuming application and transition context for the
+engineering platform, not the identity or architectural boundary of Kriya
+Stack. Its workout, Strava, browser-storage, GCP, and deployment details remain
+preserved as application history until separately approved work moves them.
 
-## Project goals
+The name *Kriya* reflects intentional action. *Stack* reflects the layered
+engineering capabilities and reusable project guidance that can grow over time.
 
-- Build a useful personal system, beginning with a small, practical fitness
-  capability.
-- Explore a disciplined engineering workflow in which people and specialized
+## Kriya Stack boundary
+
+The Kriya Stack boundary covers the reusable engineering platform:
+
+- project principles and architecture-facing guidance;
+- Issues, pull requests, approval gates, handoffs, and review limits;
+- agent roles, attribution conventions, skills, and operating guidance; and
+- decision, retrospective, security-awareness, and dated provenance records.
+
+Consuming applications sit outside that boundary. They may use the platform's
+workflow and guidance, but their UI, domain behavior, data formats, runtime,
+persistence, integrations, and deployment are application concerns. The
+workout prototype in this repository is retained as a consuming-application
+and transition record; this Issue does not extract, rewrite, or remove it.
+
+## Repository documentation map
+
+This repository is the source for project guidance and implementation history.
+The related Wiki is a separately published, flat documentation surface; its
+taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyastack/issues/77).
+
+| Area | Repository location | Status and use |
+| --- | --- | --- |
+| Identity, boundary, and workflow | This README | Current repository orientation |
+| Role attribution and formal-review limits | [`docs/role-attribution.md`](docs/role-attribution.md) | Canonical current guidance |
+| Agent roles | [`.github/agents/`](.github/agents/) | Current role-specific operating guidance |
+| Skills and lifecycle guidance | [`.github/skills/`](.github/skills/) | Current reusable workflow guidance |
+| Dated roadmap evidence | [`docs/issue-48-roadmap-reconciliation.md`](docs/issue-48-roadmap-reconciliation.md) | Historical snapshot; not a current inventory |
+| Documentation freshness evidence | [`docs/issue-50-freshness-checkpoint.md`](docs/issue-50-freshness-checkpoint.md) | Dated checkpoint; not a monitoring system |
+| Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review) | Preserved record; remediation requires separate approval |
+| Consuming application | `index.html`, `app.js`, workout modules, and persistence helpers | Prototype and transition context |
+| Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
+
+The proposed Wiki bands remain navigation guidance rather than a new authority
+layer: **00** home, **10** principles, **30** architecture and decisions,
+**40** workflow and roadmaps, **50** security records, **60** application
+history, and **70** proposals. Historical records, proposals, and application
+material must retain their dates, status, and provenance rather than being
+presented as current Kriya Stack commitments.
+
+## Engineering platform goals
+
+- Provide a disciplined engineering workflow in which people and specialized
   agents collaborate on requirements, design, implementation, and review.
 - Keep project decisions and implementation history understandable to another
   engineer.
+- Support consuming applications without allowing prototype details to define
+  the platform boundary.
 
-Planned and completed activity are distinct concepts. Possible early activity
-types include outdoor or treadmill running, yoga, and strength workouts.
-Manual data import may be sufficient at first; integrations and additional
-betterment domains should be considered only when they solve a demonstrated
-need.
+Workout planning, recording, imports, and other domain behavior belong to the
+consuming application. They remain documented below only as preserved
+prototype context.
 
-## How the project should grow
+## How the platform and applications should grow
 
 Build the smallest useful version, learn from it, and add capabilities
 incrementally: skateboard -> scooter -> bicycle -> car. Avoid building for
 hypothetical scale or future features.
 
-The current skateboard version is a local browser application that uses
-browser `localStorage` for persistence. This choice is approved only for the
-skateboard version; it does not establish the application runtime, persistence,
-or deployment architecture for future versions. Technologies discussed for
-future use remain candidates, not commitments.
+For Kriya Stack, this means keeping guidance, workflow, and boundaries small
+and understandable. The retained skateboard consuming application is a local
+browser application that uses browser `localStorage` for persistence. That
+choice is limited to the prototype and does not establish the application
+runtime, persistence, or deployment architecture for future versions.
+Technologies discussed for future use remain candidates, not commitments.
 
 ## Engineering principles
 
@@ -118,8 +162,9 @@ Vidya represents learning and evidence-based knowledge.
   They have no manifest entries, avatar assets, or agent guidance in this
   experiment.
 
-The 512×512 PNGs are kept at
-`assets/avatars/{manava,sutra,dharma,karma,vidya,raksha,lekha}.png`.
+The original 512×512 role PNGs are kept at
+`assets/avatars/{manava,sutra,dharma,karma,vidya}.png`; the adopted Issue #74
+candidate assets are kept alongside them at `assets/avatars/{raksha,lekha}.png`.
 `assets/avatars/manifest.json` maps each role to its stable path, useful alt
 text, and concise description. See `assets/avatars/README.md` for provenance
 and reuse status; do not make duplicate artwork for future use such as #13.
@@ -190,7 +235,11 @@ preserve the repository's exact presentation examples.
   Example format (placeholders, not a current status):
   `ACTIVE (snapshot) — <ISO-8601 timestamp> — Source: <handoff event or comment>.`
 
-## Current repository status
+## Consuming application and transition context
+
+The following section describes the retained workout prototype. It is not a
+statement that workout behavior, local storage, GCP persistence, or deployment
+is part of the Kriya Stack platform boundary.
 
 This repository contains project guidance and a small skateboard browser
 application. Open `index.html` directly in a browser to use it. The application
@@ -244,7 +293,11 @@ Copilot skill structure and lifecycle guidance.
 Run `cscript.exe //nologo tests\security-guidance.test.js` to validate the
 security-awareness findings, handoff statuses, and scope boundaries.
 
-## Personal GCP persistence prototype
+## Consuming-application GCP persistence prototype
+
+This is application-specific transition context, not Kriya Stack platform
+architecture. The details are retained for provenance and are not changed by
+this documentation reframe.
 
 Issue #37 adds exactly two persistence modes at the service boundary:
 `local` (the existing browser Local Storage adapter) and `gcp` (the

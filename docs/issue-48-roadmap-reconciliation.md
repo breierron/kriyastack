@@ -2,6 +2,7 @@
 
 <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**
 
+**Status:** Historical snapshot; not a current roadmap inventory
 **Reconciled:** 2026-12-07T21:22:00Z
 **Issue:** [#48](https://github.com/breierron/kriyastack/issues/48)  
 **Source of truth:** GitHub Issues, pull requests, repository state, and the
