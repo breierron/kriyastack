@@ -62,14 +62,14 @@ separate approval.
 
 ## Surface-specific header guidance
 
-Use the wide header that matches the publishing surface while retaining the
-canonical square avatar as the identity anchor:
+Use the direct square avatar for GitHub comments and the wide header that
+matches the publishing surface for repository and Wiki documents:
 
-- **GitHub comments:** prefer the role's dark `*-github-dark.svg` header. Start
-  with the readable role label and use GitHub-supported HTML when practical:
+- **GitHub comments:** use the role's direct repository PNG avatar. Start with
+  the readable role label and use GitHub-supported HTML:
 
   ```markdown
-  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" width="600" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
+  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
   **Karma** — implementation update.
   ```
 
@@ -77,11 +77,11 @@ canonical square avatar as the identity anchor:
   `*-wiki-light.svg` header. Follow it with the provenance fields above so
   contribution, sources, status, and authority remain readable as text.
 
-The header image is supplemental: meaningful `alt` text must identify the
-role and surface, and the nearby Markdown role label must remain understandable
-without images. Use the exact manifest alt text, keep the existing square
-avatar available, and do not imply that a role label changes the authenticated
-account, approval, formal-review, or merge boundaries.
+The image is supplemental: meaningful `alt` text must identify the role, and
+the nearby Markdown role label must remain understandable without images. Use
+the exact manifest alt text, keep the wide headers for document surfaces, and
+do not imply that a role label changes the authenticated account, approval,
+formal-review, or merge boundaries.
 
 ### Representative repository-document example
 

@@ -47,6 +47,7 @@ taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyas
 | Dated roadmap evidence | [`docs/issue-48-roadmap-reconciliation.md`](docs/issue-48-roadmap-reconciliation.md) | Historical snapshot; not a current inventory |
 | Documentation freshness evidence | [`docs/issue-50-freshness-checkpoint.md`](docs/issue-50-freshness-checkpoint.md) | Dated checkpoint; not a monitoring system |
 | Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
+| Change-impact workflow | [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md), [implementation Issue template](.github/ISSUE_TEMPLATE/implementation.md), [pull-request template](.github/pull_request_template.md) | Current checklist for implementation-bearing Issues and pull requests |
 | Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sutra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
 | Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
 | Historical consuming application | [Wiki application history](https://github.com/breierron/kriyastack/wiki/60-Kriya-Stack-Application-History) and related decision records | Preserved history; no current runtime |
@@ -97,15 +98,16 @@ Technologies discussed for future use remain candidates, not commitments.
 ## Development workflow
 
 The intended loop is: capture a request and refine its acceptance criteria,
-resolve significant design questions, obtain Ron's explicit approval in the
-relevant Issue's comments, then assign bounded implementation work, implement
-and validate it, review and revise, and have the human owner approve and merge.
-Implementation pull requests should reference the relevant GitHub Issue (for
-example, `Closes #<number>` when the work completes it), but an Issue is not
-required for unrelated or trivial work. GitHub Issues and pull requests provide
-lifecycle visibility without requiring a project board, mandatory templates,
-or extra ceremony. The first implementation should be small enough to exercise
-this workflow as well as deliver value.
+record anticipated change impact for implementation-bearing work, resolve
+significant design questions, obtain Ron's explicit approval in the relevant
+Issue's comments, then assign bounded implementation work, implement and
+validate it, record actual impact and evidence in the pull request, review and
+revise, and have the human owner approve and merge. Implementation pull
+requests should reference the relevant GitHub Issue (for example,
+`Closes #<number>` when the work completes it). Administrative, discussion,
+research-only, and other unrelated Issues do not need the implementation
+template. See [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md)
+for the four impact decisions, template links, and role responsibilities.
 
 For ordinary project work, Ron's default entry point is Sutra. Ron brings work
 to Sutra, who coordinates handoffs to Dharma, Karma, and other specialists when
@@ -257,13 +259,13 @@ preserve the repository's exact presentation examples.
   > GitHub author byline: `@breierron` (authenticated account)
   >
   > Comment body:
-  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" width="600" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
+  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
   > **Karma** — implementation update.
   > Source: Issue #100. Status: current implementation snapshot.
   > Authority: approved scope only; Ron retains approval and merge authority.
   >
-  > Square-avatar fallback:
-  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
+  > Use the direct square avatar PNG for GitHub comments. The wide SVG
+  > headers remain available for repository and Wiki/document presentation.
 
   Repository and Wiki documents should instead use the matching light
   `*-wiki-light.svg` header. For example, this README's role guidance uses the
