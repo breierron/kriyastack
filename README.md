@@ -173,6 +173,13 @@ clear need for their responsibilities.
   They have no manifest entries, avatar assets, or agent guidance in this
   experiment.
 
+Reflection and learning are responsibilities of the existing roster rather
+than new agents. Vidya gathers and verifies evidence, Lekha checks
+documentation, Raksha checks quality and false positives, and Sutra
+coordinates the pass and records accepted follow-up. Dharma interprets
+architecture implications, Karma implements approved work, and Ron retains
+priority and approval authority.
+
 The original 512×512 role PNGs are kept at
 `assets/avatars/{manava,sutra,dharma,karma,vidya}.png`; the adopted Issue #74
 candidate assets are kept alongside them at `assets/avatars/{raksha,lekha}.png`.
