@@ -28,16 +28,14 @@ try {
       agent + " guidance should link the canonical role-attribution guidance");
     assert(guidance.indexOf("explicitly dated and sourced handoff snapshot only") !== -1,
       agent + " guidance should restrict activity to sourced snapshots");
-    assert(guidance.indexOf(manifest.roles[agent].headers.dark.asset) !== -1,
-      agent + " GitHub comments should use the role's wide dark header path");
-    assert(guidance.indexOf(manifest.roles[agent].headers.dark.alt) !== -1,
-      agent + " GitHub header should preserve the manifest accessible metadata");
+    assert(guidance.indexOf(manifest.roles[agent].asset) !== -1,
+      agent + " GitHub comments should use the role's direct avatar path");
+    assert(guidance.indexOf(manifest.roles[agent].alt) !== -1,
+      agent + " GitHub comment avatar should preserve the manifest accessible metadata");
     assert(guidance.indexOf("authenticated `@breierron` account") !== -1,
       agent + " GitHub comments should identify the authenticated account");
-    assert(guidance.indexOf("not the preferred GitHub-comment format") !== -1,
-      agent + " square avatar should not be the preferred GitHub-comment format");
-    assert(guidance.indexOf('width="96"') === -1,
-      agent + " should not present the old compact square avatar as the comment format");
+    assert(guidance.indexOf("direct square PNG is the reliable GitHub-comment format") !== -1,
+      agent + " should document the reliable direct PNG comment format");
     assert(guidance.indexOf("assets/headers/" + agent + "-wiki-light.svg") !== -1,
       agent + " should preserve the light Wiki/document header path");
   }
@@ -48,9 +46,9 @@ try {
     "CLI identity should have a text-only fallback");
   assert(readme.indexOf("GitHub author byline: `@breierron` (authenticated account)") !== -1,
     "GitHub example should distinguish the account byline from the speaking role");
-  assert(readme.indexOf("assets/headers/karma-github-dark.svg") !== -1 &&
+  assert(readme.indexOf("assets/avatars/karma.png") !== -1 &&
     readme.indexOf("**Karma** — implementation update.") !== -1,
-    "GitHub example should use the dark header and label the speaking role");
+    "GitHub example should use the direct avatar and label the speaking role");
   assert(readme.indexOf("Source: Issue #100") !== -1 &&
     readme.indexOf("Ron retains approval and merge authority") !== -1,
     "GitHub example should show source, status, and authority limits");

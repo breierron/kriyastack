@@ -10,7 +10,7 @@
 > **Craft and learning note:** Retained the source workflow and extraction safeguards while making non-goals, uncertainty, and deferred tooling visible for later bounded decisions.
 > **Sources:** [Wiki page 17](https://github.com/breierron/kriyastack/wiki/17-Kriya-Stack-Engineering-Principles-Architecture-to-Issues-PRs), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #54](https://github.com/breierron/kriyastack/issues/54), [Issue #55](https://github.com/breierron/kriyastack/issues/55), [Issue #56](https://github.com/breierron/kriyastack/issues/56), [Issue #69](https://github.com/breierron/kriyastack/issues/69), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
-> **Uncertainty and limits:** Formal ADR tools, project boards, templates, and Wiki publication workflows remain optional unless separately adopted; extraction and deletion decisions require separate approval.
+> **Uncertainty and limits:** Formal ADR tools, project boards, and Wiki publication workflows remain optional unless separately adopted. The implementation-bearing Issue and pull-request templates are current repository guidance; extraction and deletion decisions require separate approval.
 > **Authority:** Karma implemented Ron-approved scope; this guidance does not replace Ron's approval, publication, or merge authority.
 > **Scope:** Architecture-to-Issue and pull-request workflow
 > **Recorded:** 2026-12-09
@@ -74,8 +74,10 @@ A research result or approved boundary is not extraction authorization.
 
 GitHub Issues and pull requests are the lightweight work record. `Closes
 #<number>` is appropriate when a pull request completes an Issue. Formal ADR
-tools, project boards, templates, and Wiki publication workflows are optional
-unless separately adopted.
+tools, project boards, and Wiki publication workflows remain optional. Use the
+implementation-bearing Issue and pull-request templates for work that proposes
+repository changes; unrelated administrative or research-only Issues do not
+need them.
 
 ## Sources
 

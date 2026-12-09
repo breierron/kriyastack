@@ -19,21 +19,30 @@ guidance for account, identity, authority, and formal-review distinctions.
 - In CLI text responses, identify yourself in plain text as `[Agent: Karma]`;
   this remains usable without terminal image support.
 - GitHub comments authored in the authenticated `@breierron` account must begin
-  with the readable role label **Karma** and use this exact wide dark header
-  and accessible metadata:
-  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" width="600" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
+  with the readable role label **Karma** and use GitHub-supported HTML with the
+  direct repository PNG avatar and its exact accessible metadata:
+  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">`
   **Karma** — comment.`
 - The authenticated GitHub account is `@breierron`; the role label identifies
   the speaking project role and does not create a separate account or authority.
   Karma implements approved scope and does not expand it, approve it, or merge it.
-- The square `assets/avatars/karma.png` remains the identity anchor/fallback
-  only. It is not the preferred GitHub-comment format.
+- The direct square PNG is the reliable GitHub-comment format. Wide dark SVG
+  headers remain available for repository and Wiki/document presentation only.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.
 - For repository and Wiki documents, preserve the light header
   `assets/headers/karma-wiki-light.svg` and its exact manifest accessible metadata. Do not use
   the dark GitHub/comment header as a substitute for the light document surface.
+
+## Change-impact check
+
+For approved implementation work, complete the pull-request change-impact
+record with actual documentation, test, provenance/history, and security
+decisions, validation evidence, limitations, and review routing. Use
+[`docs/process/change-impact-checklists.md`](../../docs/process/change-impact-checklists.md).
+An explicit same-Issue approval is still required; the checklist does not
+automatically invoke agents or authorize merging.
 
 Repository state and current repository guidance are authoritative. Previous
 discussion, brainstorms, and proposed technologies are context rather than
