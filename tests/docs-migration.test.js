@@ -90,7 +90,6 @@ const allowedPaths = new Set([
   '.github/skills/github-pull-request-lifecycle/SKILL.md',
   'README.md',
   'docs/issue-48-roadmap-reconciliation.md',
-  'package.json',
   'tests/docs-migration.test.js',
 ]);
 for (const changedPath of changedPaths) {

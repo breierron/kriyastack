@@ -8,11 +8,9 @@ roles, approval gates, Issues, pull requests, skills, and decision records that
 help a project move from an idea to a bounded implementation without silently
 expanding scope.
 
-This repository also contains a small workout application prototype. That
-application is a consuming application and transition context for the
-engineering platform, not the identity or architectural boundary of Kriya
-Stack. Its workout, Strava, browser-storage, GCP, and deployment details remain
-preserved as application history until separately approved work moves them.
+Historical workout-application, Strava, browser-storage, GCP, and deployment
+context remains documented in the Wiki and decision records. The prototype
+runtime and its tests are not part of the current Kriya Stack repository.
 
 The name *Kriya* reflects intentional action. *Stack* reflects the layered
 engineering capabilities and reusable project guidance that can grow over time.
@@ -28,9 +26,9 @@ The Kriya Stack boundary covers the reusable engineering platform:
 
 Consuming applications sit outside that boundary. They may use the platform's
 workflow and guidance, but their UI, domain behavior, data formats, runtime,
-persistence, integrations, and deployment are application concerns. The
-workout prototype in this repository is retained as a consuming-application
-and transition record; this Issue does not extract, rewrite, or remove it.
+persistence, integrations, and deployment are application concerns. The former
+workout prototype is retained only as historical context; its runtime files
+were removed under [Issue #122](https://github.com/breierron/kriyastack/issues/122).
 
 ## Repository documentation map
 
@@ -51,7 +49,7 @@ taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyas
 | Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
 | Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sutra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
 | Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
-| Consuming application | `index.html`, `app.js`, workout modules, and persistence helpers | Prototype and transition context |
+| Historical consuming application | [Wiki application history](https://github.com/breierron/kriyastack/wiki/60-Kriya-Stack-Application-History) and related decision records | Preserved history; no current runtime |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
 
 The proposed Wiki bands remain navigation guidance rather than a new authority
@@ -70,9 +68,9 @@ presented as current Kriya Stack commitments.
 - Support consuming applications without allowing prototype details to define
   the platform boundary.
 
-Workout planning, recording, imports, and other domain behavior belong to the
-consuming application. They remain documented below only as preserved
-prototype context.
+Workout planning, recording, imports, and other domain behavior belong to a
+consuming application. They remain documented in the Wiki and decision records
+only as preserved prototype history.
 
 ## How the platform and applications should grow
 
@@ -81,10 +79,9 @@ incrementally: skateboard -> scooter -> bicycle -> car. Avoid building for
 hypothetical scale or future features.
 
 For Kriya Stack, this means keeping guidance, workflow, and boundaries small
-and understandable. The retained skateboard consuming application is a local
-browser application that uses browser `localStorage` for persistence. That
-choice is limited to the prototype and does not establish the application
-runtime, persistence, or deployment architecture for future versions.
+and understandable. The former skateboard application used browser
+`localStorage` for persistence; that historical choice does not establish the
+runtime, persistence, or deployment architecture for future applications.
 Technologies discussed for future use remain candidates, not commitments.
 
 ## Engineering principles
@@ -289,52 +286,7 @@ preserve the repository's exact presentation examples.
   Example format (placeholders, not a current status):
   `ACTIVE (snapshot) — <ISO-8601 timestamp> — Source: <handoff event or comment>.`
 
-## Consuming application and transition context
-
-The following section describes the retained workout prototype. It is not a
-statement that workout behavior, local storage, GCP persistence, or deployment
-is part of the Kriya Stack platform boundary.
-
-This repository contains project guidance and a small skateboard browser
-application. Open `index.html` directly in a browser to use it. The application
-stores planned and completed activities separately in browser `localStorage`;
-this storage choice is limited to the skateboard version. It can import run
-activities from the `activities.csv` file in a downloaded Strava export.
-Imports are additive and use the Strava activity ID to avoid adding the same
-run again; imported dates and metrics remain local to the browser.
-
-On Windows, run `cscript.exe //nologo tests\strava-import.test.js` to run the
-focused CSV import tests.
-Run `cscript.exe //nologo tests\vidya-agent.test.js` to validate the Vidya
-custom-agent configuration and invocation guidance.
-Run `cscript.exe //nologo tests\role-avatars.test.js` to validate the role
-avatar mapping and PNG assets.
-Run `cscript.exe //nologo tests\workout-calendar.test.js` to validate workout
-date handling, backward compatibility, imported fields, calendar navigation,
-and view switching.
-Run `cscript.exe //nologo tests\workout-view.test.js` to validate the
-presentation boundary between the Workouts view and app orchestration.
-Run `cscript.exe //nologo tests\frontend-crud.test.js` to validate common
-navigation, accessible page visibility, and local workout CRUD wiring.
-
-The browser app supports optional planned dates and an editable actual date
-when recording a completion. The Workouts section switches between a table and
-a native month grid; the table shows 25 workouts per page while the calendar
-and its Unscheduled workouts list remain complete. Undated records remain in
-both views. Calendar dates use local date-only values
-(`YYYY-MM-DD`), and imported Strava date text and metrics are retained.
-
-In the calendar, Tab enters at the active date cell; Left/Right move one day,
-Up/Down move one week, Home/End move to the first/last day of the week, and
-Page Up/Page Down change month. Previous month and Next month are separate
-buttons. Planned and Completed labels distinguish workout states in addition
-to the visual border treatment.
-
-The Workouts section is presentation-only code in `workout-view.js`: it owns
-table pagination, the complete calendar and unscheduled views, view controls,
-calendar keyboard behavior, and workout display formatting. `app.js` retains
-service state, forms, and import orchestration; Plan, Record, and Import remain
-in the direct-open page.
+## Validation commands
 
 Run `cscript.exe //nologo tests\agent-presentation.test.js` to validate the
 agent identity, comment, and handoff-snapshot presentation examples.
@@ -346,40 +298,6 @@ Run `cscript.exe //nologo tests\skills.test.js` to validate repository-discovere
 Copilot skill structure and lifecycle guidance.
 Run `cscript.exe //nologo tests\security-guidance.test.js` to validate the
 security-awareness findings, handoff statuses, and scope boundaries.
-
-## Consuming-application GCP persistence prototype
-
-This is application-specific transition context, not Kriya Stack platform
-architecture. The details are retained for provenance and are not changed by
-this documentation reframe.
-
-Issue #37 adds exactly two persistence modes at the service boundary:
-`local` (the existing browser Local Storage adapter) and `gcp` (the
-Node-only adapter). The browser does not load the GCP helper and never receives
-ADC credentials or client-delivered cloud configuration. The GCP adapter uses
-only project `kriyastack-dev` and bucket `gs://kriyastack-dev-workouts`.
-
-For local development, install the documented dependencies and authenticate
-the Google Cloud CLI with user Application Default Credentials:
-
-```text
-gcloud auth application-default login
-gcloud config set project kriyastack-dev
-npm install
-npm run test:gcp
-```
-
-Do not paste, copy, commit, or serve the ADC JSON file. Do not add it to
-Local Storage, browser assets, logs, or test fixtures. The helper reads ADC
-through the Google client library in the local Node process only. The helper
-uses immutable date-partitioned Parquet parts, a manifest, and a
-generation-checked `manifests/current.json`; cloud errors are returned to the
-caller and never fall back to Local Storage.
-
-Migration is deliberately explicit: create the JSON backup, validate and
-preview it, choose duplicate handling (`skip` or `replace`), run the cloud
-import, and perform read-back verification. A migration does not clear or
-rewrite the Local Storage copy.
 
 ## License
 
