@@ -1,5 +1,7 @@
 # GitHub role attribution and formal review limits
 
+![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
+
 This is the canonical repository guidance for agent role attribution on GitHub.
 Role labels and approved avatar images identify the project role speaking; they
 do not create a separate GitHub account, identity system, authority, or
@@ -57,3 +59,46 @@ check may report missing metadata, broken asset paths, stale usage, or
 inconsistent role claims; it must not rewrite assets or documents
 automatically. Do not migrate existing documents under this standard without
 separate approval.
+
+## Surface-specific header guidance
+
+Use the wide header that matches the publishing surface while retaining the
+canonical square avatar as the identity anchor:
+
+- **GitHub comments:** prefer the role's dark `*-github-dark.svg` header. Start
+  with the readable role label and use GitHub-supported HTML when practical:
+
+  ```markdown
+  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" width="600" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
+  **Karma** — implementation update.
+  ```
+
+- **Repository and Wiki documents:** prefer the role's light
+  `*-wiki-light.svg` header. Follow it with the provenance fields above so
+  contribution, sources, status, and authority remain readable as text.
+
+The header image is supplemental: meaningful `alt` text must identify the
+role and surface, and the nearby Markdown role label must remain understandable
+without images. Use the exact manifest alt text, keep the existing square
+avatar available, and do not imply that a role label changes the authenticated
+account, approval, formal-review, or merge boundaries.
+
+### Representative repository-document example
+
+The light header above is a representative repository-document use. A
+materially revised document can continue with a concise, readable block:
+
+```text
+Role: Karma — implementation
+Authenticated account: @breierron
+Date: 2026-12-09
+Contribution: Updated role-attribution presentation guidance.
+Sources: Issue #100 and docs/role-attribution.md
+Status: current guidance
+Authority: Implemented Ron-approved scope; Ron retains publication, approval,
+and merge authority.
+```
+
+The authenticated account remains the author of record. Headers identify
+project-role presentation only; they do not create a separate account,
+approval, review, or merge mechanism.

@@ -251,8 +251,20 @@ preserve the repository's exact presentation examples.
 
   > GitHub author byline: `@breierron` (authenticated account)
   >
-  > Comment body: **Karma** — implementation update.
+  > Comment body:
+  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" width="600" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
+  > **Karma** — implementation update.
+  > Source: Issue #100. Status: current implementation snapshot.
+  > Authority: approved scope only; Ron retains approval and merge authority.
+  >
+  > Square-avatar fallback:
   > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
+
+  Repository and Wiki documents should instead use the matching light
+  `*-wiki-light.svg` header. For example, this README's role guidance uses the
+  light Sutra header in [`docs/role-attribution.md`](docs/role-attribution.md),
+  followed by readable provenance text. Headers supplement, rather than
+  replace, the existing square avatars and text labels.
 
   A labelled comment identifies project-role content; it is not a formal
   GitHub review event, a separate account, or an approval. GitHub's
