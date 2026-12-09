@@ -74,7 +74,7 @@ approval, or merging.
 
 For code or configuration that can change browser storage, GCP snapshot
 integrity, or ADC/runtime permissions, link the
-[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
 and record one status for each finding:
 
 1. Browser `localStorage` contains unencrypted personal workout and

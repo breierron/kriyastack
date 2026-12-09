@@ -103,7 +103,7 @@ guidance for account, identity, authority, and formal-review distinctions.
 
 When routing approved work that can change browser storage, GCP snapshot
 integrity, or ADC/runtime permissions, include a link to the
-[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
 and require the implementation handoff or pull request to state **addressed**,
 **deferred**, or **unaffected** for each of its three findings:
 

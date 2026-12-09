@@ -48,7 +48,7 @@ taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyas
 | Documentation freshness evidence | [`docs/issue-50-freshness-checkpoint.md`](docs/issue-50-freshness-checkpoint.md) | Dated checkpoint; not a monitoring system |
 | Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
 | Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sutra study and Issue #98 current-agent headers; additive manifest shape and read-only Darpan path |
-| Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review) | Preserved record; remediation requires separate approval |
+| Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
 | Consuming application | `index.html`, `app.js`, workout modules, and persistence helpers | Prototype and transition context |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
 
@@ -209,7 +209,7 @@ existing square icon; their use is governed by the canonical
 
 ## Security boundaries for future work
 
-The [Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+The [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
 identified three medium-severity findings that remain visible during future
 work:
 

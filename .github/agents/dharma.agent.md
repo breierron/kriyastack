@@ -176,7 +176,7 @@ imply that the review was recorded.
 
 For an implementation handoff or pull request affecting browser storage, GCP
 snapshot integrity, or ADC/runtime permissions, check the
-[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
 and require a per-finding status of **addressed**, **deferred**, or
 **unaffected**:
 

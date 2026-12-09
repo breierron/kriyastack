@@ -7,7 +7,7 @@
 **Issue:** [#48](https://github.com/breierron/kriyastack/issues/48)  
 **Source of truth:** GitHub Issues, pull requests, repository state, and the
 complete Wiki read at the snapshot timestamp above.
-**Published roadmap:** [Kriya Stack Completion Roadmap](https://github.com/breierron/kriyastack/wiki/Kriya-Stack-Completion-Roadmap)
+**Published roadmap:** [Kriya Stack Completion Roadmap](https://github.com/breierron/kriyastack/wiki/42-Kriya-Stack-Roadmap-Completion-Snapshot)
 
 This record accompanies the Wiki reconciliation. It is documentation evidence,
 not an authorization for application, agent, workflow, security-remediation,
