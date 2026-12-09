@@ -2,15 +2,24 @@
 
 # Architecture to Issues and Pull Requests
 
+> **Role:** Karma — implementation
+> **Authenticated account:** @breierron
+> **Date:** 2026-12-09
+> **Contribution:** Migrated the durable architecture-to-Issue and pull-request workflow from Wiki page 17 into this repository document.
+> **Public rationale:** Preserve the boundary between architectural reasoning, approved work, implementation, review, and human merge decisions.
+> **Craft and learning note:** Retained the source workflow and extraction safeguards while making non-goals, uncertainty, and deferred tooling visible for later bounded decisions.
+> **Sources:** [Wiki page 17](https://github.com/breierron/kriyastack/wiki/17-Kriya-Stack-Engineering-Principles-Architecture-to-Issues-PRs), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #54](https://github.com/breierron/kriyastack/issues/54), [Issue #55](https://github.com/breierron/kriyastack/issues/55), [Issue #56](https://github.com/breierron/kriyastack/issues/56), [Issue #69](https://github.com/breierron/kriyastack/issues/69), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
+> **Uncertainty and limits:** Formal ADR tools, project boards, templates, and Wiki publication workflows remain optional unless separately adopted; extraction and deletion decisions require separate approval.
+> **Authority:** Karma implemented Ron-approved scope; this guidance does not replace Ron's approval, publication, or merge authority.
 > **Scope:** Architecture-to-Issue and pull-request workflow
-> **Authority:** Does not replace Ron's approval gate or merge authority.
 > **Recorded:** 2026-12-09
-> **Provenance:** Durable sections of [Wiki page 17](https://github.com/breierron/kriyastack/wiki/17-Kriya-Stack-Engineering-Principles-Architecture-to-Issues-PRs), migrated under approved [Issue #106](https://github.com/breierron/kriyastack/issues/106); source publication provenance includes Issue #69 and Wiki commit `4af5117`.
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#54](https://github.com/breierron/kriyastack/issues/54), [#55](https://github.com/breierron/kriyastack/issues/55), [#56](https://github.com/breierron/kriyastack/issues/56), [#69](https://github.com/breierron/kriyastack/issues/69)
-> **Remaining uncertainty:** Formal ADR tools, project boards, templates, and Wiki publication workflows remain optional unless separately adopted.
 > **Boundary:** This document records delivery principles only; it does not authorize repository creation, migration, plugin/runtime work, deletion, or merge.
-> **Initial Security Review:** Unaffected — browser `localStorage` privacy; independent GCP snapshot-integrity authentication; ADC/runtime permission boundaries.
+> **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+> - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
+> - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
+> - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 
 Architecture documentation explains **why**. Issues and pull requests show
 **what was approved, changed, and validated**.

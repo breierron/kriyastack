@@ -2,15 +2,24 @@
 
 # Agentic Workflow Boundaries
 
+> **Role:** Karma — implementation
+> **Authenticated account:** @breierron
+> **Date:** 2026-12-09
+> **Contribution:** Migrated the durable agentic-stack principles from Wiki page 13 into this repository document.
+> **Public rationale:** Establish explicit workflow, authority, oversight, observability, testing, security, and cost boundaries without creating runtime behavior.
+> **Craft and learning note:** Grouped principles by decision boundary and retained unresolved thresholds as uncertainty so the document guides bounded work without becoming an unapproved system design.
+> **Sources:** [Wiki page 13](https://github.com/breierron/kriyastack/wiki/13-Kriya-Stack-Engineering-Principles-Agentic-Stacks), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
+> **Uncertainty and limits:** Exact thresholds, retention periods, budgets, and evaluation pass rates remain future Kriya Stack decisions; implementation and infrastructure are out of scope.
+> **Authority:** Karma implemented Ron-approved scope; these principles do not create agents, approve work, or replace Ron's human authority.
 > **Scope:** Agentic engineering stack principles and workflow boundaries
-> **Authority:** Guidance bounded by repository decisions and approved work; Ron retains final authority.
 > **Recorded:** 2026-12-09
-> **Provenance:** Durable sections of [Wiki page 13](https://github.com/breierron/kriyastack/wiki/13-Kriya-Stack-Engineering-Principles-Agentic-Stacks), migrated under approved [Issue #106](https://github.com/breierron/kriyastack/issues/106); source publication provenance is the 2026-12-07 Wiki record.
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#77](https://github.com/breierron/kriyastack/issues/77)
-> **Remaining uncertainty:** Exact thresholds, retention periods, budgets, and evaluation pass rates remain future Kriya Stack decisions.
 > **Boundary:** This document defines principles only; it does not create agents, automation, credentials, runtime behavior, infrastructure, or security remediation.
-> **Initial Security Review:** Unaffected — browser `localStorage` privacy; independent GCP snapshot-integrity authentication; ADC/runtime permission boundaries.
+> **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+> - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
+> - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
+> - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 
 Build the smallest, most understandable system that reliably solves the task.
 Use ordinary code or a predefined workflow when predictable; introduce agent

@@ -2,15 +2,24 @@
 
 # Knowledge Model
 
+> **Role:** Karma — implementation
+> **Authenticated account:** @breierron
+> **Date:** 2026-12-09
+> **Contribution:** Migrated the durable knowledge-model sections from Wiki page 11 into this repository document.
+> **Public rationale:** Establish a repository-readable authority model while preserving the Wiki source, provenance, uncertainty, and approval boundary under Issue #106.
+> **Craft and learning note:** Separated durable knowledge layers from context-dependent practices and retained source links so future revisions can distinguish guidance from evidence without exposing private reasoning.
+> **Sources:** [Wiki page 11](https://github.com/breierron/kriyastack/wiki/11-Kriya-Stack-Engineering-Principles-Agent-Knowledge), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
+> **Uncertainty and limits:** External link behavior and later proposal acceptance remain subject to their source records; application behavior is out of scope.
+> **Authority:** Karma implemented Ron-approved scope; repository guidance does not replace Ron's human approval, publication, or merge authority.
 > **Scope:** Agent knowledge and context architecture
-> **Authority:** Repository guidance; approved Issues and Ron's authority control implementation and publication.
 > **Recorded:** 2026-12-09
-> **Provenance:** Durable sections of [Wiki page 11](https://github.com/breierron/kriyastack/wiki/11-Kriya-Stack-Engineering-Principles-Agent-Knowledge), migrated under approved [Issue #106](https://github.com/breierron/kriyastack/issues/106); source publication provenance includes Issue #67 and Wiki commit `0082f14`.
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#67](https://github.com/breierron/kriyastack/issues/67), [#77](https://github.com/breierron/kriyastack/issues/77)
-> **Remaining uncertainty:** External link behavior and later proposal acceptance remain subject to their source records.
 > **Boundary:** This document records guidance only; it does not authorize runtime changes, agent creation, automation, security remediation, or publication beyond approved work.
-> **Initial Security Review:** Unaffected — browser `localStorage` privacy; independent GCP snapshot-integrity authentication; ADC/runtime permission boundaries.
+> **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+> - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
+> - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
+> - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 
 Kriya Stack uses layered knowledge so agents can distinguish current authority
 from helpful but unconfirmed context. Authority depends on source and

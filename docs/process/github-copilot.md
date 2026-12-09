@@ -2,15 +2,24 @@
 
 # GitHub and Copilot
 
+> **Role:** Karma — implementation
+> **Authenticated account:** @breierron
+> **Date:** 2026-12-09
+> **Contribution:** Migrated the durable GitHub and Copilot platform practices from Wiki page 14 into this repository document.
+> **Public rationale:** Make traceability, role boundaries, and delivery authority available in the repository without changing platform configuration.
+> **Craft and learning note:** Kept platform capabilities separate from local authority rules and marked changing product behavior as contextual so the guidance remains readable and revisable.
+> **Sources:** [Wiki page 14](https://github.com/breierron/kriyastack/wiki/14-Kriya-Stack-Engineering-Principles-GitHub-Copilot), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
+> **Uncertainty and limits:** GitHub and Copilot capabilities and plan availability change over time; recheck current product behavior before relying on it.
+> **Authority:** Karma implemented Ron-approved scope; this document does not configure GitHub/Copilot or replace Ron's human approval and merge authority.
 > **Scope:** GitHub and Copilot platform practices
-> **Authority:** Repository guidance; does not change agent behavior or platform configuration.
 > **Recorded:** 2026-12-09
-> **Provenance:** Durable sections of [Wiki page 14](https://github.com/breierron/kriyastack/wiki/14-Kriya-Stack-Engineering-Principles-GitHub-Copilot), migrated under approved [Issue #106](https://github.com/breierron/kriyastack/issues/106); source publication provenance includes Issue #67 and Wiki commit `0082f14`.
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#67](https://github.com/breierron/kriyastack/issues/67), [#77](https://github.com/breierron/kriyastack/issues/77)
-> **Remaining uncertainty:** GitHub and Copilot capabilities and plan availability change over time; recheck current product behavior before relying on it.
 > **Boundary:** This document records local delivery guidance only; it does not configure GitHub/Copilot, create agents or automation, or authorize implementation or merge.
-> **Initial Security Review:** Unaffected — browser `localStorage` privacy; independent GCP snapshot-integrity authentication; ADC/runtime permission boundaries.
+> **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+> - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
+> - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
+> - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 
 Kriya Stack uses GitHub and Copilot as a platform for creating software.
 GitHub is the system of record for consequential work. Copilot and its agents

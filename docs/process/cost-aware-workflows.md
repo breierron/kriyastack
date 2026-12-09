@@ -2,15 +2,24 @@
 
 # Cost-Aware Workflows
 
+> **Role:** Karma — implementation
+> **Authenticated account:** @breierron
+> **Date:** 2026-12-09
+> **Contribution:** Migrated the durable cost-aware workflow principles from Wiki page 16 into this repository document.
+> **Public rationale:** Make bounded, measurable, and safe stopping practices available without selecting models or authorizing spending.
+> **Craft and learning note:** Distinguished durable cost principles from time-sensitive pricing and quota details so the guidance remains useful without pretending current product values are permanent.
+> **Sources:** [Wiki page 16](https://github.com/breierron/kriyastack/wiki/16-Kriya-Stack-Engineering-Principles-Cost-Aware-Workflows), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
+> **Uncertainty and limits:** Pricing, allowances, credits, multipliers, quotas, and budget behavior are time-sensitive; operational choices are out of scope.
+> **Authority:** Karma implemented Ron-approved scope; this guidance does not approve spending, introduce services, or bypass human authority.
 > **Scope:** Cost-aware agentic workflows
-> **Authority:** Guidance; does not approve spending or introduce services.
 > **Recorded:** 2026-12-09
-> **Provenance:** Durable sections of [Wiki page 16](https://github.com/breierron/kriyastack/wiki/16-Kriya-Stack-Engineering-Principles-Cost-Aware-Workflows), migrated under approved [Issue #106](https://github.com/breierron/kriyastack/issues/106); source publication provenance includes Issue #67 and Wiki commit `0082f14`.
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#67](https://github.com/breierron/kriyastack/issues/67), [#77](https://github.com/breierron/kriyastack/issues/77)
-> **Remaining uncertainty:** Pricing, allowances, credits, multipliers, quotas, and budget behavior are time-sensitive.
 > **Boundary:** This document records stopping and decision principles only; it does not select models, authorize spending, create services, or bypass approval, security review, validation, or merge authority.
-> **Initial Security Review:** Unaffected — browser `localStorage` privacy; independent GCP snapshot-integrity authentication; ADC/runtime permission boundaries.
+> **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+> - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
+> - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
+> - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 
 Cost awareness is part of workflow design, not an after-the-fact billing
 exercise. Before invoking an agent, define the smallest useful question or

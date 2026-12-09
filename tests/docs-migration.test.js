@@ -22,6 +22,24 @@ const requiredMetadata = [
   'Boundary:',
   'Initial Security Review:',
 ];
+const requiredProvenance = [
+  'Role:',
+  'Authenticated account:',
+  'Date:',
+  'Contribution:',
+  'Public rationale:',
+  'Craft and learning note:',
+  'Sources:',
+  'Status:',
+  'Uncertainty and limits:',
+  'Authority:',
+];
+const securityReviewUrl = 'https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review';
+const securityFindings = [
+  'Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.',
+  'GCP snapshot integrity metadata is not independently authenticated — **unaffected**.',
+  'ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.',
+];
 
 for (const [relativePath, wikiPage] of destinations) {
   const file = path.join(root, relativePath);
@@ -29,11 +47,11 @@ for (const [relativePath, wikiPage] of destinations) {
   const text = fs.readFileSync(file, 'utf8');
   assert.match(text, /^\!\[.*\]\(\.\.\/\.\.\/assets\/headers\/karma-wiki-light\.svg\)/);
   for (const field of requiredMetadata) assert.match(text, new RegExp(`^> \\\\*\\\\*${field}`, 'm'));
+  for (const field of requiredProvenance) assert.match(text, new RegExp(`^> \\\\*\\\\*${field}`, 'm'));
   assert.match(text, new RegExp(`https://github\\.com/breierron/kriyastack/wiki/${wikiPage}`));
   assert.match(text, /Issue #106/);
-  assert.match(text, /browser `localStorage` privacy/);
-  assert.match(text, /GCP snapshot-integrity authentication/);
-  assert.match(text, /ADC\/runtime permission boundaries/);
+  assert.match(text, new RegExp(securityReviewUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  for (const finding of securityFindings) assert.match(text, new RegExp(finding.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.doesNotMatch(text, /Legacy|compatibility stub|legacy authority/i);
   for (const [, target] of text.matchAll(/\]\(([^)#]+\.md)(?:#[^)]+)?\)/g)) {
     if (/^[a-z]+:\/\//i.test(target)) continue;
@@ -44,4 +62,16 @@ for (const [relativePath, wikiPage] of destinations) {
 const files = destinations.map(([relativePath]) => fs.readFileSync(path.join(root, relativePath), 'utf8'));
 assert.equal(files.filter((text) => text.includes('Legacy')).length, 0);
 assert.equal(files.filter((text) => text.includes('compatibility stub')).length, 0);
+
+const { execFileSync } = require('node:child_process');
+const changedPaths = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD'], { encoding: 'utf8' })
+  .trim().split(/\r?\n/).filter(Boolean);
+const allowedPaths = new Set([
+  ...destinations.map(([relativePath]) => relativePath),
+  'package.json',
+  'tests/docs-migration.test.js',
+]);
+for (const changedPath of changedPaths) {
+  assert.equal(allowedPaths.has(changedPath), true, `out-of-scope changed path: ${changedPath}`);
+}
 console.log(`Validated ${destinations.length} exact Wiki migration destinations and metadata.`);
