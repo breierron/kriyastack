@@ -2,6 +2,10 @@
 
 # Architecture to Issues and Pull Requests
 
+
+Architecture documentation explains **why**. Issues and pull requests show
+**what was approved, changed, and validated**.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -11,7 +15,7 @@
 > **Sources:** [Wiki page 17](https://github.com/breierron/kriyastack/wiki/17-Kriya-Stack-Engineering-Principles-Architecture-to-Issues-PRs), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #54](https://github.com/breierron/kriyastack/issues/54), [Issue #55](https://github.com/breierron/kriyastack/issues/55), [Issue #56](https://github.com/breierron/kriyastack/issues/56), [Issue #69](https://github.com/breierron/kriyastack/issues/69), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** Formal ADR tools, project boards, and Wiki publication workflows remain optional unless separately adopted. The implementation-bearing Issue and pull-request templates are current repository guidance; extraction and deletion decisions require separate approval.
-> **Authority:** Karma implemented Ron-approved scope; this guidance does not replace Ron's approval, publication, or merge authority.
+> **Authority:** Karma implemented Mānava-approved scope; this guidance does not replace Mānava's approval, publication, or merge authority.
 > **Scope:** Architecture-to-Issue and pull-request workflow
 > **Recorded:** 2026-12-09
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#54](https://github.com/breierron/kriyastack/issues/54), [#55](https://github.com/breierron/kriyastack/issues/55), [#56](https://github.com/breierron/kriyastack/issues/56), [#69](https://github.com/breierron/kriyastack/issues/69)
@@ -21,12 +25,9 @@
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 > **Owner:** Sutra
-> **Reviewers:** Dharma / Vidya / Ron
+> **Reviewers:** Dharma / Vidya / Mānava
 > **Review cadence:** When related guidance changes, and at other defined review points
-> **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Architecture documentation explains **why**. Issues and pull requests show
-**what was approved, changed, and validated**.
+> **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
 
 ## The delivery path
 
@@ -40,7 +41,7 @@ Architecture documentation explains **why**. Issues and pull requests show
    document validation and limitations, and identify relevant implications.
 5. **Specialist review:** obtain applicable review and resolve or escalate
    findings.
-6. **Human decision:** Ron performs final review and decides whether to merge.
+6. **Human decision:** Mānava performs final review and decides whether to merge.
 7. **Record the result:** distinguish proposed, accepted, deferred, and
    rejected options after the decision is actually made.
 

@@ -34,8 +34,8 @@ try {
     assert(text.indexOf("formal GitHub reviews") !== -1 &&
       text.indexOf("merge") !== -1,
       adopted[i] + " should preserve formal-review and merge limits");
-    assert(text.indexOf("Ron remains the human owner") !== -1,
-      adopted[i] + " should preserve Ron's authority");
+    assert(text.indexOf("Mānava remains the human owner") !== -1,
+      adopted[i] + " should preserve Mānava's authority");
     for (j = 0; j < requiredSections.length; j += 1) {
       assert(text.indexOf(requiredSections[j]) !== -1,
         adopted[i] + " should define " + requiredSections[j]);

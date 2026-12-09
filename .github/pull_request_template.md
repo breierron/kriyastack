@@ -38,7 +38,7 @@
 
 ## Authority and limitations
 
-- [ ] Ron approved the linked Issue before implementation.
+- [ ] Mānava approved the linked Issue through the authenticated `@breierron` account before implementation.
 - [ ] This PR does not claim automatic agent invocation or monitoring.
-- [ ] This PR does not replace Ron's final review or merge decision.
+- [ ] This PR does not replace Mānava's final review or merge decision.
 

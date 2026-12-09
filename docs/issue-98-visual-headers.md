@@ -2,6 +2,9 @@
 
 ![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
 
+This document records the current wide header set and the rules for using it
+on GitHub comments and repository or Wiki documents.
+
 **Role:** Karma — implementation
 
 **Authenticated account:** `@breierron` (the GitHub account shown by the
@@ -53,6 +56,7 @@ and `description`.
 
 | Role | Devanāgarī / IAST | Dictionary gloss | Project metaphor | Dark | Light |
 | --- | --- | --- | --- | --- | --- |
+| Mānava | — | abstract human-owner role | Discernment and human judgment without depicting a literal person. | [GitHub](../assets/headers/manava-github-dark.svg) | [Wiki](../assets/headers/manava-wiki-light.svg) |
 | Sutra | सूत्र / Sūtra | thread, cord; concise rule or framework | Connects guidance, evidence, and workflow into a usable thread. | [GitHub](../assets/headers/sutra-github-dark.svg) | [Wiki](../assets/headers/sutra-wiki-light.svg) |
 | Dharma | धर्म / Dharma | order, rule, duty, virtue, justice; essential quality | A balanced axis for principled review. | [GitHub](../assets/headers/dharma-github-dark.svg) | [Wiki](../assets/headers/dharma-wiki-light.svg) |
 | Karma | कर्म / Karma (lemma karman) | action, work, deed, function, duty, practice | Ascending steps turn approved intent into tested work. | [GitHub](../assets/headers/karma-github-dark.svg) | [Wiki](../assets/headers/karma-wiki-light.svg) |
@@ -102,3 +106,10 @@ findings **unaffected**:
 3. Runtime-dependent ADC permissions: unaffected.
 
 Remediation remains outside this Issue and requires separate approval.
+
+## Revision record
+
+**2026-12-09 — Mānava header addition:** Added the abstract human-owner
+header pair and manifest metadata for consistent role presentation. The
+authenticated account, approval, publication, and merge boundaries remain
+separate from the project-role artwork.

@@ -18,12 +18,14 @@ try {
   var dharma = readRepositoryFile(".github\\agents\\dharma.agent.md");
   var karma = readRepositoryFile(".github\\agents\\karma.agent.md");
 
-  assertContains(readme, '| **Vidya**<br><img src="assets/avatars/vidya.png" width="96" alt="Vidya: a teal magnifying glass and evidence diamonds above an open book.">',
-    "The README role table should show Vidya's avatar with its exact alt text");
+  assertContains(readme, "### Vidya",
+    "The README role block should name Vidya");
+  assertContains(readme, '<img src="assets/headers/vidya-github-dark.svg" width="320" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.">',
+    "The README role block should show Vidya's wide header with its exact alt text");
   assertContains(readme, "assets/avatars/{manava,sutra,dharma,karma,vidya}.png",
     "The README asset list should include Vidya");
-  assertContains(agent, "avatar and its exact alt text from `assets/avatars/manifest.json`",
-    "Vidya's GitHub comment guidance should use its manifest avatar and alt text");
+  assertContains(agent, "wide dark GitHub/comment header and its exact manifest accessible metadata",
+    "Vidya's GitHub comment guidance should use its manifest header and alt text");
   assertContains(agent, "name: Vidya", "The agent should use the recommended display name");
   assertContains(agent, "target: github-copilot", "The agent should target the Copilot host");
   assertContains(

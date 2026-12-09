@@ -2,6 +2,12 @@
 
 # GitHub and Copilot
 
+
+Kriya Stack uses GitHub and Copilot as a platform for creating software.
+GitHub is the system of record for consequential work. Copilot and its agents
+are bounded collaborators that inspect context, refine work, research,
+implement approved changes, and prepare reviews.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -11,7 +17,7 @@
 > **Sources:** [Wiki page 14](https://github.com/breierron/kriyastack/wiki/14-Kriya-Stack-Engineering-Principles-GitHub-Copilot), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** GitHub and Copilot capabilities and plan availability change over time; recheck current product behavior before relying on it.
-> **Authority:** Karma implemented Ron-approved scope; this document does not configure GitHub/Copilot or replace Ron's human approval and merge authority.
+> **Authority:** Karma implemented Mānava-approved scope; this document does not configure GitHub/Copilot or replace Mānava's human approval and merge authority.
 > **Scope:** GitHub and Copilot platform practices
 > **Recorded:** 2026-12-09
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#67](https://github.com/breierron/kriyastack/issues/67), [#77](https://github.com/breierron/kriyastack/issues/77)
@@ -21,14 +27,9 @@
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 > **Owner:** Sutra
-> **Reviewers:** Vidya / Dharma / Ron
+> **Reviewers:** Vidya / Dharma / Mānava
 > **Review cadence:** When related guidance changes, and at other defined review points
-> **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Kriya Stack uses GitHub and Copilot as a platform for creating software.
-GitHub is the system of record for consequential work. Copilot and its agents
-are bounded collaborators that inspect context, refine work, research,
-implement approved changes, and prepare reviews.
+> **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
 
 ## Traceable work
 

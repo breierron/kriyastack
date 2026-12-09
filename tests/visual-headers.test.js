@@ -76,6 +76,20 @@ try {
   assert(manifest.roles.sutra.headers.dark.asset === "assets/headers/sutra-github-dark.svg" &&
     manifest.roles.sutra.headers.light.asset === "assets/headers/sutra-wiki-light.svg",
     "Existing Sutra headers must remain discoverable");
+  assert(manifest.roles.manava && manifest.roles.manava.headers &&
+    manifest.roles.manava.headers.dark.asset === "assets/headers/manava-github-dark.svg" &&
+    manifest.roles.manava.headers.light.asset === "assets/headers/manava-wiki-light.svg",
+    "Abstract Manava must have both wide header surfaces");
+  assert(manifest.roles.manava.visualPersonality &&
+    manifest.roles.manava.visualPersonality.assetVersion === "1.0" &&
+    manifest.roles.manava.visualPersonality.authorityBoundary,
+    "Manava must have versioned visual metadata and an authority boundary");
+  assert(manifest.roles.manava.headers.dark.alt.indexOf("abstract Manava icon") !== -1 &&
+    manifest.roles.manava.headers.light.alt.indexOf("abstract Manava icon") !== -1,
+    "Manava headers must preserve accessible abstract-role descriptions");
+  assert(fso.FileExists(fso.BuildPath(repositoryRoot, manifest.roles.manava.headers.dark.asset)) &&
+    fso.FileExists(fso.BuildPath(repositoryRoot, manifest.roles.manava.headers.light.asset)),
+    "Manava wide header assets must exist");
   assert(design.indexOf("The consistency path remains a proposal and read-only path") !== -1 &&
     design.indexOf("must never redraw, replace, publish, approve, retire, merge") !== -1 &&
     design.indexOf("unaffected") !== -1 &&

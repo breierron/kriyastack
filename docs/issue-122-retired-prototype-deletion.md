@@ -2,6 +2,9 @@
 
 # Issue #122 Retired Prototype Deletion Record
 
+This record lists the retired workout prototype files that were removed and
+the evidence that the platform guidance and historical records remain.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09

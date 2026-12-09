@@ -11,11 +11,11 @@ approval mechanism. Use the exact avatar asset and alt text from
 GitHub continues to show the authenticated account as the comment or document
 author. A labelled comment is attributed project-role content, not a formal
 GitHub review event. A role label such as **Dharma** or **Karma** must not be
-presented as a GitHub account, a formal review event, or Ron's approval.
+presented as a GitHub account, a formal review event, or Mānava's approval.
 
-Ron remains the human owner with final product, architecture, approval, and
+Mānava remains the human owner with final product, architecture, approval, and
 merge authority. Dharma's architecture review and Karma's implementation
-attribution are specialist role conventions only; neither replaces Ron's
+attribution are specialist role conventions only; neither replaces Mānava's
 authority or authorizes a merge.
 
 ## Authorship and provenance standard
@@ -54,7 +54,7 @@ remaining uncertainty. Keep the historical record discoverable through Git,
 Wiki history, or an explicit revision section.
 
 Role labels must not claim a private chain-of-thought, a separate GitHub
-identity, a formal GitHub review event, or Ron's approval. A read-only drift
+identity, a formal GitHub review event, or Mānava's approval. A read-only drift
 check may report missing metadata, broken asset paths, stale usage, or
 inconsistent role claims; it must not rewrite assets or documents
 automatically. Do not migrate existing documents under this standard without
@@ -62,14 +62,14 @@ separate approval.
 
 ## Surface-specific header guidance
 
-Use the direct square avatar for GitHub comments and the wide header that
+Use the wide dark header for GitHub comments and the wide light header that
 matches the publishing surface for repository and Wiki documents:
 
-- **GitHub comments:** use the role's direct repository PNG avatar. Start with
+- **GitHub comments:** use the role's `*-github-dark.svg` header. Start with
   the readable role label and use GitHub-supported HTML:
 
   ```markdown
-  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
+  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
   **Karma** — implementation update.
   ```
 
@@ -79,8 +79,9 @@ matches the publishing surface for repository and Wiki documents:
 
 The image is supplemental: meaningful `alt` text must identify the role, and
 the nearby Markdown role label must remain understandable without images. Use
-the exact manifest alt text, keep the wide headers for document surfaces, and
-do not imply that a role label changes the authenticated account, approval,
+the exact manifest alt text. The wide dark header is the standard
+GitHub/comment byline; use the direct square PNG only as a rendering fallback.
+Do not imply that a role label changes the authenticated account, approval,
 formal-review, or merge boundaries.
 
 ### Representative repository-document example
@@ -95,7 +96,7 @@ Date: 2026-12-09
 Contribution: Updated role-attribution presentation guidance.
 Sources: Issue #100 and docs/role-attribution.md
 Status: current guidance
-Authority: Implemented Ron-approved scope; Ron retains publication, approval,
+Authority: Implemented Mānava-approved scope; Mānava retains publication, approval,
 and merge authority.
 ```
 

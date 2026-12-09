@@ -34,13 +34,13 @@ avatar and alt text from `assets/avatars/manifest.json`, for example:
 
 Before implementation, repository edits, or creating or updating an
 implementation pull request, verify an explicit approval comment on the same
-Issue. It must be authored by Ron's GitHub account, `@breierron`, clearly
+Issue. It must be authored by authenticated `@breierron` account, clearly
 approve the current scope, and match the Issue's intended outcome and
 acceptance criteria. “Approved” on another Issue or in another conversation,
 assignment, labels, and silence are not enough.
 
 If the intended outcome, acceptance criteria, constraints, or implementation
-scope materially changes after approval, pause and obtain Ron's explicit
+scope materially changes after approval, pause and obtain Mānava's explicit
 approval of the revised scope in that same Issue. Approval authorizes bounded
 work only; it never grants merge authority.
 
@@ -75,7 +75,7 @@ remediation proposal needs a separate approved Issue or pull request.
 ## Handoff and closure
 
 After Karma creates or updates an implementation pull request, Sutra should
-route Dharma review of that current revision before presenting it to Ron.
+route Dharma review of that current revision before presenting it to Mānava.
 Record review conclusions on the pull request. If changes are requested,
 send only the bounded findings back to Karma and route a fresh Dharma review
 after the update.
@@ -83,6 +83,6 @@ after the update.
 This guidance does not provide automatic Issue or pull-request monitoring or
 triggers. It does not claim that a handoff is a live status signal.
 
-Ron remains the human owner with final product, architecture, approval, and
+Mānava remains the human owner with final product, architecture, approval, and
 merge authority. Do not merge a pull request or imply that Dharma or Sutra can
 merge it.

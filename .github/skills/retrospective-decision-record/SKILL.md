@@ -66,7 +66,7 @@ page, or change a repository file. Do not automatically create or update
 Issues, pull requests, Wiki pages, memory, Chronicle entries, or other
 records.
 
-Ron remains the human owner with final product, architecture, publication, and
+Mānava remains the human owner with final product, architecture, publication, and
 merge authority. Recommendations and proposed follow-up Issues require human
 review and approval. Do not imply automatic monitoring, background study, or
 live triggers.

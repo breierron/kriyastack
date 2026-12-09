@@ -35,7 +35,7 @@ try {
     "Process guidance should link the exact templates");
   assert(processDoc.indexOf("Dharma") !== -1 &&
     processDoc.indexOf("risk-based") !== -1 &&
-    processDoc.indexOf("Ron") !== -1,
+    processDoc.indexOf("Mānava") !== -1,
     "Process guidance should define review routing and authority");
 
   for (i = 0; i < impactFields.length; i += 1) {
@@ -55,23 +55,23 @@ try {
     readme.indexOf(".github/ISSUE_TEMPLATE/implementation.md") !== -1 &&
     readme.indexOf(".github/pull_request_template.md") !== -1,
     "README should link the current change-impact process and templates");
-  assert(readme.indexOf("assets/avatars/karma.png") !== -1 &&
-    readme.indexOf("direct square avatar") !== -1,
-    "README should document the reliable direct PNG comment convention");
+  assert(readme.indexOf("assets/headers/karma-github-dark.svg") !== -1 &&
+    readme.indexOf("wide dark") !== -1,
+    "README should document the standard wide dark comment convention");
   assert(readme.indexOf("assets/headers/karma-github-dark.svg\" width=\"600\"") === -1,
-    "README comment example should not use the fragile wide SVG header");
+    "README comment example should not use a fixed-width wide SVG header");
 
   for (i = 0; i < agents.length; i += 1) {
     agentText = read(".github\\agents\\" + agents[i] + ".agent.md");
     assert(agentText.indexOf("change-impact-checklists.md") !== -1,
       agents[i] + " guidance should link the change-impact process");
-    assert(agentText.indexOf("assets/avatars/" + agents[i] + ".png") !== -1,
-      agents[i] + " guidance should use the direct PNG comment convention");
+    assert(agentText.indexOf("assets/headers/" + agents[i] + "-github-dark.svg") !== -1,
+      agents[i] + " guidance should use the wide dark comment convention");
     assert(agentText.indexOf("assets/headers/" + agents[i] + "-github-dark.svg\" width=\"600\"") === -1,
       agents[i] + " guidance should not prescribe the fragile wide SVG comment header");
   }
 
-  WScript.Echo("Change-impact workflow and reliable comment-image tests passed.");
+  WScript.Echo("Change-impact workflow and wide comment-image tests passed.");
 } catch (error) {
   WScript.Echo("Change-impact workflow tests failed: " + error.message);
   WScript.Quit(1);

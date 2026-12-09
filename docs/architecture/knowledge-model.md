@@ -2,6 +2,11 @@
 
 # Knowledge Model
 
+
+Kriya Stack uses layered knowledge so agents can distinguish current authority
+from helpful but unconfirmed context. Authority depends on source and
+currentness, not agent confidence.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -11,7 +16,7 @@
 > **Sources:** [Wiki page 11](https://github.com/breierron/kriyastack/wiki/11-Kriya-Stack-Engineering-Principles-Agent-Knowledge), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** External link behavior and later proposal acceptance remain subject to their source records; application behavior is out of scope.
-> **Authority:** Karma implemented Ron-approved scope; repository guidance does not replace Ron's human approval, publication, or merge authority.
+> **Authority:** Karma implemented Mānava-approved scope; repository guidance does not replace Mānava's human approval, publication, or merge authority.
 > **Scope:** Agent knowledge and context architecture
 > **Recorded:** 2026-12-09
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#67](https://github.com/breierron/kriyastack/issues/67), [#77](https://github.com/breierron/kriyastack/issues/77)
@@ -21,20 +26,16 @@
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 > **Owner:** Vidya
-> **Reviewers:** Dharma / Ron
+> **Reviewers:** Dharma / Mānava
 > **Review cadence:** When related guidance changes, and at other defined review points
-> **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Kriya Stack uses layered knowledge so agents can distinguish current authority
-from helpful but unconfirmed context. Authority depends on source and
-currentness, not agent confidence.
+> **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
 
 ## Knowledge layers
 
 1. **Authoritative project records:** current repository files, approved Issue
    comments, pull requests, and published Wiki pages. Wiki pages are
    documented records, but do not override repository instructions, Issue
-   approval, or Ron's authority.
+   approval, or Mānava's authority.
 2. **Reusable repository guidance:** `README.md`, `docs/`, `.github/agents`,
    `.github/skills`, and applicable custom instructions.
 3. **Task context:** the current Issue, pull request, files, tests,
@@ -65,7 +66,7 @@ layers and update stale guidance when the underlying project changes.
 ## Context-dependent repository practice
 
 `README.md` provides project orientation, `.github/agents` defines role
-behavior, `.github/skills` provides reusable workflow guidance, and Ron's
+behavior, `.github/skills` provides reusable workflow guidance, and Mānava's
 explicit same-Issue approval authorizes bounded implementation or publication
 under the current project process. See the repository's
 [role-attribution guidance](../role-attribution.md).

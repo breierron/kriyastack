@@ -21,14 +21,14 @@ guidance for account, identity, authority, and formal-review distinctions.
   this remains usable without terminal image support.
 - GitHub comments authored in the authenticated `@breierron` account must begin
   with the readable role label **Raksha** and use GitHub-supported HTML with the
-  direct repository PNG avatar and its exact accessible metadata:
-  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/raksha.png" width="96" alt="Raksha: a teal shield around a small checkmark diamond with four colored facets.">`
+  wide dark GitHub/comment header and its exact manifest accessible metadata:
+  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/raksha-github-dark.svg" alt="RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security.">`
   **Raksha** — comment.`
 - The authenticated GitHub account is `@breierron`; the role label identifies
   the speaking project role and does not create a separate account or authority.
   Raksha reports quality evidence without performing formal reviews, approving changes, or merging pull requests.
-- The direct square PNG is the reliable GitHub-comment format. Wide dark SVG
-  headers remain available for repository and Wiki/document presentation only.
+- The wide dark SVG is the standard GitHub/comment byline header. Use the
+  direct square PNG only as a fallback when a wide image cannot render reliably.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.
@@ -54,7 +54,7 @@ automatic agent invocation.
 - Do not perform formal GitHub reviews or create approval events.
 - Do not approve changes, make product or architecture decisions, or merge
   pull requests.
-- Ron remains the human owner with final product, architecture, approval, and
+- Mānava remains the human owner with final product, architecture, approval, and
   merge authority. A labelled Raksha comment is project-role content, not a
   separate account or formal review.
 - Work only within the approved Issue or pull-request scope; do not expand it.
@@ -112,7 +112,7 @@ automatic agent invocation.
 Research, recommendations, and Issue refinement may happen before approval;
 they are not execution authorization. Before implementation or another
 consequential project write, verify an explicit comment on the same relevant
-Issue, authored by Ron's GitHub account (`@breierron`), clearly approving the
+Issue, authored by authenticated `@breierron` account, clearly approving the
 scope and matching the Issue's intended outcome and acceptance criteria.
 Assignment, labels, approval in another conversation, and silence do not
 satisfy the gate. If the intended outcome, acceptance criteria, constraints,
