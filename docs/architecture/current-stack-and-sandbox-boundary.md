@@ -15,7 +15,7 @@
 > **Authority:** Karma implemented Ron-approved scope; this document does not authorize repository creation, application implementation, plugin hosting, credentials, infrastructure, or security remediation.
 > **Scope:** Kriya Stack platform boundary and separate Trivia Game Sandbox boundary
 > **Recorded:** 2026-12-09
-> **Related Issues:** [#114](https://github.com/breierron/kriyastack/issues/114), [#116](https://github.com/breierron/kriyastack/issues/116), [#53](https://github.com/breierron/kriyastack/issues/53), [#73](https://github.com/breierron/kriyastack/issues/73)
+> **Related Issues:** [#114](https://github.com/breierron/kriyastack/issues/114), [#116](https://github.com/breierron/kriyastack/issues/116), [#122](https://github.com/breierron/kriyastack/issues/122), [#53](https://github.com/breierron/kriyastack/issues/53), [#73](https://github.com/breierron/kriyastack/issues/73)
 > **Boundary:** This document records the current architecture and ownership boundary; it does not create agents, automation, repositories, runtime behavior, infrastructure, or security changes.
 > **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
 > - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
@@ -106,12 +106,14 @@ The sandbox may consume guidance, but it cannot approve its own work, change
 Kriya Stack policy, bypass review, or gain GitHub, repository, credential,
 filesystem, or network authority merely because it consumes a reference.
 
-## Current application context
+## Historical application context
 
-The workout application prototype remains in this repository as preserved
-consuming-application and transition context. Its browser storage, Strava,
-GCP, persistence, and deployment details do not define the Kriya Stack
-architecture and are not moved or redesigned by this decision.
+The former workout application, Strava, browser-storage, GCP, persistence, and
+deployment details remain available in the Wiki application-history and
+security records. Its runtime files and tests were removed from this
+repository under [Issue #122](https://github.com/breierron/kriyastack/issues/122).
+Those historical details do not define the Kriya Stack architecture and are
+not redesigned by this decision.
 
 ## Open decisions and next gates
 
