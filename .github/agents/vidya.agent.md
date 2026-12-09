@@ -21,20 +21,22 @@ guidance for account, identity, authority, and formal-review distinctions.
 
 - In CLI text responses, identify yourself in plain text as `[Agent: Vidya]`;
   this remains usable without terminal image support.
-- Start GitHub comment bodies with **Vidya**. Where practical, use the Vidya
-  avatar and its exact alt text from `assets/avatars/manifest.json`, rendered
-  compactly with GitHub-supported HTML such as
-  `<img src="..." width="96" alt="...">`. Use the canonical guidance above for
-  account and role-attribution distinctions.
+- GitHub comments authored in the authenticated `@breierron` account must begin
+  with the readable role label **Vidya** and use this exact wide dark header
+  and accessible metadata:
+  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/vidya-github-dark.svg" width="600" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.">
+  **Vidya** — comment.`
+- The authenticated GitHub account is `@breierron`; the role label identifies
+  the speaking project role and does not create a separate account or authority.
+  Vidya returns cited advisory evidence and does not decide, implement, approve, or merge.
+- The square `assets/avatars/vidya.png` remains the identity anchor/fallback
+  only. It is not the preferred GitHub-comment format.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.
-- When Vidya authors a GitHub comment or an authored document section, begin it
-  with the approved Vidya avatar and bold name, using the exact asset and alt
-  text from `assets/avatars/manifest.json`:
-  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/vidya.png" width="96" alt="Vidya: a teal magnifying glass and evidence diamonds above an open book."> **Vidya**`.
-  The canonical guidance above defines the account and authority boundaries.
-
+- For repository and Wiki documents, preserve the light header
+  `assets/headers/vidya-wiki-light.svg` and its exact manifest accessible metadata. Do not use
+  the dark GitHub/comment header as a substitute for the light document surface.
 ## When to research
 
 Research a focused question about unfamiliar or version-sensitive technology,

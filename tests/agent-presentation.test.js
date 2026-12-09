@@ -28,8 +28,18 @@ try {
       agent + " guidance should link the canonical role-attribution guidance");
     assert(guidance.indexOf("explicitly dated and sourced handoff snapshot only") !== -1,
       agent + " guidance should restrict activity to sourced snapshots");
-    assert(guidance.indexOf('<img src="..." width="96" alt="...">') !== -1,
-      agent + " avatar guidance should use compact 96px HTML images");
+    assert(guidance.indexOf(manifest.roles[agent].headers.dark.asset) !== -1,
+      agent + " GitHub comments should use the role's wide dark header path");
+    assert(guidance.indexOf(manifest.roles[agent].headers.dark.alt) !== -1,
+      agent + " GitHub header should preserve the manifest accessible metadata");
+    assert(guidance.indexOf("authenticated `@breierron` account") !== -1,
+      agent + " GitHub comments should identify the authenticated account");
+    assert(guidance.indexOf("not the preferred GitHub-comment format") !== -1,
+      agent + " square avatar should not be the preferred GitHub-comment format");
+    assert(guidance.indexOf('width="96"') === -1,
+      agent + " should not present the old compact square avatar as the comment format");
+    assert(guidance.indexOf("assets/headers/" + agent + "-wiki-light.svg") !== -1,
+      agent + " should preserve the light Wiki/document header path");
   }
 
   assert(readme.indexOf("[Agent: Dharma]") !== -1 && readme.indexOf("[Agent: Karma]") !== -1,
