@@ -35,7 +35,7 @@ try {
     "Process guidance should link the exact templates");
   assert(processDoc.indexOf("Dharma") !== -1 &&
     processDoc.indexOf("risk-based") !== -1 &&
-    processDoc.indexOf("Ron") !== -1,
+    processDoc.indexOf("Mānava") !== -1,
     "Process guidance should define review routing and authority");
 
   for (i = 0; i < impactFields.length; i += 1) {

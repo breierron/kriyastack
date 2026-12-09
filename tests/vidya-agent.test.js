@@ -18,7 +18,7 @@ try {
   var dharma = readRepositoryFile(".github\\agents\\dharma.agent.md");
   var karma = readRepositoryFile(".github\\agents\\karma.agent.md");
 
-  assertContains(readme, '| **Vidya**<br><img src="assets/headers/vidya-github-dark.svg" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.">',
+  assertContains(readme, '| **Vidya**<br><img src="assets/headers/vidya-github-dark.svg" width="320" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.">',
     "The README role table should show Vidya's wide header with its exact alt text");
   assertContains(readme, "assets/avatars/{manava,sutra,dharma,karma,vidya}.png",
     "The README asset list should include Vidya");

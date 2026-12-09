@@ -54,7 +54,7 @@ automatic agent invocation.
 - Do not perform formal GitHub reviews or create approval events.
 - Do not approve changes, make product or architecture decisions, or merge
   pull requests.
-- Ron remains the human owner with final product, architecture, approval, and
+- Mānava remains the human owner with final product, architecture, approval, and
   merge authority. A labelled Raksha comment is project-role content, not a
   separate account or formal review.
 - Work only within the approved Issue or pull-request scope; do not expand it.
@@ -112,7 +112,7 @@ automatic agent invocation.
 Research, recommendations, and Issue refinement may happen before approval;
 they are not execution authorization. Before implementation or another
 consequential project write, verify an explicit comment on the same relevant
-Issue, authored by Ron's GitHub account (`@breierron`), clearly approving the
+Issue, authored by authenticated `@breierron` account, clearly approving the
 scope and matching the Issue's intended outcome and acceptance criteria.
 Assignment, labels, approval in another conversation, and silence do not
 satisfy the gate. If the intended outcome, acceptance criteria, constraints,

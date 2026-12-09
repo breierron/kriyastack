@@ -34,9 +34,9 @@ try {
     "Canonical guidance should preserve the authenticated GitHub byline");
   assert(canonical.indexOf("not a formal GitHub review event") !== -1,
     "Canonical guidance should distinguish labelled comments from formal reviews");
-  assert(canonical.indexOf("Ron remains the human owner") !== -1 &&
+  assert(canonical.indexOf("Mānava remains the human owner") !== -1 &&
     canonical.indexOf("final product, architecture, approval, and merge authority") !== -1,
-    "Canonical guidance should preserve Ron's authority");
+    "Canonical guidance should preserve Mānava's authority");
   assert(canonical.indexOf("assets/avatars/manifest.json") !== -1 &&
     canonical.indexOf("exact avatar asset and alt text") !== -1,
     "Canonical guidance should preserve manifest-based attribution");

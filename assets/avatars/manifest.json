@@ -23,13 +23,41 @@
       "label": "M\u0101nava",
       "asset": "assets/avatars/manava.png",
       "alt": "M\u0101nava: four colored facets framing a small diamond-shaped aperture.",
-      "description": "The human-owner role, represented by an aperture suggesting discernment; Ron retains final product, architecture, approval, and merge authority."
+      "description": "The abstract human-owner role, represented by an aperture suggesting discernment and human judgment; the authenticated account and approval record remain explicit.",
+      "visualPersonality": {
+        "assetVersion": "1.0",
+        "status": "current guidance",
+        "meaning": "abstract human-owner role",
+        "inspiration": "An aperture suggests discernment and human judgment without depicting a literal person.",
+        "sourceReviewed": "2026-12-09",
+        "authorityBoundary": "Represent the abstract human-owner role; do not imply a separate account, identity, approval event, or authority."
+      },
+      "headers": {
+        "version": "1.0",
+        "assetVersion": "1.0",
+        "name": "MĀNAVA",
+        "definition": "human-owner role",
+        "inspiration": "An aperture suggests discernment and human judgment without depicting a literal person.",
+        "sourceIcon": "assets/avatars/manava.png",
+        "sourceReviewed": "2026-12-09",
+        "status": "current guidance",
+        "dark": {
+          "asset": "assets/headers/manava-github-dark.svg",
+          "alt": "MĀNAVA — human-owner role. A dark GitHub and comment header using the abstract Manava icon; project metaphor: discernment and human judgment.",
+          "surface": "GitHub/comment"
+        },
+        "light": {
+          "asset": "assets/headers/manava-wiki-light.svg",
+          "alt": "MĀNAVA — human-owner role. A light Wiki and document header using the abstract Manava icon; project metaphor: discernment and human judgment.",
+          "surface": "Wiki/document"
+        }
+      }
     },
     "sutra": {
       "label": "Sutra",
       "asset": "assets/avatars/sutra.png",
       "alt": "Sutra: a continuous teal thread weaving through four colored nodes.",
-      "description": "Calm and connective, Sutra coordinates Ron-approved workflow and handoffs without making product or architecture decisions.",
+      "description": "Calm and connective, Sutra coordinates Mānava-approved workflow and handoffs without making product or architecture decisions.",
       "visualPersonality": {
         "assetVersion": "1.0",
         "status": "current icon; study in progress",
@@ -111,7 +139,7 @@
         "sourceReviewed": "2026-12-07",
         "sourceNote": "Vidya research brief; Macdonell, Apte, and Monier-Williams dictionary references listed in Issue #98.",
         "status": "current guidance",
-        "authorityBoundary": "Review evidence and tradeoffs; do not approve, merge, or replace Ron's authority."
+        "authorityBoundary": "Review evidence and tradeoffs; do not approve, merge, or replace Mānava's authority."
       },
       "headers": {
         "version": "1.0",

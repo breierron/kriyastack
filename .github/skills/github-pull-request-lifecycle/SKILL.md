@@ -25,7 +25,7 @@ avatar and alt text from `assets/avatars/manifest.json`, for example:
 ## Before opening a pull request
 
 - Confirm the work has explicit approval on the same relevant Issue from
-  Ron's GitHub account, `@breierron`, matching the current scope and
+  authenticated `@breierron` account, matching the current scope and
   acceptance criteria.
 - Do not treat assignment, labels, discussion, a handoff, or invoking this
   skill as authorization for implementation or another consequential write.
@@ -35,7 +35,7 @@ avatar and alt text from `assets/avatars/manifest.json`, for example:
 ## Pull-request contents and validation
 
 Describe what changed, why it changed, how it was validated, assumptions,
-limitations, risks, and any architectural questions for Dharma or Ron.
+limitations, risks, and any architectural questions for Dharma or Mānava.
 Run the relevant automated tests and available lint, static-analysis, and
 build checks. Report unavailable checks honestly; do not weaken validation to
 make a pull request pass.
@@ -46,12 +46,12 @@ When useful, an implementation handoff or pull-request description may briefly
 record:
 
 - Issue and approved scope;
-- same-Issue Ron approval verified;
+- same-Issue Mānava approval verified;
 - validation performed and limitations;
 - applicable security status for each finding;
 - current commit and pull request;
 - Dharma's conclusion; and
-- Ron's remaining decision.
+- Mānava's remaining decision.
 
 This checklist is optional, advisory, and adaptable. It is not a mandatory
 template, approval mechanism, or substitute for the current project records.
@@ -67,7 +67,7 @@ Before relying on a statement, distinguish its source and authority:
   only and must be checked against current repository, Wiki, Issue, and
   pull-request records; and
 - approved decisions require an explicit current approval record, such as
-  Ron's same-Issue approval, and are the only basis for authorized scope.
+  Mānava's same-Issue approval, and are the only basis for authorized scope.
 
 Neither memory nor Chronicle output authorizes implementation, publication,
 approval, or merging.
@@ -92,7 +92,7 @@ changes. Propose remediation in a separate approved Issue or pull request.
 ## Review handoff and revisions
 
 After Karma creates or updates an implementation pull request, Sutra routes
-Dharma review of the current revision before presenting it to Ron. Dharma is
+Dharma review of the current revision before presenting it to Mānava. Dharma is
 the architecture and engineering review role, not the human approver.
 
 If Dharma requests changes, make the smallest bounded correction on the same
@@ -101,12 +101,12 @@ again. The review loop allows at most three Dharma review cycles after the
 initial pull-request update, including the first review. Do not start a fourth
 cycle under the same authorization. If cycle three still requires changes or
 feedback is ping-ponging, stop and escalate the unresolved findings and cycle
-history to Ron.
+history to Mānava.
 
 ## Merge authority
 
-Once Dharma approves the settled pull request, present it to Ron for his own
-review and merge decision. Ron retains final product, architecture, approval,
+Once Dharma approves the settled pull request, present it to Mānava for their own
+review and merge decision. Mānava retains final product, architecture, approval,
 and merge authority. This skill never authorizes a merge.
 
 This guidance does not provide automatic Issue or pull-request monitoring or

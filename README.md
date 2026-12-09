@@ -99,7 +99,7 @@ Technologies discussed for future use remain candidates, not commitments.
 
 The intended loop is: capture a request and refine its acceptance criteria,
 record anticipated change impact for implementation-bearing work, resolve
-significant design questions, obtain Ron's explicit approval in the relevant
+significant design questions, obtain Mānava's explicit approval in the relevant
 Issue's comments, then assign bounded implementation work, implement and
 validate it, record actual impact and evidence in the pull request, review and
 revise, and have the human owner approve and merge. Implementation pull
@@ -109,10 +109,10 @@ research-only, and other unrelated Issues do not need the implementation
 template. See [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md)
 for the four impact decisions, template links, and role responsibilities.
 
-For ordinary project work, Ron's default entry point is Sutra. Ron brings work
+For ordinary project work, Mānava's default entry point is Sutra. Mānava brings work
 to Sutra, who coordinates handoffs to Dharma, Karma, and other specialists when
 their roles apply; direct specialist conversations are for unique use cases.
-Ron remains the human owner with final product, architecture, and merge
+Mānava remains the human owner with final product, architecture, and merge
 authority.
 
 ### Issue approval gate
@@ -121,20 +121,20 @@ Research, recommendations, and refinement are not execution authorization.
 Before implementation or another consequential project write (including
 repository edits, Wiki publication, or creating/updating an implementation
 pull request), verify an explicit approval comment on the **same relevant
-Issue**. The comment must be authored by Ron's GitHub account (`@breierron`),
+Issue**. The comment must be authored by authenticated `@breierron` account,
 clearly approve the scope, and match the Issue's intended outcome and
 acceptance criteria. For example: “Approved: proceed with the scope and
 acceptance criteria in this Issue.” Assignment, labels, an open Issue or PR,
 approval in another conversation, and silence do not satisfy the gate.
 
 Before approval, agents may research, propose options, refine the Issue's
-outcome or acceptance criteria, and ask Ron to approve in its comments; these
+outcome or acceptance criteria, and ask Mānava to approve in its comments; these
 activities do not authorize implementation or other consequential writes. If
 the intended outcome, acceptance criteria, constraints, or implementation
-scope materially change after approval, pause and obtain Ron's explicit
+scope materially change after approval, pause and obtain Mānava's explicit
 approval of the revised scope in the same Issue before proceeding. Apply this
 gate in current and future agent instructions, and state how the approval was
-verified. Approval never grants merge authority: Ron makes the final merge
+verified. Approval never grants merge authority: Mānava makes the final merge
 decision.
 
 These role names are project metaphors:
@@ -151,13 +151,13 @@ engineering review, and implementation.
 
 | Role/avatar | Description |
 | --- | --- |
-| **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture."> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
-| **Sutra**<br><img src="assets/headers/sutra-github-dark.svg" alt="SUTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sutra thread icon."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra captures and refines requests as bounded Issues, then routes implementation only after Ron explicitly approves the scope in that Issue's comments. Sutra keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
-| **Dharma**<br><img src="assets/headers/dharma-github-dark.svg" alt="DHARMA धर्म — Dharma. Dictionary gloss: order, rule, duty, virtue, justice, essential quality. A dark GitHub and comment header using the Dharma role icon; project metaphor: a balanced axis for principled review."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
-| **Karma**<br><img src="assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
-| **Vidya**<br><img src="assets/headers/vidya-github-dark.svg" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning."> | The advisory technical research specialist for bounded, task-relevant questions. Vidya uses current repository context and authoritative sources to return cited evidence and uncertainty, without implementing code or making decisions. Its repository guidance is in `.github/agents/vidya.agent.md`. |
-| **Raksha**<br><img src="assets/headers/raksha-github-dark.svg" alt="RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security."> | The bounded candidate Code Quality Sentinel experiment. Raksha reports evidence of quality regressions and does not perform formal reviews, approve changes, or merge pull requests. Its repository guidance is in `.github/agents/raksha.agent.md`. |
-| **Lekha**<br><img src="assets/headers/lekha-github-dark.svg" alt="LEKHA लेखा — Lekhā. Dictionary gloss: line, stroke, writing, delineation, mark. A dark GitHub and comment header using the Lekha role icon; project metaphor: open pages and lines for traceable documentation."> | The bounded candidate Documentation Steward experiment. Lekha helps keep project guidance clear and current, but does not approve changes, perform formal reviews, or merge pull requests. Its repository guidance is in `.github/agents/lekha.agent.md`. |
+| **Mānava**<br><img src="assets/headers/manava-github-dark.svg" width="320" alt="MĀNAVA — human-owner role. A dark GitHub and comment header using the abstract Manava icon; project metaphor: discernment and human judgment."> | Mānava is the abstract human-owner role for product, architecture, approval, and merge authority. The authenticated account and approval record remain explicit as `@breierron`; this is a project metaphor, not a separate account or identity. |
+| **Sutra**<br><img src="assets/headers/sutra-github-dark.svg" width="320" alt="SUTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sutra thread icon."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra captures and refines requests as bounded Issues, then routes implementation only after Mānava explicitly approves the scope through the authenticated `@breierron` account. Sutra keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
+| **Dharma**<br><img src="assets/headers/dharma-github-dark.svg" width="320" alt="DHARMA धर्म — Dharma. Dictionary gloss: order, rule, duty, virtue, justice, essential quality. A dark GitHub and comment header using the Dharma role icon; project metaphor: a balanced axis for principled review."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking Mānava's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
+| **Karma**<br><img src="assets/headers/karma-github-dark.svg" width="320" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
+| **Vidya**<br><img src="assets/headers/vidya-github-dark.svg" width="320" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning."> | The advisory technical research specialist for bounded, task-relevant questions. Vidya uses current repository context and authoritative sources to return cited evidence and uncertainty, without implementing code or making decisions. Its repository guidance is in `.github/agents/vidya.agent.md`. |
+| **Raksha**<br><img src="assets/headers/raksha-github-dark.svg" width="320" alt="RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security."> | The bounded candidate Code Quality Sentinel experiment. Raksha reports evidence of quality regressions and does not perform formal reviews, approve changes, or merge pull requests. Its repository guidance is in `.github/agents/raksha.agent.md`. |
+| **Lekha**<br><img src="assets/headers/lekha-github-dark.svg" width="320" alt="LEKHA लेखा — Lekhā. Dictionary gloss: line, stroke, writing, delineation, mark. A dark GitHub and comment header using the Lekha role icon; project metaphor: open pages and lines for traceable documentation."> | The bounded candidate Documentation Steward experiment. Lekha helps keep project guidance clear and current, but does not approve changes, perform formal reviews, or merge pull requests. Its repository guidance is in `.github/agents/lekha.agent.md`. |
 
 Raksha and Lekha are preserved as **optional candidate specialist roles**. They
 are not required participants in the initial lifecycle and should be activated
@@ -177,7 +177,7 @@ Reflection and learning are responsibilities of the existing roster rather
 than new agents. Vidya gathers and verifies evidence, Lekha checks
 documentation, Raksha checks quality and false positives, and Sutra
 coordinates the pass and records accepted follow-up. Dharma interprets
-architecture implications, Karma implements approved work, and Ron retains
+architecture implications, Karma implements approved work, and Mānava retains
 priority and approval authority.
 
 The original 512×512 role PNGs are kept at
@@ -259,10 +259,10 @@ preserve the repository's exact presentation examples.
   > GitHub author byline: `@breierron` (authenticated account)
   >
   > Comment body:
-  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
+  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" width="320" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
   > **Karma** — implementation update.
   > Source: Issue #100. Status: current implementation snapshot.
-  > Authority: approved scope only; Ron retains approval and merge authority.
+  > Authority: approved scope only; Mānava retains approval and merge authority.
   >
   > Use the wide dark header for GitHub comments. The direct square avatar is
   > the fallback; wide light headers remain the document surface.
@@ -275,7 +275,7 @@ preserve the repository's exact presentation examples.
 
   A labelled comment identifies project-role content; it is not a formal
   GitHub review event, a separate account, or an approval. GitHub's
-  authenticated account remains the author, and Ron retains final approval and
+  authenticated account remains the author, and Mānava retains final approval and
   merge authority.
 
 - **Activity is handoff-only:** use only `ACTIVE (snapshot)`,

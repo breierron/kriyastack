@@ -18,7 +18,7 @@ try {
   var agents = ["sutra", "dharma", "karma", "vidya", "raksha", "lekha"];
   var requiredGateDetails = [
     "same relevant",
-    "Ron",
+    "Mānava",
     "@breierron",
     "clearly approv",
     "acceptance criteria",

@@ -27,7 +27,7 @@ authority to this repository.
 > **Sources:** [Issue #114](https://github.com/breierron/kriyastack/issues/114), [Issue #53](https://github.com/breierron/kriyastack/issues/53), [Issue #73](https://github.com/breierron/kriyastack/issues/73), [Issue #81](https://github.com/breierron/kriyastack/issues/81), [Issue #82](https://github.com/breierron/kriyastack/issues/82), [Issue #83](https://github.com/breierron/kriyastack/issues/83), [Wiki page 31](https://github.com/breierron/kriyastack/wiki/31-Kriya-Stack-Architecture-Target-Stack-Boundary), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository architecture decision
 > **Uncertainty and limits:** The separate sandbox repository, its application architecture, and its consumption contract are not created or authorized by this document.
-> **Authority:** Karma implemented Ron-approved scope; this document does not authorize repository creation, application implementation, plugin hosting, credentials, infrastructure, or security remediation.
+> **Authority:** Karma implemented Mānava-approved scope; this document does not authorize repository creation, application implementation, plugin hosting, credentials, infrastructure, or security remediation.
 > **Scope:** Kriya Stack platform boundary and separate Trivia Game Sandbox boundary
 > **Recorded:** 2026-12-09
 > **Related Issues:** [#114](https://github.com/breierron/kriyastack/issues/114), [#116](https://github.com/breierron/kriyastack/issues/116), [#122](https://github.com/breierron/kriyastack/issues/122), [#53](https://github.com/breierron/kriyastack/issues/53), [#73](https://github.com/breierron/kriyastack/issues/73)
@@ -36,10 +36,10 @@ authority to this repository.
 > - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
-> **Owner:** Ron
+> **Owner:** Mānava
 > **Reviewers:** Dharma / Vidya / Sutra / Lekha / Raksha
 > **Review cadence:** When the platform boundary, sandbox contract, or ownership changes
-> **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
+> **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
 
 ## Kriya Stack responsibilities
 
@@ -96,11 +96,11 @@ The existing human-controlled workflow applies to both repositories:
 
 1. Define the intended outcome and acceptance criteria in the relevant Issue.
 2. Research and specialist review may happen before approval.
-3. Verify Ron's explicit approval on that same Issue before implementation,
+3. Verify Mānava's explicit approval on that same Issue before implementation,
    publication, repository creation, or another consequential write.
 4. Route implementation through a pull request with relevant validation and
    Dharma review.
-5. Ron retains final product, architecture, publication, approval, and merge
+5. Mānava retains final product, architecture, publication, approval, and merge
    authority.
 
 The sandbox may consume guidance, but it cannot approve its own work, change

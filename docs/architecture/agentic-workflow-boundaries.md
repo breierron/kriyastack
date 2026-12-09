@@ -17,7 +17,7 @@ benefit that justifies additional cost, latency, complexity, and risk.
 > **Sources:** [Wiki page 13](https://github.com/breierron/kriyastack/wiki/13-Kriya-Stack-Engineering-Principles-Agentic-Stacks), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** Exact thresholds, retention periods, budgets, and evaluation pass rates remain future Kriya Stack decisions; implementation and infrastructure are out of scope.
-> **Authority:** Karma implemented Ron-approved scope; these principles do not create agents, approve work, or replace Ron's human authority.
+> **Authority:** Karma implemented Mānava-approved scope; these principles do not create agents, approve work, or replace Mānava's human authority.
 > **Scope:** Agentic engineering stack principles and workflow boundaries
 > **Recorded:** 2026-12-09
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#77](https://github.com/breierron/kriyastack/issues/77)
@@ -27,9 +27,9 @@ benefit that justifies additional cost, latency, complexity, and risk.
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 > **Owner:** Vidya
-> **Reviewers:** Dharma / Ron
+> **Reviewers:** Dharma / Mānava
 > **Review cadence:** When related guidance changes, and at other defined review points
-> **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
+> **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
 
 ## Roles and authority
 
@@ -38,7 +38,7 @@ limits, prohibited actions, stopping conditions, and escalation path.
 Coordination, implementation, review, and approval remain separate concerns.
 Delegation, assignment, passing tests, or another agent's review is not
 approval. Sutra coordinates, Dharma reviews, Karma implements approved work,
-Vidya researches, and Ron retains final product, architecture, publication,
+Vidya researches, and Mānava retains final product, architecture, publication,
 approval, and merge authority.
 
 ## Workflow design and human oversight

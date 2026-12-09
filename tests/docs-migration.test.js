@@ -41,15 +41,15 @@ const securityFindings = [
   'ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.',
 ];
 const ownershipMetadata = new Map([
-  ['docs/architecture/knowledge-model.md', ['Vidya', 'Dharma / Ron']],
-  ['docs/architecture/agentic-workflow-boundaries.md', ['Vidya', 'Dharma / Ron']],
-  ['docs/process/github-copilot.md', ['Sutra', 'Vidya / Dharma / Ron']],
-  ['docs/process/cost-aware-workflows.md', ['Vidya', 'Sutra / Dharma / Ron']],
-  ['docs/process/architecture-to-issues.md', ['Sutra', 'Dharma / Vidya / Ron']],
-  ['docs/process/feedback-loops.md', ['Sutra', 'Dharma / Vidya / Ron']],
+  ['docs/architecture/knowledge-model.md', ['Vidya', 'Dharma / Mānava']],
+  ['docs/architecture/agentic-workflow-boundaries.md', ['Vidya', 'Dharma / Mānava']],
+  ['docs/process/github-copilot.md', ['Sutra', 'Vidya / Dharma / Mānava']],
+  ['docs/process/cost-aware-workflows.md', ['Vidya', 'Sutra / Dharma / Mānava']],
+  ['docs/process/architecture-to-issues.md', ['Sutra', 'Dharma / Vidya / Mānava']],
+  ['docs/process/feedback-loops.md', ['Sutra', 'Dharma / Vidya / Mānava']],
 ]);
 const reviewCadence = 'When related guidance changes, and at other defined review points';
-const authority = 'Ron retains final product, architecture, publication, approval, and merge authority';
+const authority = 'Mānava retains final product, architecture, publication, approval, and merge authority';
 
 for (const [relativePath, wikiPage] of destinations) {
   const file = path.join(root, relativePath);
@@ -85,12 +85,35 @@ const allowedPaths = new Set([
   ...destinations.map(([relativePath]) => relativePath),
   '.github/agents/dharma.agent.md',
   '.github/agents/karma.agent.md',
+  '.github/agents/lekha.agent.md',
+  '.github/agents/raksha.agent.md',
   '.github/agents/sutra.agent.md',
+  '.github/agents/vidya.agent.md',
   '.github/skills/github-issue-lifecycle/SKILL.md',
   '.github/skills/github-pull-request-lifecycle/SKILL.md',
+  '.github/skills/flow-review-standup/SKILL.md',
+  '.github/skills/retrospective-decision-record/SKILL.md',
   'README.md',
+  'assets/avatars/manifest.json',
+  'assets/headers/manava-github-dark.svg',
+  'assets/headers/manava-wiki-light.svg',
   'docs/issue-48-roadmap-reconciliation.md',
+  'docs/issue-122-retired-prototype-deletion.md',
+  'docs/issue-96-visual-personality.md',
+  'docs/issue-98-visual-headers.md',
+  'docs/architecture/current-stack-and-sandbox-boundary.md',
+  'docs/role-attribution.md',
+  'docs/process/change-impact-checklists.md',
+  'tests/agent-presentation.test.js',
+  'tests/approval-gate.test.js',
+  'tests/candidate-agents.test.js',
+  'tests/change-impact-workflow.test.js',
   'tests/docs-migration.test.js',
+  'tests/role-attribution.test.js',
+  'tests/security-guidance.test.js',
+  'tests/skills.test.js',
+  'tests/vidya-agent.test.js',
+  'tests/visual-headers.test.js',
 ]);
 for (const changedPath of changedPaths) {
   assert.equal(allowedPaths.has(changedPath), true, `out-of-scope changed path: ${changedPath}`);

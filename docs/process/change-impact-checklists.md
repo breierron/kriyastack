@@ -13,7 +13,7 @@ makes the impact visible without adding a new approval layer.
 > **Public rationale:** Make documentation, testing, provenance, security, and review decisions visible while keeping the process small and human-directed.
 > **Sources:** [Issue #124](https://github.com/breierron/kriyastack/issues/124), [Issue #125](https://github.com/breierron/kriyastack/issues/125), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
-> **Authority:** Ron retains final product, architecture, approval, publication, and merge authority.
+> **Authority:** Mānava retains final product, architecture, approval, publication, and merge authority.
 > **Security status:** This documentation and workflow change leaves all three Initial Security Review findings **unaffected**.
 
 ## Purpose and limits
@@ -35,8 +35,8 @@ or `unaffected`; this keeps the check useful without requiring ceremony for
 unrelated work.
 
 The check does not decide whether a human explanation is substantively
-sufficient. It does not automatically invoke or monitor agents, replace Ron's
-same-Issue approval, or replace Ron's final merge decision. Existing Issues,
+sufficient. It does not automatically invoke or monitor agents, replace Mānava's
+same-Issue approval, or replace Mānava's final merge decision. Existing Issues,
 comments, pull requests, and historical records are not retroactively rewritten.
 
 ## Lifecycle use
@@ -79,7 +79,7 @@ description when no implementation is proposed.
   uncertainty requires evidence.
 - **Dharma** reviews every implementation pull request for architecture,
   engineering quality, impact decisions, and evidence.
-- **Ron** retains approval and merge authority.
+- **Mānava** retains approval and merge authority.
 
 No checklist, assignment, label, handoff, or template authorizes
 implementation. Approval must be an explicit comment from `@breierron` on the

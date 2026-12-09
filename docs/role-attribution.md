@@ -11,11 +11,11 @@ approval mechanism. Use the exact avatar asset and alt text from
 GitHub continues to show the authenticated account as the comment or document
 author. A labelled comment is attributed project-role content, not a formal
 GitHub review event. A role label such as **Dharma** or **Karma** must not be
-presented as a GitHub account, a formal review event, or Ron's approval.
+presented as a GitHub account, a formal review event, or Mānava's approval.
 
-Ron remains the human owner with final product, architecture, approval, and
+Mānava remains the human owner with final product, architecture, approval, and
 merge authority. Dharma's architecture review and Karma's implementation
-attribution are specialist role conventions only; neither replaces Ron's
+attribution are specialist role conventions only; neither replaces Mānava's
 authority or authorizes a merge.
 
 ## Authorship and provenance standard
@@ -54,7 +54,7 @@ remaining uncertainty. Keep the historical record discoverable through Git,
 Wiki history, or an explicit revision section.
 
 Role labels must not claim a private chain-of-thought, a separate GitHub
-identity, a formal GitHub review event, or Ron's approval. A read-only drift
+identity, a formal GitHub review event, or Mānava's approval. A read-only drift
 check may report missing metadata, broken asset paths, stale usage, or
 inconsistent role claims; it must not rewrite assets or documents
 automatically. Do not migrate existing documents under this standard without
@@ -96,7 +96,7 @@ Date: 2026-12-09
 Contribution: Updated role-attribution presentation guidance.
 Sources: Issue #100 and docs/role-attribution.md
 Status: current guidance
-Authority: Implemented Ron-approved scope; Ron retains publication, approval,
+Authority: Implemented Mānava-approved scope; Mānava retains publication, approval,
 and merge authority.
 ```
 

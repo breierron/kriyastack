@@ -21,20 +21,11 @@ function assertContains(text, expected, message) {
 }
 
 function manifestRole(manifestText, role) {
-  var roleMatch = new RegExp(
-    '"' + role + '"\\s*:\\s*\\{([\\s\\S]*?)\\n\\s*\\}', "i"
-  ).exec(manifestText);
-  if (!roleMatch) {
+  var manifest = new Function("return (" + manifestText + ");")();
+  if (!manifest.roles[role]) {
     throw new Error("Missing role in avatar manifest: " + role);
   }
-  function value(name) {
-    var match = new RegExp('"' + name + '"\\s*:\\s*"([^"]+)"', "i").exec(roleMatch[1]);
-    if (!match) {
-      throw new Error("Missing " + name + " for avatar role: " + role);
-    }
-    return match[1];
-  }
-  return { label: value("label"), asset: value("asset"), alt: value("alt") };
+  return manifest.roles[role];
 }
 
 try {
@@ -51,7 +42,7 @@ try {
     "acceptance criteria",
     "Closes #<number>",
     "Dharma",
-    "Ron",
+    "Mānava",
     "merge authority",
     "automatic Issue or pull-request monitoring"
   ];
@@ -83,12 +74,12 @@ try {
       var handoffTerms = [
         "Optional implementation handoff/evidence checklist",
         "Issue and approved scope",
-        "same-Issue Ron approval verified",
+        "same-Issue Mānava approval verified",
         "validation performed and limitations",
         "applicable security status",
         "current commit and pull request",
         "Dharma's conclusion",
-        "Ron's remaining decision",
+        "Mānava's remaining decision",
         "Verification before authority",
         "current repository, Wiki, Issue, and pull-request facts",
         "recommendations are advisory",
@@ -122,7 +113,7 @@ try {
         "Aging:",
         "Unknown:",
         "Next pull:",
-        "Ron decision needed:",
+        "Mānava decision needed:",
         "source's timestamp",
         "not a scheduled",
         "Do not infer a state transition",
@@ -141,14 +132,14 @@ try {
     role = roleFiles[roleIndex];
     roleText = read(".github\\agents\\" + role + ".agent.md");
     var manifestRoleData = manifestRole(manifestText, role);
-    assertContains(roleText, "authored document section",
+    assertContains(roleText, "repository and Wiki documents",
       role + " should define document attribution");
     assertContains(roleText, "**" + manifestRoleData.label + "**",
       role + " should use its bold approved label");
-    assertContains(roleText, manifestRoleData.asset,
-      role + " should use its approved avatar asset");
-    assertContains(roleText, 'alt="' + manifestRoleData.alt + '"',
-      role + " should use the exact approved avatar alt text");
+    assertContains(roleText, manifestRoleData.headers.dark.asset,
+      role + " should use its approved wide dark header asset");
+    assertContains(roleText, 'alt="' + manifestRoleData.headers.dark.alt + '"',
+      role + " should use the exact approved wide header alt text");
     assertContains(roleText, "role-attribution.md",
       role + " should link the canonical attribution guidance");
   }

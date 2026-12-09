@@ -16,7 +16,7 @@ change, expected evidence, and stopping condition.
 > **Sources:** [Wiki page 16](https://github.com/breierron/kriyastack/wiki/16-Kriya-Stack-Engineering-Principles-Cost-Aware-Workflows), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** Pricing, allowances, credits, multipliers, quotas, and budget behavior are time-sensitive; operational choices are out of scope.
-> **Authority:** Karma implemented Ron-approved scope; this guidance does not approve spending, introduce services, or bypass human authority.
+> **Authority:** Karma implemented Mānava-approved scope; this guidance does not approve spending, introduce services, or bypass human authority.
 > **Scope:** Cost-aware agentic workflows
 > **Recorded:** 2026-12-09
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#67](https://github.com/breierron/kriyastack/issues/67), [#77](https://github.com/breierron/kriyastack/issues/77)
@@ -26,9 +26,9 @@ change, expected evidence, and stopping condition.
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 > **Owner:** Vidya
-> **Reviewers:** Sutra / Dharma / Ron
+> **Reviewers:** Sutra / Dharma / Mānava
 > **Review cadence:** When related guidance changes, and at other defined review points
-> **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
+> **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
 
 ## Practical guidance
 

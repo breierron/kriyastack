@@ -67,7 +67,7 @@ Aging: <item, age basis, source and timestamp, or unknown>
 Unknown: <claims GitHub cannot establish, with missing evidence>
 Next pull: <oldest visibly Ready bounded item, evidence and timestamp,
             subject to capacity; or unknown>
-Ron decision needed: <none evidenced, or explicit decision and source>
+Mānava decision needed: <none evidenced, or explicit decision and source>
 Judgment notes: <agent/coordinator interpretations separated from facts>
 Read-only boundary: No Issue, PR, label, comment, dependency, repository,
                   approval, assignment, or automation change made.
@@ -82,7 +82,7 @@ create automation, or turn the report into a private ledger.
 Stop once the requested evidence has been read, the report contains explicit
 unknowns and timestamps, and proposed next actions are stated. The report does
 not authorize scope, policy, publication, architecture, handoff, merge, or
-other consequential action. Ron retains final product, architecture,
+other consequential action. Mānava retains final product, architecture,
 approval, and merge authority; Sutra may coordinate already-bounded routine
 transitions, and Dharma, Karma, Vidya, and future candidate agents retain
 their repository-defined specialist boundaries.

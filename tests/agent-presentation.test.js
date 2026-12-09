@@ -50,7 +50,7 @@ try {
     readme.indexOf("**Karma** — implementation update.") !== -1,
     "GitHub example should use the wide header and label the speaking role");
   assert(readme.indexOf("Source: Issue #100") !== -1 &&
-    readme.indexOf("Ron retains approval and merge authority") !== -1,
+    readme.indexOf("Mānava retains approval and merge authority") !== -1,
     "GitHub example should show source, status, and authority limits");
 
   var canonical = readText("docs\\role-attribution.md");
@@ -90,9 +90,12 @@ try {
 
   var karma = manifest.roles.karma;
   var karmaImage = '<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/' +
-    karma.headers.dark.asset + '" alt="' + karma.headers.dark.alt + '">';
+    karma.headers.dark.asset + '" width="320" alt="' + karma.headers.dark.alt + '">';
   assert(readme.indexOf(karmaImage) !== -1,
     "GitHub example should render the approved wide Karma header with manifest alt text");
+  assert(readme.indexOf('assets/headers/manava-github-dark.svg" width="320"') !== -1 &&
+    readme.indexOf('assets/headers/lekha-github-dark.svg" width="320"') !== -1,
+    "README agent-banner images should use the standardized 320px display width");
   assert(readme.indexOf("wide dark `*-github-dark.svg` header") !== -1 &&
     readme.indexOf("GitHub-supported HTML") !== -1,
     "GitHub byline guidance should require the wide dark HTML image presentation");
