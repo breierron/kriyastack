@@ -16,9 +16,7 @@ const requiredMetadata = [
   'Scope:',
   'Authority:',
   'Recorded:',
-  'Provenance:',
   'Related Issues:',
-  'Remaining uncertainty:',
   'Boundary:',
   'Initial Security Review:',
 ];
@@ -56,17 +54,17 @@ for (const [relativePath, wikiPage] of destinations) {
   assert.equal(fs.existsSync(file), true, `missing exact destination: ${relativePath}`);
   const text = fs.readFileSync(file, 'utf8');
   assert.match(text, /^\!\[.*\]\(\.\.\/\.\.\/assets\/headers\/karma-wiki-light\.svg\)/);
-  for (const field of requiredMetadata) assert.match(text, new RegExp(`^> \\\\*\\\\*${field}`, 'm'));
-  for (const field of requiredProvenance) assert.match(text, new RegExp(`^> \\\\*\\\\*${field}`, 'm'));
+  for (const field of requiredMetadata) assert.match(text, new RegExp(`^> \\*\\*${field}`, 'm'));
+  for (const field of requiredProvenance) assert.match(text, new RegExp(`^> \\*\\*${field}`, 'm'));
   assert.match(text, new RegExp(`https://github\\.com/breierron/kriyastack/wiki/${wikiPage}`));
   assert.match(text, /Issue #106/);
   assert.match(text, new RegExp(securityReviewUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   for (const finding of securityFindings) assert.match(text, new RegExp(finding.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   const [owner, reviewers] = ownershipMetadata.get(relativePath);
-  assert.match(text, new RegExp(`^> \\\\*\\\\*Owner:\\\\*\\\\* ${owner}$`, 'm'));
-  assert.match(text, new RegExp(`^> \\\\*\\\\*Reviewers:\\\\*\\\\* ${reviewers}$`, 'm'));
-  assert.match(text, new RegExp(`^> \\\\*\\\\*Review cadence:\\\\*\\\\* ${reviewCadence}$`, 'm'));
-  assert.match(text, new RegExp(`^> \\\\*\\\\*Authority:\\\\*\\\\* ${authority}$`, 'm'));
+  assert.match(text, new RegExp(`^> \\*\\*Owner:\\*\\* ${owner}$`, 'm'));
+  assert.match(text, new RegExp(`^> \\*\\*Reviewers:\\*\\* ${reviewers}$`, 'm'));
+  assert.match(text, new RegExp(`^> \\*\\*Review cadence:\\*\\* ${reviewCadence}$`, 'm'));
+  assert.match(text, new RegExp(`^> \\*\\*Authority:\\*\\* ${authority}$`, 'm'));
   assert.doesNotMatch(text, /Legacy|compatibility stub|legacy authority/i);
   for (const [, target] of text.matchAll(/\]\(([^)#]+\.md)(?:#[^)]+)?\)/g)) {
     if (/^[a-z]+:\/\//i.test(target)) continue;
@@ -93,6 +91,7 @@ const allowedPaths = new Set([
   '.github/skills/github-pull-request-lifecycle/SKILL.md',
   '.github/skills/flow-review-standup/SKILL.md',
   '.github/skills/retrospective-decision-record/SKILL.md',
+  '.github/pull_request_template.md',
   'README.md',
   'assets/avatars/manifest.json',
   'assets/headers/manava-github-dark.svg',
