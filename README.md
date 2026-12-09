@@ -41,6 +41,8 @@ taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyas
 | Area | Repository location | Status and use |
 | --- | --- | --- |
 | Identity, boundary, and workflow | This README | Current repository orientation |
+| Current architecture and sandbox boundary | [`docs/architecture/current-stack-and-sandbox-boundary.md`](docs/architecture/current-stack-and-sandbox-boundary.md) | Current ownership and repository-boundary decision |
+| Architecture document index | [`docs/architecture/`](docs/architecture/) | Current architecture guidance and related delivery links |
 | Role attribution and formal-review limits | [`docs/role-attribution.md`](docs/role-attribution.md) | Canonical current guidance |
 | Agent roles | [`.github/agents/`](.github/agents/) | Current role-specific operating guidance |
 | Skills and lifecycle guidance | [`.github/skills/`](.github/skills/) | Current reusable workflow guidance |
