@@ -144,6 +144,10 @@ Sutra suggests the thread connecting work; Dharma represents principled
 architecture and engineering review; Karma represents intentional action; and
 Vidya represents learning and evidence-based knowledge.
 
+The initial operating roster consists of four core agents: **Sutra**, **Vidya**,
+**Dharma**, and **Karma**. Together they cover coordination, research,
+architecture and engineering review, and implementation.
+
 | Role/avatar | Description |
 | --- | --- |
 | **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture."> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
@@ -153,6 +157,11 @@ Vidya represents learning and evidence-based knowledge.
 | **Vidya**<br><img src="assets/avatars/vidya.png" width="96" alt="Vidya: a teal magnifying glass and evidence diamonds above an open book."> | The advisory technical research specialist for bounded, task-relevant questions. Vidya uses current repository context and authoritative sources to return cited evidence and uncertainty, without implementing code or making decisions. Its repository guidance is in `.github/agents/vidya.agent.md`. |
 | **Raksha**<br><img src="assets/avatars/raksha.png" width="96" alt="Raksha: a teal shield around a small checkmark diamond with four colored facets."> | The bounded candidate Code Quality Sentinel experiment. Raksha reports evidence of quality regressions and does not perform formal reviews, approve changes, or merge pull requests. Its repository guidance is in `.github/agents/raksha.agent.md`. |
 | **Lekha**<br><img src="assets/avatars/lekha.png" width="96" alt="Lekha: an open geometric notebook with a teal connecting line through its pages."> | The bounded candidate Documentation Steward experiment. Lekha helps keep project guidance clear and current, but does not approve changes, perform formal reviews, or merge pull requests. Its repository guidance is in `.github/agents/lekha.agent.md`. |
+
+Raksha and Lekha are preserved as **optional candidate specialist roles**. They
+are not required participants in the initial lifecycle and should be activated
+only through a separately approved scope when the repository demonstrates a
+clear need for their responsibilities.
 
 - **Vidya** is the advisory technical research specialist for bounded,
   task-relevant questions. Request it through explicit Copilot-orchestrated
@@ -168,8 +177,9 @@ The original 512×512 role PNGs are kept at
 `assets/avatars/{manava,sutra,dharma,karma,vidya}.png`; the adopted Issue #74
 candidate assets are kept alongside them at `assets/avatars/{raksha,lekha}.png`.
 `assets/avatars/manifest.json` maps each role to its stable path, useful alt
-text, and concise description. See `assets/avatars/README.md` for provenance
-and reuse status; do not make duplicate artwork for future use such as #13.
+text, and concise description. The manifest includes the four core roles and
+the optional candidate roles. See `assets/avatars/README.md` for provenance and
+reuse status; do not make duplicate artwork for future use such as #13.
 
 The approved Sutra header variants reuse `assets/avatars/sutra.png`: the dark
 [GitHub/comment header](assets/headers/sutra-github-dark.svg) and the light
@@ -178,7 +188,8 @@ text, accessibility metadata, review date, and usage record are kept in the
 manifest.
 
 Issue #98 adds matching dark GitHub/comment and light Wiki/document headers for
-Dharma, Karma, Vidya, Raksha, and Lekha. The complete set and its source,
+Dharma, Karma, Vidya, Raksha, and Lekha. The complete set of defined roles and
+its source,
 version, accessibility, authority, and read-only Darpan notes are documented
 in [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md).
 
