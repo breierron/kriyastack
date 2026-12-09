@@ -16,7 +16,7 @@
 > **Recorded:** 2026-12-09
 > **Related Issues:** [#106](https://github.com/breierron/kriyastack/issues/106), [#54](https://github.com/breierron/kriyastack/issues/54), [#55](https://github.com/breierron/kriyastack/issues/55), [#56](https://github.com/breierron/kriyastack/issues/56), [#69](https://github.com/breierron/kriyastack/issues/69)
 > **Boundary:** This document records delivery principles only; it does not authorize repository creation, migration, plugin/runtime work, deletion, or merge.
-> **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review)
+> **Initial Security Review:** [Initial Security Review record](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
 > - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.

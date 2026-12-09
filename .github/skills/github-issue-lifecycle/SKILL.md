@@ -58,7 +58,7 @@ work only; it never grants merge authority.
 When an approved implementation or handoff touches code or configuration that
 can change browser storage, GCP snapshot integrity, or ADC/runtime
 permissions, check the three findings summarized in the
-[Initial Security Review](https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review):
+[Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07):
 
 1. Unencrypted personal workout and Strava-derived data in browser
    `localStorage`.

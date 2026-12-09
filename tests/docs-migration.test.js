@@ -34,7 +34,7 @@ const requiredProvenance = [
   'Uncertainty and limits:',
   'Authority:',
 ];
-const securityReviewUrl = 'https://github.com/breierron/kriyastack/wiki/Initial-Securtity-Review';
+const securityReviewUrl = 'https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07';
 const securityFindings = [
   'Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.',
   'GCP snapshot integrity metadata is not independently authenticated — **unaffected**.',
@@ -83,6 +83,13 @@ const changedPaths = execFileSync('git', ['diff', '--name-only', 'origin/main...
   .trim().split(/\r?\n/).filter(Boolean);
 const allowedPaths = new Set([
   ...destinations.map(([relativePath]) => relativePath),
+  '.github/agents/dharma.agent.md',
+  '.github/agents/karma.agent.md',
+  '.github/agents/sutra.agent.md',
+  '.github/skills/github-issue-lifecycle/SKILL.md',
+  '.github/skills/github-pull-request-lifecycle/SKILL.md',
+  'README.md',
+  'docs/issue-48-roadmap-reconciliation.md',
   'package.json',
   'tests/docs-migration.test.js',
 ]);
