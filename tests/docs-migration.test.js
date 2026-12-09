@@ -40,6 +40,16 @@ const securityFindings = [
   'GCP snapshot integrity metadata is not independently authenticated — **unaffected**.',
   'ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.',
 ];
+const ownershipMetadata = new Map([
+  ['docs/architecture/knowledge-model.md', ['Vidya', 'Dharma / Ron']],
+  ['docs/architecture/agentic-workflow-boundaries.md', ['Vidya', 'Dharma / Ron']],
+  ['docs/process/github-copilot.md', ['Sutra', 'Vidya / Dharma / Ron']],
+  ['docs/process/cost-aware-workflows.md', ['Vidya', 'Sutra / Dharma / Ron']],
+  ['docs/process/architecture-to-issues.md', ['Sutra', 'Dharma / Vidya / Ron']],
+  ['docs/process/feedback-loops.md', ['Sutra', 'Dharma / Vidya / Ron']],
+]);
+const reviewCadence = 'When related guidance changes, and at other defined review points';
+const authority = 'Ron retains final product, architecture, publication, approval, and merge authority';
 
 for (const [relativePath, wikiPage] of destinations) {
   const file = path.join(root, relativePath);
@@ -52,6 +62,11 @@ for (const [relativePath, wikiPage] of destinations) {
   assert.match(text, /Issue #106/);
   assert.match(text, new RegExp(securityReviewUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   for (const finding of securityFindings) assert.match(text, new RegExp(finding.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  const [owner, reviewers] = ownershipMetadata.get(relativePath);
+  assert.match(text, new RegExp(`^> \\\\*\\\\*Owner:\\\\*\\\\* ${owner}$`, 'm'));
+  assert.match(text, new RegExp(`^> \\\\*\\\\*Reviewers:\\\\*\\\\* ${reviewers}$`, 'm'));
+  assert.match(text, new RegExp(`^> \\\\*\\\\*Review cadence:\\\\*\\\\* ${reviewCadence}$`, 'm'));
+  assert.match(text, new RegExp(`^> \\\\*\\\\*Authority:\\\\*\\\\* ${authority}$`, 'm'));
   assert.doesNotMatch(text, /Legacy|compatibility stub|legacy authority/i);
   for (const [, target] of text.matchAll(/\]\(([^)#]+\.md)(?:#[^)]+)?\)/g)) {
     if (/^[a-z]+:\/\//i.test(target)) continue;

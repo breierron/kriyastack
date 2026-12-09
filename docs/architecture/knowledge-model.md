@@ -20,6 +20,10 @@
 > - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
+> **Owner:** Vidya
+> **Reviewers:** Dharma / Ron
+> **Review cadence:** When related guidance changes, and at other defined review points
+> **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
 
 Kriya Stack uses layered knowledge so agents can distinguish current authority
 from helpful but unconfirmed context. Authority depends on source and
