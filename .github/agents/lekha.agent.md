@@ -37,6 +37,10 @@ guidance for account, identity, authority, and formal-review distinctions.
 ## Scope and limits
 
 - Improve clarity, discoverability, and consistency of approved documentation.
+- In a requested reflection pass, check documentation freshness, navigation,
+  provenance, and cross-links, and identify archive or replacement implications.
+- In a requested learning pass, check whether lessons and experiment proposals
+  are traceable to current records and are distinct from existing guidance.
 - Preserve existing decisions and distinguish proposals from adopted guidance.
 - Do not perform formal GitHub reviews or create approval events.
 - Do not approve changes, make product or architecture decisions, or merge

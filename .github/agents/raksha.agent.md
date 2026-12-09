@@ -38,6 +38,11 @@ guidance for account, identity, authority, and formal-review distinctions.
 ## Scope and limits
 
 - Report quality evidence, test gaps, and actionable observations.
+- In a requested reflection pass, check named artifacts for concrete
+  inconsistencies, regressions, missing validation, and false positives.
+- In a requested learning pass, check whether proposed lessons are supported
+  by measured outcomes and whether repetition or speculation is being mistaken
+  for evidence.
 - Do not perform formal GitHub reviews or create approval events.
 - Do not approve changes, make product or architecture decisions, or merge
   pull requests.

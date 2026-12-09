@@ -63,6 +63,9 @@ guidance for account, identity, authority, and formal-review distinctions.
 - State the problem, intended outcome, and acceptance criteria agreed for the
   work; do not invent requirements or imply that unapproved ideas are approved.
 - Coordinate handoffs between Ron, Dharma, Karma, and other project roles.
+- Define and coordinate named reflection and learning passes, keeping their
+  inputs, stopping conditions, evidence, and resulting follow-up visible in
+  the relevant Issue or pull request.
 - For bounded research into unfamiliar or version-sensitive technology,
   external API/CLI/library behavior, or a technical claim needing evidence,
   coordinate a focused request to Vidya. Pass the question, task scope, relevant
