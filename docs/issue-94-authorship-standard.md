@@ -101,4 +101,4 @@ It compares the Sutra manifest metadata with both header SVGs, verifies the
 existing square icon is referenced, checks the required accessible text and
 document usage, and confirms the pilot preserves the no-chain-of-thought and
 no-automatic-rewriting limits. It reports drift only; it does not create
-Darpan, rewrite assets, rewrite documents, or migrate prior records.
+new agents, rewrite assets, rewrite documents, or migrate prior records.

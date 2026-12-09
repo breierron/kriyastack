@@ -73,11 +73,11 @@ version, rationale, source/review date, status, and usage.
 The existing Sutra headers remain unchanged and discoverable. No unrelated
 documents were migrated.
 
-## Read-only Darpan drift path
+## Read-only consistency drift path
 
-Darpan remains a proposal and read-only path, not an agent or automatic drift
-correction. A separately approved checker could inspect one repository snapshot
-and compare:
+The consistency path remains a proposal and read-only path, not an agent or
+automatic drift correction. A separately approved checker could inspect one
+repository snapshot and compare:
 
 - SVG title, description, metadata, icon path, role text, script, gloss, and
   metaphor with the manifest;

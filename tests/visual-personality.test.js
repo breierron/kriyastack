@@ -32,11 +32,11 @@ try {
     concepts[0].status === "current" && concepts[1].version === "1.1-concept" &&
     concepts[1].asset === null,
     "The manifest should contain only the current asset and one uncreated concept");
-  assert(flattened.indexOf("read-only Darpan drift-check proposal") !== -1 &&
+  assert(flattened.indexOf("read-only consistency drift-check proposal") !== -1 &&
     flattened.indexOf("Stopping conditions") !== -1 &&
     flattened.indexOf("False positives") !== -1 &&
     flattened.indexOf("Human decision points") !== -1,
-    "The design should define the bounded Darpan proposal");
+    "The design should define the bounded consistency proposal");
   assert(flattened.indexOf("No new image, agent, automation, image generator") !== -1 &&
     flattened.indexOf("Monier-Williams Sanskrit-English Dictionary") !== -1,
     "The design should preserve scope, authority, and source limits");
@@ -44,7 +44,7 @@ try {
     "No visual cue of product, architecture, approval") !== -1,
     "Manifest should preserve prohibited authority signals");
 
-  WScript.Echo("Sutra visual-personality and read-only Darpan proposal tests passed.");
+  WScript.Echo("Sutra visual-personality and read-only consistency proposal tests passed.");
 } catch (error) {
   WScript.Echo("Sutra visual-personality tests failed: " + error.message);
   WScript.Quit(1);

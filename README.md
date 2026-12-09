@@ -47,7 +47,7 @@ taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyas
 | Dated roadmap evidence | [`docs/issue-48-roadmap-reconciliation.md`](docs/issue-48-roadmap-reconciliation.md) | Historical snapshot; not a current inventory |
 | Documentation freshness evidence | [`docs/issue-50-freshness-checkpoint.md`](docs/issue-50-freshness-checkpoint.md) | Dated checkpoint; not a monitoring system |
 | Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
-| Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sutra study and Issue #98 current-agent headers; additive manifest shape and read-only Darpan path |
+| Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sutra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
 | Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
 | Consuming application | `index.html`, `app.js`, workout modules, and persistence helpers | Prototype and transition context |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
@@ -169,9 +169,8 @@ clear need for their responsibilities.
 - An **independent QA/test role** is planned for future work, but does not
   exist yet. It is not part of this workflow update and has no agent
   implementation or repository guidance at this time.
-- **Darpan**, **Niti**, and **Manan** remain deferred candidates from Issue #74.
-  They have no manifest entries, avatar assets, or agent guidance in this
-  experiment.
+- Additional candidate roles remain deferred from Issue #74. They have no
+  manifest entries, avatar assets, or agent guidance in this experiment.
 
 Reflection and learning are responsibilities of the existing roster rather
 than new agents. Vidya gathers and verifies evidence, Lekha checks
@@ -197,7 +196,7 @@ manifest.
 Issue #98 adds matching dark GitHub/comment and light Wiki/document headers for
 Dharma, Karma, Vidya, Raksha, and Lekha. The complete set of defined roles and
 its source,
-version, accessibility, authority, and read-only Darpan notes are documented
+version, accessibility, authority, and read-only consistency notes are documented
 in [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md).
 
 The project should keep growing incrementally: skateboard -> scooter ->

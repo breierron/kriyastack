@@ -28,5 +28,5 @@ visibility alone does not grant permission to reuse these images elsewhere.
 Use `manifest.json` as the role-to-asset mapping. It includes stable relative
 paths, accessible alt text, and concise role descriptions. Raksha and Lekha
 are the only Issue #74 candidate assets adopted in the first experiment;
-Darpan, Niti, and Manan remain deferred. Keep the image bytes unchanged when
-reusing the approved assets.
+Additional candidate roles remain deferred. Keep the image bytes unchanged
+when reusing the approved assets.

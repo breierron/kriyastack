@@ -11,7 +11,7 @@ hosting service)
 
 **Contribution:** Defined the first visual-personality study for Sutra,
 extended the identity manifest with reviewable metadata, and documented a
-read-only Darpan drift-check proposal.
+read-only consistency drift-check proposal.
 
 **Public rationale:** Issue #96 asks for a small, human-readable path for
 evolving agent visuals without changing role authority or silently replacing
@@ -134,11 +134,11 @@ Each future visual entry should keep, at minimum:
 Versions are append-oriented: keep prior metadata discoverable, record a
 reason for change, and never represent a concept as a current asset.
 
-## 4. Read-only Darpan drift-check proposal
+## 4. Read-only consistency drift-check proposal
 
-Darpan is a proposal, not an agent or automation in this PR. If separately
-approved, a bounded checker could report identity drift without changing
-anything.
+The consistency checker is a proposal, not an agent or automation in this PR.
+If separately approved, a bounded checker could report identity drift without
+changing anything.
 
 ### Inputs
 
@@ -181,7 +181,7 @@ produce a clean result.
 Humans decide whether to accept a concept, change an asset, revise language,
 retire a version, or open follow-up work. Ron retains approval and merge
 authority; Dharma remains the architecture/engineering reviewer; Sutra
-coordinates; Karma may implement approved changes. Darpan would not replace
+coordinates; Karma may implement approved changes. The checker would not replace
 any of those roles.
 
 Visual identity drift is distinct from documentation drift, code-quality
@@ -190,5 +190,5 @@ report remains advisory evidence.
 
 **Recommendation:** adopt this Sutra study and manifest shape as current
 guidance, defer new images until a later approved concept is selected, and
-defer Darpan implementation until its bounded read-only contract is separately
+defer implementation until its bounded read-only contract is separately
 approved.
