@@ -2,6 +2,11 @@
 
 # Knowledge Model
 
+
+Kriya Stack uses layered knowledge so agents can distinguish current authority
+from helpful but unconfirmed context. Authority depends on source and
+currentness, not agent confidence.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -24,10 +29,6 @@
 > **Reviewers:** Dharma / Ron
 > **Review cadence:** When related guidance changes, and at other defined review points
 > **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Kriya Stack uses layered knowledge so agents can distinguish current authority
-from helpful but unconfirmed context. Authority depends on source and
-currentness, not agent confidence.
 
 ## Knowledge layers
 

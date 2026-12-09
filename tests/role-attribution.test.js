@@ -40,10 +40,10 @@ try {
   assert(canonical.indexOf("assets/avatars/manifest.json") !== -1 &&
     canonical.indexOf("exact avatar asset and alt text") !== -1,
     "Canonical guidance should preserve manifest-based attribution");
-  assert(canonical.indexOf("direct repository PNG avatar") !== -1 &&
-    canonical.indexOf("assets/avatars/karma.png") !== -1 &&
-    canonical.indexOf("assets/headers/karma-github-dark.svg") === -1,
-    "GitHub comment guidance should use the reliable direct PNG avatar");
+  assert(canonical.indexOf("wide dark header") !== -1 &&
+    canonical.indexOf("assets/headers/karma-github-dark.svg") !== -1 &&
+    canonical.indexOf("direct square PNG only as a rendering fallback") !== -1,
+    "GitHub comment guidance should use the standard wide dark header");
   assert(readme.indexOf("docs/role-attribution.md") !== -1,
     "README should link the canonical attribution guidance");
   assert(readme.indexOf("not a formal") !== -1 &&
@@ -59,10 +59,10 @@ try {
         guidance.indexOf("independent account, identity, authority") === -1,
         references[index] + " should not duplicate canonical attribution rules");
     } else {
-      assert(guidance.indexOf("exact accessible metadata") !== -1 &&
-        guidance.indexOf("assets/avatars/") !== -1 &&
+      assert(guidance.indexOf("exact manifest accessible metadata") !== -1 &&
+        guidance.indexOf("assets/headers/") !== -1 &&
         guidance.indexOf("GitHub-supported HTML") !== -1,
-        references[index] + " should preserve local avatar presentation guidance");
+        references[index] + " should preserve local byline presentation guidance");
     }
   }
 

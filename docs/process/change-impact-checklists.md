@@ -2,6 +2,10 @@
 
 # Change-impact checklists
 
+Use this checklist when an Issue or pull request may change repository
+documentation, tests, provenance, security guidance, or review evidence. It
+makes the impact visible without adding a new approval layer.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09

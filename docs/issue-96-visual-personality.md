@@ -2,6 +2,9 @@
 
 ![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
 
+This proposal explains how the project can evolve role visuals without
+changing role authority or silently replacing approved assets.
+
 **Role:** Karma — implementation
 
 **Authenticated account:** `@breierron` (the GitHub account shown by the

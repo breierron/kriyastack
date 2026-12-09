@@ -2,6 +2,11 @@
 
 # Feedback Loops
 
+
+GitHub Issues and pull requests are the canonical records: they carry the
+request, decisions, artifacts, responses, and provenance. A Project may make
+that work visible, but it is not the source of truth.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -24,10 +29,6 @@
 > **Reviewers:** Dharma / Vidya / Ron
 > **Review cadence:** When related guidance changes, and at other defined review points
 > **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-GitHub Issues and pull requests are the canonical records: they carry the
-request, decisions, artifacts, responses, and provenance. A Project may make
-that work visible, but it is not the source of truth.
 
 ## Flow
 

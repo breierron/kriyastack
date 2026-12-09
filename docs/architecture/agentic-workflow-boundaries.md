@@ -2,6 +2,12 @@
 
 # Agentic Workflow Boundaries
 
+
+Build the smallest, most understandable system that reliably solves the task.
+Use ordinary code or a predefined workflow when predictable; introduce agent
+autonomy only when dynamic reasoning or tool selection provides demonstrated
+benefit that justifies additional cost, latency, complexity, and risk.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -24,11 +30,6 @@
 > **Reviewers:** Dharma / Ron
 > **Review cadence:** When related guidance changes, and at other defined review points
 > **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Build the smallest, most understandable system that reliably solves the task.
-Use ordinary code or a predefined workflow when predictable; introduce agent
-autonomy only when dynamic reasoning or tool selection provides demonstrated
-benefit that justifies additional cost, latency, complexity, and risk.
 
 ## Roles and authority
 

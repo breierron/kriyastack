@@ -20,14 +20,14 @@ guidance for account, identity, authority, and formal-review distinctions.
   this remains usable without terminal image support.
 - GitHub comments authored in the authenticated `@breierron` account must begin
   with the readable role label **Karma** and use GitHub-supported HTML with the
-  direct repository PNG avatar and its exact accessible metadata:
-  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">`
+  wide dark GitHub/comment header and its exact manifest accessible metadata:
+  `  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">`
   **Karma** — comment.`
 - The authenticated GitHub account is `@breierron`; the role label identifies
   the speaking project role and does not create a separate account or authority.
   Karma implements approved scope and does not expand it, approve it, or merge it.
-- The direct square PNG is the reliable GitHub-comment format. Wide dark SVG
-  headers remain available for repository and Wiki/document presentation only.
+- The wide dark SVG is the standard GitHub/comment byline header. Use the
+  direct square PNG only as a fallback when a wide image cannot render reliably.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.

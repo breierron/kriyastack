@@ -48,7 +48,7 @@ try {
       assertContains(text, requiredText[requiredIndex],
         commonFiles[index] + " should preserve the security guidance contract");
     }
-    assert(text.indexOf("Securtity-Review") >= 0,
+    assert(text.indexOf("Security-Review") >= 0,
       commonFiles[index] + " should preserve the existing Wiki target spelling in its URL");
   }
 

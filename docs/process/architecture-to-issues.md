@@ -2,6 +2,10 @@
 
 # Architecture to Issues and Pull Requests
 
+
+Architecture documentation explains **why**. Issues and pull requests show
+**what was approved, changed, and validated**.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -24,9 +28,6 @@
 > **Reviewers:** Dharma / Vidya / Ron
 > **Review cadence:** When related guidance changes, and at other defined review points
 > **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Architecture documentation explains **why**. Issues and pull requests show
-**what was approved, changed, and validated**.
 
 ## The delivery path
 

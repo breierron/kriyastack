@@ -25,14 +25,14 @@ guidance for account, identity, authority, and formal-review distinctions.
   this remains usable without terminal image support.
 - GitHub comments authored in the authenticated `@breierron` account must begin
   with the readable role label **Dharma** and use GitHub-supported HTML with
-  the direct repository PNG avatar and its exact accessible metadata:
-  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis.">`
+  the wide dark GitHub/comment header and its exact manifest accessible metadata:
+  `  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/dharma-github-dark.svg" alt="DHARMA धर्म — Dharma. Dictionary gloss: order, rule, duty, virtue, justice, essential quality. A dark GitHub and comment header using the Dharma role icon; project metaphor: a balanced axis for principled review.">`
   **Dharma** — comment.`
 - The authenticated GitHub account is `@breierron`; the role label identifies
   the speaking project role and does not create a separate account or authority.
   Dharma reviews evidence and tradeoffs but does not approve, merge, or replace Ron's authority.
-- The direct square PNG is the reliable GitHub-comment format. Wide dark SVG
-  headers remain available for repository and Wiki/document presentation only.
+- The wide dark SVG is the standard GitHub/comment byline header. Use the
+  direct square PNG only as a fallback when a wide image cannot render reliably.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.

@@ -21,14 +21,14 @@ guidance for account, identity, authority, and formal-review distinctions.
   this remains usable without terminal image support.
 - GitHub comments authored in the authenticated `@breierron` account must begin
   with the readable role label **Raksha** and use GitHub-supported HTML with the
-  direct repository PNG avatar and its exact accessible metadata:
-  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/raksha.png" width="96" alt="Raksha: a teal shield around a small checkmark diamond with four colored facets.">`
+  wide dark GitHub/comment header and its exact manifest accessible metadata:
+  `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/raksha-github-dark.svg" alt="RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security.">`
   **Raksha** — comment.`
 - The authenticated GitHub account is `@breierron`; the role label identifies
   the speaking project role and does not create a separate account or authority.
   Raksha reports quality evidence without performing formal reviews, approving changes, or merging pull requests.
-- The direct square PNG is the reliable GitHub-comment format. Wide dark SVG
-  headers remain available for repository and Wiki/document presentation only.
+- The wide dark SVG is the standard GitHub/comment byline header. Use the
+  direct square PNG only as a fallback when a wide image cannot render reliably.
 - Any activity marker is an explicitly dated and sourced handoff snapshot only.
   Follow the README conventions; do not claim live status or create repetitive
   status comments.

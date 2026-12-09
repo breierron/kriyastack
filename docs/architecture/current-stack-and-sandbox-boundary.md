@@ -2,6 +2,21 @@
 
 # Current Kriya Stack and Sandbox Boundary
 
+
+## Decision summary
+
+Kriya Stack is the reusable engineering platform for disciplined, reviewable
+software work. It owns project guidance, agent roles, GitHub-centered workflow,
+approval and review boundaries, knowledge and provenance records, and
+security-awareness guidance.
+
+The Trivia Game Sandbox is a separate, small, non-production consuming
+application. It will own its browser interface, trivia behavior, application
+tests, local documentation, and runtime concerns. It may consume Kriya Stack
+guidance through a documented, reproducible reference, but it does not become
+part of Kriya Stack and does not transfer application data or product
+authority to this repository.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -25,20 +40,6 @@
 > **Reviewers:** Dharma / Vidya / Sutra / Lekha / Raksha
 > **Review cadence:** When the platform boundary, sandbox contract, or ownership changes
 > **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-## Decision summary
-
-Kriya Stack is the reusable engineering platform for disciplined, reviewable
-software work. It owns project guidance, agent roles, GitHub-centered workflow,
-approval and review boundaries, knowledge and provenance records, and
-security-awareness guidance.
-
-The Trivia Game Sandbox is a separate, small, non-production consuming
-application. It will own its browser interface, trivia behavior, application
-tests, local documentation, and runtime concerns. It may consume Kriya Stack
-guidance through a documented, reproducible reference, but it does not become
-part of Kriya Stack and does not transfer application data or product
-authority to this repository.
 
 ## Kriya Stack responsibilities
 

@@ -2,6 +2,12 @@
 
 # GitHub and Copilot
 
+
+Kriya Stack uses GitHub and Copilot as a platform for creating software.
+GitHub is the system of record for consequential work. Copilot and its agents
+are bounded collaborators that inspect context, refine work, research,
+implement approved changes, and prepare reviews.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -24,11 +30,6 @@
 > **Reviewers:** Vidya / Dharma / Ron
 > **Review cadence:** When related guidance changes, and at other defined review points
 > **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Kriya Stack uses GitHub and Copilot as a platform for creating software.
-GitHub is the system of record for consequential work. Copilot and its agents
-are bounded collaborators that inspect context, refine work, research,
-implement approved changes, and prepare reviews.
 
 ## Traceable work
 

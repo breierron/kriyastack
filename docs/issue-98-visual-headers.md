@@ -2,6 +2,9 @@
 
 ![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
 
+This document records the current wide header set and the rules for using it
+on GitHub comments and repository or Wiki documents.
+
 **Role:** Karma — implementation
 
 **Authenticated account:** `@breierron` (the GitHub account shown by the

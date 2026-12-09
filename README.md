@@ -2,11 +2,10 @@
 
 **Intentional action, measured over time.**
 
-Kriya Stack is an engineering platform for disciplined, reviewable software
-work by people and specialized agents. It provides the repository guidance,
-roles, approval gates, Issues, pull requests, skills, and decision records that
-help a project move from an idea to a bounded implementation without silently
-expanding scope.
+Kriya Stack is a small engineering platform for people and specialized agents
+working together on reviewable software. It provides the guidance, roles,
+approval gates, Issues, pull requests, skills, and decision records that turn an
+idea into a bounded implementation without silently expanding the work.
 
 Historical workout-application, Strava, browser-storage, GCP, and deployment
 context remains documented in the Wiki and decision records. The prototype
@@ -33,8 +32,9 @@ were removed under [Issue #122](https://github.com/breierron/kriyastack/issues/1
 ## Repository documentation map
 
 This repository is the source for project guidance and implementation history.
-The related Wiki is a separately published, flat documentation surface; its
-taxonomy proposal is recorded in [Issue #77](https://github.com/breierron/kriyastack/issues/77).
+The related Wiki is a separately published, flat documentation surface. Its
+navigation proposal is recorded in
+[Issue #77](https://github.com/breierron/kriyastack/issues/77).
 
 | Area | Repository location | Status and use |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ gate in current and future agent instructions, and state how the approval was
 verified. Approval never grants merge authority: Ron makes the final merge
 decision.
 
-The project uses these role names as development metaphors:
+These role names are project metaphors:
 
 These are project-specific role metaphors, not literal translations or claims
 about Sanskrit or religious doctrine. **Mānava** is the human-owner label;
@@ -145,19 +145,19 @@ Sutra suggests the thread connecting work; Dharma represents principled
 architecture and engineering review; Karma represents intentional action; and
 Vidya represents learning and evidence-based knowledge.
 
-The initial operating roster consists of four core agents: **Sutra**, **Vidya**,
-**Dharma**, and **Karma**. Together they cover coordination, research,
-architecture and engineering review, and implementation.
+The initial roster has four core agents: **Sutra**, **Vidya**, **Dharma**, and
+**Karma**. Together they cover coordination, research, architecture and
+engineering review, and implementation.
 
 | Role/avatar | Description |
 | --- | --- |
 | **Mānava (Ron)**<br><img src="assets/avatars/manava.png" width="96" alt="Mānava: four colored facets framing a small diamond-shaped aperture."> | Mānava labels the human-owner role; Ron retains final product, architecture, approval, and merge authority. This is a project metaphor, not a literal eye or a claim about Sanskrit or religious doctrine, and not a replacement for Ron's real name or account identity. |
-| **Sutra**<br><img src="assets/avatars/sutra.png" width="96" alt="Sutra: a continuous teal thread weaving through four colored nodes."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra captures and refines requests as bounded Issues, then routes implementation only after Ron explicitly approves the scope in that Issue's comments. Sutra keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
-| **Dharma**<br><img src="assets/avatars/dharma.png" width="96" alt="Dharma: mirrored colored hexagons balanced around a central diamond and axis."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
-| **Karma**<br><img src="assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
-| **Vidya**<br><img src="assets/avatars/vidya.png" width="96" alt="Vidya: a teal magnifying glass and evidence diamonds above an open book."> | The advisory technical research specialist for bounded, task-relevant questions. Vidya uses current repository context and authoritative sources to return cited evidence and uncertainty, without implementing code or making decisions. Its repository guidance is in `.github/agents/vidya.agent.md`. |
-| **Raksha**<br><img src="assets/avatars/raksha.png" width="96" alt="Raksha: a teal shield around a small checkmark diamond with four colored facets."> | The bounded candidate Code Quality Sentinel experiment. Raksha reports evidence of quality regressions and does not perform formal reviews, approve changes, or merge pull requests. Its repository guidance is in `.github/agents/raksha.agent.md`. |
-| **Lekha**<br><img src="assets/avatars/lekha.png" width="96" alt="Lekha: an open geometric notebook with a teal connecting line through its pages."> | The bounded candidate Documentation Steward experiment. Lekha helps keep project guidance clear and current, but does not approve changes, perform formal reviews, or merge pull requests. Its repository guidance is in `.github/agents/lekha.agent.md`. |
+| **Sutra**<br><img src="assets/headers/sutra-github-dark.svg" alt="SUTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sutra thread icon."> | Calm and connective, Sutra coordinates workflow and GitHub work tracking: Sutra captures and refines requests as bounded Issues, then routes implementation only after Ron explicitly approves the scope in that Issue's comments. Sutra keeps progress visible through Issues and pull requests. Sutra does not make product or architecture decisions, implement application code, approve its own work, or merge pull requests. Its repository guidance is in `.github/agents/sutra.agent.md`. |
+| **Dharma**<br><img src="assets/headers/dharma-github-dark.svg" alt="DHARMA धर्म — Dharma. Dictionary gloss: order, rule, duty, virtue, justice, essential quality. A dark GitHub and comment header using the Dharma role icon; project metaphor: a balanced axis for principled review."> | Thoughtful and candid about tradeoffs, Dharma serves as the architecture and engineering review role without taking the human owner's approval authority. Its repository guidance is in `.github/agents/dharma.agent.md`. |
+| **Karma**<br><img src="assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation."> | Practical and iterative, Karma implements approved work as focused, tested changes without expanding its scope. Its repository guidance is in `.github/agents/karma.agent.md`. |
+| **Vidya**<br><img src="assets/headers/vidya-github-dark.svg" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning."> | The advisory technical research specialist for bounded, task-relevant questions. Vidya uses current repository context and authoritative sources to return cited evidence and uncertainty, without implementing code or making decisions. Its repository guidance is in `.github/agents/vidya.agent.md`. |
+| **Raksha**<br><img src="assets/headers/raksha-github-dark.svg" alt="RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security."> | The bounded candidate Code Quality Sentinel experiment. Raksha reports evidence of quality regressions and does not perform formal reviews, approve changes, or merge pull requests. Its repository guidance is in `.github/agents/raksha.agent.md`. |
+| **Lekha**<br><img src="assets/headers/lekha-github-dark.svg" alt="LEKHA लेखा — Lekhā. Dictionary gloss: line, stroke, writing, delineation, mark. A dark GitHub and comment header using the Lekha role icon; project metaphor: open pages and lines for traceable documentation."> | The bounded candidate Documentation Steward experiment. Lekha helps keep project guidance clear and current, but does not approve changes, perform formal reviews, or merge pull requests. Its repository guidance is in `.github/agents/lekha.agent.md`. |
 
 Raksha and Lekha are preserved as **optional candidate specialist roles**. They
 are not required participants in the initial lifecycle and should be activated
@@ -246,26 +246,26 @@ preserve the repository's exact presentation examples.
   `[Agent: Dharma]`. Switching agents changes the label (for example,
   `[Agent: Karma]`). Keep the text usable without terminal image support; do
   not require special terminal setup or use an image as the only identity.
-- **GitHub comments:** start the comment body with the speaking role label,
-  such as `**Karma** — implementation update.` Where practical, include the
-  matching approved avatar using the manifest's exact alt text and a
-  GitHub-supported HTML `<img src="..." width="96" alt="...">` element so it
-  renders compactly. These are presentation cues only: GitHub continues to
-  show the authenticated account as the comment author, and no agent-specific
-  account is implied.
+- **GitHub comments:** use the wide dark `*-github-dark.svg` header as the
+  standard byline image, with the manifest's exact accessible alt text, then
+  start the comment body with the speaking role label, such as
+  `**Karma** — implementation update.` Use the direct square PNG only when a
+  wide image cannot render reliably. Use GitHub-supported HTML for the image.
+  These are presentation cues only: GitHub continues to show the authenticated
+  account as the comment author, and no agent-specific account is implied.
 
   Example (the account byline is GitHub UI, not part of the comment body):
 
   > GitHub author byline: `@breierron` (authenticated account)
   >
   > Comment body:
-  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
+  > <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
   > **Karma** — implementation update.
   > Source: Issue #100. Status: current implementation snapshot.
   > Authority: approved scope only; Ron retains approval and merge authority.
   >
-  > Use the direct square avatar PNG for GitHub comments. The wide SVG
-  > headers remain available for repository and Wiki/document presentation.
+  > Use the wide dark header for GitHub comments. The direct square avatar is
+  > the fallback; wide light headers remain the document surface.
 
   Repository and Wiki documents should instead use the matching light
   `*-wiki-light.svg` header. For example, this README's role guidance uses the

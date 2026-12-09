@@ -2,6 +2,11 @@
 
 # Cost-Aware Workflows
 
+
+Cost awareness is part of workflow design, not an after-the-fact billing
+exercise. Before invoking an agent, define the smallest useful question or
+change, expected evidence, and stopping condition.
+
 > **Role:** Karma — implementation
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
@@ -24,10 +29,6 @@
 > **Reviewers:** Sutra / Dharma / Ron
 > **Review cadence:** When related guidance changes, and at other defined review points
 > **Authority:** Ron retains final product, architecture, publication, approval, and merge authority
-
-Cost awareness is part of workflow design, not an after-the-fact billing
-exercise. Before invoking an agent, define the smallest useful question or
-change, expected evidence, and stopping condition.
 
 ## Practical guidance
 

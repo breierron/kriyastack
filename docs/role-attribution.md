@@ -62,14 +62,14 @@ separate approval.
 
 ## Surface-specific header guidance
 
-Use the direct square avatar for GitHub comments and the wide header that
+Use the wide dark header for GitHub comments and the wide light header that
 matches the publishing surface for repository and Wiki documents:
 
-- **GitHub comments:** use the role's direct repository PNG avatar. Start with
+- **GitHub comments:** use the role's `*-github-dark.svg` header. Start with
   the readable role label and use GitHub-supported HTML:
 
   ```markdown
-  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path.">
+  <img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
   **Karma** — implementation update.
   ```
 
@@ -79,8 +79,9 @@ matches the publishing surface for repository and Wiki documents:
 
 The image is supplemental: meaningful `alt` text must identify the role, and
 the nearby Markdown role label must remain understandable without images. Use
-the exact manifest alt text, keep the wide headers for document surfaces, and
-do not imply that a role label changes the authenticated account, approval,
+the exact manifest alt text. The wide dark header is the standard
+GitHub/comment byline; use the direct square PNG only as a rendering fallback.
+Do not imply that a role label changes the authenticated account, approval,
 formal-review, or merge boundaries.
 
 ### Representative repository-document example
