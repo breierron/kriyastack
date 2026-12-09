@@ -14,7 +14,7 @@ function assert(condition, message) {
 try {
   var manifest = new Function("return (" + read("assets\\avatars\\manifest.json") + ");")();
   var adopted = ["raksha", "lekha"];
-  var deferred = ["darpan", "niti", "manan"];
+  var deferred = ["niti"];
   var requiredSections = [
     "### Inputs",
     "### Tools",

@@ -55,7 +55,7 @@ try {
     "Canonical guidance should preserve provenance and drift limits");
   assert(pilotFlat.indexOf("no Wiki publication is claimed") !== -1 &&
     pilotFlat.indexOf("No prior documents were migrated") !== -1 &&
-    pilotFlat.indexOf("does not create Darpan") !== -1,
+    pilotFlat.indexOf("does not create new agents") !== -1,
     "Pilot should record Wiki limitation and migration/drift boundaries");
 
   WScript.Echo("Authorship provenance, Sutra header, and drift guidance tests passed.");

@@ -76,11 +76,11 @@ try {
   assert(manifest.roles.sutra.headers.dark.asset === "assets/headers/sutra-github-dark.svg" &&
     manifest.roles.sutra.headers.light.asset === "assets/headers/sutra-wiki-light.svg",
     "Existing Sutra headers must remain discoverable");
-  assert(design.indexOf("Darpan remains a proposal and read-only path") !== -1 &&
+  assert(design.indexOf("The consistency path remains a proposal and read-only path") !== -1 &&
     design.indexOf("must never redraw, replace, publish, approve, retire, merge") !== -1 &&
     design.indexOf("unaffected") !== -1 &&
     design.indexOf("No unrelated documents were migrated") !== -1,
-    "The design note must preserve Darpan, security, and migration boundaries");
+    "The design note must preserve consistency, security, and migration boundaries");
 
   WScript.Echo("Current-agent visual header metadata and documentation tests passed.");
 } catch (error) {
