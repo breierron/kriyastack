@@ -3,7 +3,8 @@
   "private": true,
   "description": "Kriya Stack local prototype persistence helpers",
   "scripts": {
-    "test:gcp": "node tests/gcp-persistence.test.js"
+    "test:gcp": "node tests/gcp-persistence.test.js",
+    "test:docs": "node tests/docs-migration.test.js"
   },
   "dependencies": {
     "@google-cloud/storage": "^7.16.0",
