@@ -38,17 +38,28 @@ rules.
 
 ## Approval gate
 
-Before implementation, repository edits, or creating or updating an
-implementation pull request, verify an explicit approval comment on the same
-Issue. It must be authored by authenticated `@breierron` account, clearly
-approve the current scope, and match the Issue's intended outcome and
+Follow the [README Issue approval gate](../../../README.md#issue-approval-gate).
+Before drafting or making code or documentation changes, opening an
+implementation PR, or publishing documentation, verify native `Todo` on the
+open Issue, explicit approval on the same Issue, and no unresolved blocker.
+Read native `status` in GitHub or its API, not Open/Closed state, labels, or a
+Projects field. Backlog, missing, or unverifiable status does not permit a
+start; read-only research, discussion, and Issue refinement may proceed.
+If a check fails, report what is missing on the Issue or at handoff.
+Record the start on the Issue once all checks pass.
+
+The approval comment must be authored by authenticated `@breierron` account,
+clearly approve the current scope, and match the Issue's intended outcome and
 acceptance criteria. “Approved” on another Issue or in another conversation,
 assignment, labels, and silence are not enough.
 
-If the intended outcome, acceptance criteria, constraints, or implementation
-scope materially changes after approval, pause and obtain Mānava's explicit
-approval of the revised scope in that same Issue. Approval authorizes bounded
-work only; it never grants merge authority.
+Continue already-started work or in-scope PR fixes without returning to
+`Todo` only if original approval and the recorded start are verifiable and
+no unresolved blocker remains. If the intended outcome, acceptance criteria,
+constraints, or implementation scope materially change, pause the changed
+work and recheck native `Todo`, explicit same-Issue approval of the revised
+scope, and no unresolved blocker. Approval authorizes bounded work only;
+it never grants merge authority.
 
 ## Implementation and linkage
 
@@ -56,6 +67,8 @@ work only; it never grants merge authority.
   normally Sutra to Karma.
 - Link the implementation pull request to the Issue, using `Closes #<number>`
   when the pull request completes the Issue.
+- Follow the [native PR transitions](../../../docs/process/feedback-loops.md#flow);
+  do not set workflow labels or use a board to substitute for native status.
 - Validate the acceptance criteria with relevant tests, lint, or build checks.
 - Keep follow-up work in a new Issue rather than silently expanding scope.
 

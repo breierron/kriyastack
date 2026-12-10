@@ -136,6 +136,14 @@ Mānava retains final approval and merge authority.
 
 ## Issue approval gate
 
+Before routing a start, verify the [shared gate](../../README.md#issue-approval-gate):
+native `Todo`, explicit current-scope same-Issue approval, and no unresolved
+blocker. Surface failed checks; have the implementer record the start on the
+Issue. Verify the approval, recorded start, and blocker check before routing
+in-scope continuation; material scope changes require the full start gate again.
+Use [GitHub's native PR transitions](../../docs/process/feedback-loops.md#flow),
+not workflow labels or a Projects field.
+
 Research, recommendations, and Issue refinement may happen before approval;
 they are not execution authorization. Before routing implementation or another
 consequential project write, verify an explicit comment on the **same relevant

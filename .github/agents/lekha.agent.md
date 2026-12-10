@@ -112,6 +112,11 @@ implementation, approval, or merge.
 
 ## Issue approval gate
 
+Before drafting implementation documentation or publishing it, apply the
+[shared start and continuation gate](../../README.md#issue-approval-gate),
+including native `Todo` at start, the recorded start, and blocker checks.
+Advisory review and Issue refinement are not implementation.
+
 Research, recommendations, and Issue refinement may happen before approval;
 they are not execution authorization. Before implementation or another
 consequential project write, verify an explicit comment on the same relevant

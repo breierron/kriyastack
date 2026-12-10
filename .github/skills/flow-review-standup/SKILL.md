@@ -25,8 +25,8 @@ square avatar PNG is only a rendering fallback.
 Trigger this skill when a person or coordinating agent explicitly requests a
 flow review or standup. Use only currently visible evidence from:
 
-- GitHub Issues, including labels, milestones, assignees, comments, and native
-  dependencies;
+- GitHub Issues, including native Issue Status, dependencies, labels for
+  filtering, milestones, assignees, and comments;
 - linked pull requests and their review/check status; and
 - repository state relevant to the requested scope.
 
@@ -45,11 +45,13 @@ comment.
   visible blocker or dependency supports it, and `unknown` when GitHub cannot
   establish the claim.
 - Mark conclusions such as “stale,” “capacity exists,” “blocker is resolved,”
-  or “oldest Ready item” as coordinator/agent judgment, and include the
+  or “oldest eligible item” as coordinator/agent judgment, and include the
   mechanical evidence and age basis behind them.
 - WIP counts and aging thresholds are policy defaults, not universal GitHub
-  facts. If no threshold or Ready convention is visible, report that as an
-  unknown rather than inventing one.
+  facts. Report an unknown if no threshold is visible. Use the
+  [start gate](../../../README.md#issue-approval-gate) for a proposed next pull:
+  open native `Todo`, current same-Issue approval, and no unresolved blocker.
+  Do not infer native status from labels, assignment, or a Projects field.
 - A requested handoff, approval, transition, or next pull is not evidence that
   it occurred. The report may propose an action but must not perform it.
 
@@ -66,7 +68,7 @@ Last-known: <item, latest meaningful evidence source and timestamp>
 Blocked: <item, blocker/dependency, source and timestamp, or none evidenced>
 Aging: <item, age basis, source and timestamp, or unknown>
 Unknown: <claims GitHub cannot establish, with missing evidence>
-Next pull: <oldest visibly Ready bounded item, evidence and timestamp,
+Next pull: <oldest bounded item meeting the start gate, evidence and timestamp,
             subject to capacity; or unknown>
 Mānava decision needed: <none evidenced, or explicit decision and source>
 Judgment notes: <agent/coordinator interpretations separated from facts>

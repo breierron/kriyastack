@@ -120,6 +120,10 @@ Explain when a source does not establish a claim rather than overstating it.
 
 ## Issue approval gate
 
+Read-only research does not start implementation. For implementation or
+documentation publication, apply the [shared start and continuation gate](../../README.md#issue-approval-gate),
+including native `Todo` at start, the recorded start, and blocker checks.
+
 Before implementation or another consequential project write, verify an
 explicit comment on the **same relevant Issue**, authored by Mānava's GitHub
 account (`@breierron`), that clearly approves the scope and matches the Issue's

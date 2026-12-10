@@ -76,6 +76,11 @@ replacement for Mānava's final merge decision.
 
 ## Issue approval gate
 
+For implementation, apply the [shared start and continuation gate](../../README.md#issue-approval-gate),
+including native `Todo` at start, the recorded start, and blocker checks.
+Review-ready status is not completed review; distinguish bounded PR fixes from
+material scope changes that require the full start gate again.
+
 Research, recommendations, and Issue refinement may happen before approval;
 they are not execution authorization. Before implementation or another
 consequential project write, verify an explicit comment on the **same relevant

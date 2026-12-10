@@ -101,9 +101,9 @@ Technologies discussed for future use remain candidates, not commitments.
 The intended loop is: capture a request and refine its acceptance criteria,
 record anticipated change impact for implementation-bearing work, resolve
 significant design questions, obtain Mānava's explicit approval in the relevant
-Issue's comments, then assign bounded implementation work, implement and
-validate it, record actual impact and evidence in the pull request, review and
-revise, and have the human owner approve and merge. Implementation pull
+Issue's comments, then route bounded work through the start gate, implement
+and validate it, record actual impact and evidence in the pull request, review
+and revise, and have the human owner approve and merge. Implementation pull
 requests should reference the relevant GitHub Issue (for example,
 `Closes #<number>` when the work completes it). Administrative, discussion,
 research-only, and other unrelated Issues do not need the implementation
@@ -119,24 +119,44 @@ authority.
 ### Issue approval gate
 
 Research, recommendations, and refinement are not execution authorization.
-Before implementation or another consequential project write (including
-repository edits, Wiki publication, or creating/updating an implementation
-pull request), verify an explicit approval comment on the **same relevant
-Issue**. The comment must be authored by authenticated `@breierron` account,
-clearly approve the scope, and match the Issue's intended outcome and
-acceptance criteria. For example: “Approved: proceed with the scope and
-acceptance criteria in this Issue.” Assignment, labels, an open Issue or PR,
-approval in another conversation, and silence do not satisfy the gate.
+Before drafting or making code or documentation changes, opening an
+implementation PR, or publishing documentation, verify all three:
+
+1. The Issue is open and its [native GitHub Issue Status](https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issue-statuses)
+   is `Todo`. Read the native `status` in GitHub or its API, not Open/Closed
+   state, labels, or a Projects field. `Backlog`, absent status, and
+   unverifiable status do not qualify. GitHub may set `Todo` on assignment.
+2. There is an explicit approval comment on the **same relevant Issue**.
+   The comment must be authored by authenticated `@breierron` account,
+   clearly approve the scope, and match the Issue's intended outcome and
+   acceptance criteria. For example: “Approved: proceed with the scope and
+   acceptance criteria in this Issue.” Assignment, labels, an open Issue or PR,
+   approval in another conversation, and silence do not satisfy the gate.
+   Native status is not approval.
+3. No unresolved blocker remains. Check the Issue and its dependencies;
+   distinguish Issues it is blocked by from Issues it blocks.
+
+If any check fails, do not start; state what's missing on the Issue or at
+handoff. Record the start on the Issue after verifying all three checks.
+Include the verification date, observed native status, approval link, and
+blocker check in the start record.
+Other consequential project writes still require explicit same-Issue approval.
 
 Before approval, agents may research, propose options, refine the Issue's
-outcome or acceptance criteria, and ask Mānava to approve in its comments; these
-activities do not authorize implementation or other consequential writes. If
-the intended outcome, acceptance criteria, constraints, or implementation
-scope materially change after approval, pause and obtain Mānava's explicit
-approval of the revised scope in the same Issue before proceeding. Apply this
-gate in current and future agent instructions, and state how the approval was
-verified. Approval never grants merge authority: Mānava makes the final merge
-decision.
+outcome or acceptance criteria, and ask Mānava to approve in its comments.
+`Backlog` still permits read-only research, discussion, and Issue refinement,
+not implementation.
+
+Already-started work and in-scope PR fixes may continue without returning
+to `Todo` only when the original approval and recorded start are verifiable
+and no unresolved blocker remains. If the intended outcome, acceptance
+criteria, constraints, or implementation scope materially change, pause before
+starting the changed work: verify native `Todo` again, obtain explicit
+same-Issue approval of the revised scope, and verify no unresolved blocker.
+Apply this gate in current and future agent instructions. Approval never grants
+merge authority: Mānava makes the final merge decision. See the
+[feedback-loop guidance](docs/process/feedback-loops.md#flow) for native PR
+transitions and examples.
 
 These role names are project metaphors:
 
