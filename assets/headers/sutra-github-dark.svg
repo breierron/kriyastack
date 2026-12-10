@@ -2,7 +2,7 @@
   <title id="title">SUTRA सूत्र — thread / connecting line</title>
   <desc id="description">A dark GitHub and comment header using the existing square Sutra icon.</desc>
   <rect width="1200" height="180" rx="18" fill="#171b24"/>
-  <image href="../avatars/sutra.png" x="30" y="30" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+  <image href="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/sutra.png" x="30" y="30" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
   <text x="185" y="78" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">SUTRA</text>
   <text x="185" y="122" fill="#8de0d0" font-family="sans-serif" font-size="28">सूत्र · thread / connecting line</text>
   <text x="1170" y="122" text-anchor="end" fill="#b9c3d0" font-family="sans-serif" font-size="18">A thread that connects evidence, people, and decisions.</text>

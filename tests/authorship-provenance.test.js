@@ -34,7 +34,7 @@ try {
     sutra.headers.sourceIcon === sutra.asset,
     "Manifest should preserve inspiration and the existing square icon source");
 
-  assert(dark.indexOf("../avatars/sutra.png") !== -1 &&
+  assert(dark.indexOf("https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/sutra.png") !== -1 &&
     light.indexOf("../avatars/sutra.png") !== -1,
     "Both headers should reuse the existing square Sutra icon");
   assert(dark.indexOf("SUTRA") !== -1 && dark.indexOf("सूत्र") !== -1 &&

@@ -3,7 +3,7 @@
   <desc id="description">Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha icon. Project metaphor: a shield marking quality boundaries without promising security.</desc>
   <metadata>Asset version 1.0. Source icon assets/avatars/raksha.png. Source/review date 2026-12-07. Dictionary source: Vidya research brief and Issue #98 sources. Project metaphor is separate from dictionary gloss.</metadata>
   <rect width="1200" height="180" rx="18" fill="#171b24"/>
-  <image href="../avatars/raksha.png" x="30" y="30" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
+  <image href="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/raksha.png" x="30" y="30" width="120" height="120" preserveAspectRatio="xMidYMid meet"/>
   <text x="185" y="78" fill="#ffffff" font-family="sans-serif" font-size="42" font-weight="700">RAKSHA</text>
   <text x="185" y="122" fill="#8de0d0" font-family="sans-serif" font-size="28">रक्षा · Rakṣā · dictionary: protection, preservation</text>
   <text x="1170" y="122" text-anchor="end" fill="#b9c3d0" font-family="sans-serif" font-size="18">A shield marking quality boundaries, not a guarantee.</text>

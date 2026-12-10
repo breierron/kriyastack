@@ -61,8 +61,11 @@ try {
         assert(fso.FileExists(fso.BuildPath(repositoryRoot, header.asset)),
           role + " " + surfaces[i] + " header file must exist");
         var svg = read(header.asset.replace(/\//g, "\\"));
+        var expectedIconReference = surfaces[i] === "dark"
+          ? "https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/" + role + ".png"
+          : "../avatars/" + role + ".png";
         assert(svg.indexOf("<title") !== -1 && svg.indexOf("<desc") !== -1 &&
-          svg.indexOf("../avatars/" + role + ".png") !== -1,
+          svg.indexOf(expectedIconReference) !== -1,
           role + " " + surfaces[i] + " SVG must expose accessibility text and canonical icon");
         if (role !== "sutra") {
           assert(svg.indexOf("<metadata>") !== -1 &&
@@ -90,6 +93,15 @@ try {
   assert(fso.FileExists(fso.BuildPath(repositoryRoot, manifest.roles.manava.headers.dark.asset)) &&
     fso.FileExists(fso.BuildPath(repositoryRoot, manifest.roles.manava.headers.light.asset)),
     "Manava wide header assets must exist");
+  var allRoles = ["manava", "sutra", "dharma", "karma", "vidya", "raksha", "lekha"];
+  for (i = 0; i < allRoles.length; i += 1) {
+    role = allRoles[i];
+    var darkAsset = manifest.roles[role].headers.dark.asset;
+    var darkSvg = read(darkAsset.replace(/\//g, "\\"));
+    assert(darkSvg.indexOf("https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/" +
+      role + ".png") !== -1,
+      role + " dark header must use an absolute raw GitHub avatar URL");
+  }
   assert(design.indexOf("The consistency path remains a proposal and read-only path") !== -1 &&
     design.indexOf("must never redraw, replace, publish, approve, retire, merge") !== -1 &&
     design.indexOf("unaffected") !== -1 &&
