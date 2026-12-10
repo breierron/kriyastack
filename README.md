@@ -40,6 +40,7 @@ navigation proposal is recorded in
 | --- | --- | --- |
 | Identity, boundary, and workflow | This README | Current repository orientation |
 | Current architecture and sandbox boundary | [`docs/architecture/current-stack-and-sandbox-boundary.md`](docs/architecture/current-stack-and-sandbox-boundary.md) | Current ownership and repository-boundary decision |
+| Consuming repository extension model | [`docs/architecture/consuming-repository-extension-model.md`](docs/architecture/consuming-repository-extension-model.md) | Issue #130 proposal for guidance consumption, upstream learning, and a manual dreaming-agent experiment |
 | Architecture document index | [`docs/architecture/`](docs/architecture/) | Current architecture guidance and related delivery links |
 | Role attribution and formal-review limits | [`docs/role-attribution.md`](docs/role-attribution.md) | Canonical current guidance |
 | Agent roles | [`.github/agents/`](.github/agents/) | Current role-specific operating guidance |

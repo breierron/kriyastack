@@ -86,9 +86,13 @@ and guidance reference. Consumption must remain:
 The exact contract, immutable reference policy, and validation fixture remain
 separate decisions covered by [Issue #56](https://github.com/breierron/kriyastack/issues/56),
 [Issue #81](https://github.com/breierron/kriyastack/issues/81), and
-[Issue #83](https://github.com/breierron/kriyastack/issues/83). This document
-does not create a plugin host, package, service, runtime integration, or
-automatic monitoring path.
+[Issue #83](https://github.com/breierron/kriyastack/issues/83). Issue #130's
+approved proposal recommends a vendored, immutable guidance snapshot with a
+JSON manifest, Markdown payload, and small offline validator as the first
+manual experiment. See the [Consuming Repository Extension
+Model](consuming-repository-extension-model.md). This document does not create
+a plugin host, package, service, runtime integration, or automatic monitoring
+path.
 
 ## Authority and delivery boundaries
 
@@ -127,6 +131,8 @@ and approval where applicable:
   contents;
 - settle the minimal consumption contract, immutable reference, compatibility
   rules, and validation cases;
+- run the manual consumption and dreaming-agent experiment described in the
+  [Consuming Repository Extension Model](consuming-repository-extension-model.md);
 - define and approve the sandbox application architecture and acceptance
   criteria; and
 - decide any later plugin, distribution, deployment, credential, or
