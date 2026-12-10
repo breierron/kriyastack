@@ -113,6 +113,8 @@ const allowedPaths = new Set([
   'docs/issue-96-visual-personality.md',
   'docs/issue-98-visual-headers.md',
   'docs/architecture/current-stack-and-sandbox-boundary.md',
+  'docs/architecture/README.md',
+  'docs/architecture/consuming-repository-extension-model.md',
   'docs/role-attribution.md',
   'docs/process/change-impact-checklists.md',
   'tests/agent-presentation.test.js',

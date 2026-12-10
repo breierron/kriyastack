@@ -13,6 +13,9 @@ to the approved Issues that produced it.
   Trivia Game Sandbox.
 - [Kriya-Local Standup Trail Contract](ceremony-trail-contract.md) —
   standup-focused evidence format and offline validator under Issue #133.
+- [Consuming Repository Extension Model](consuming-repository-extension-model.md) —
+  approved proposal for the first guidance contract, upstream learning loop,
+  and manual dreaming-agent experiment under Issue #130.
 - [Agentic Workflow Boundaries](agentic-workflow-boundaries.md) — durable
   principles for agentic engineering workflows.
 - [Knowledge Model](knowledge-model.md) — layers of project knowledge and
