@@ -343,6 +343,24 @@ function runCases() {
     observed.set('invalid-local-guidance-missing-file',
       validateLocalManifest(missingGuidanceRoot));
 
+    const validGuidanceManifest = {
+      ...validManifest,
+      localGuidance: {
+        path: '.github/kriya-stack.local.md',
+        purpose: 'consumer-specific additions',
+      },
+    };
+    const validGuidanceRoot = createConsumerRoot(
+      tempRoot,
+      validGuidanceManifest,
+      {
+        name: 'valid-guidance',
+        guidanceText: '# Consumer-specific guidance\n',
+      }
+    );
+    observed.set('valid-local-guidance',
+      validateLocalManifest(validGuidanceRoot));
+
     const expectedMap = expectedCaseMap(expected);
     assert.equal(observed.size, expected.cases.length,
       'every expected case must execute exactly once');

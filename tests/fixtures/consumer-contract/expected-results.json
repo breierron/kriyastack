@@ -60,6 +60,11 @@
       "name": "invalid-local-guidance-missing-file",
       "classification": "invalid contract",
       "exitStatus": 1
+    },
+    {
+      "name": "valid-local-guidance",
+      "classification": "ready",
+      "exitStatus": 0
     }
   ],
   "boundaryAssertions": [
