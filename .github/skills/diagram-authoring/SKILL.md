@@ -85,8 +85,10 @@ flowchart TD
   class O outcome
 ```
 
-Use solid arrows for the normal path, dashed arrows for optional or inferred
-relationships, and dotted or explicitly labeled edges for historical context.
+Use solid arrows for the normal path and dotted or explicitly labeled edges
+for historical context. Reserve dashed arrows for optional paths explicitly
+documented in the approved design. List unsupported relationships as open
+questions rather than drawing them.
 Do not use arrows to imply execution, ownership, or data movement unless the
 source design establishes that meaning.
 
