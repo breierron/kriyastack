@@ -1,259 +1,394 @@
-var fso = new ActiveXObject("Scripting.FileSystemObject");
-var repositoryRoot = fso.GetParentFolderName(fso.GetParentFolderName(WScript.ScriptFullName));
-var fixtureRoot = fso.BuildPath(repositoryRoot, "tests\\fixtures\\consumer-contract");
-var temporaryRoot;
+const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
 
-function read(relativePath) {
-  return readFile(fso.BuildPath(repositoryRoot, relativePath));
+const repositoryRoot = path.join(__dirname, '..');
+const fixtureRoot = path.join(__dirname, 'fixtures', 'consumer-contract');
+const manifestFixturePath = path.join(fixtureRoot, 'manifest.json');
+const expectedResultsPath = path.join(fixtureRoot, 'expected-results.json');
+const sourceRef = '5db7a0ba5e25aad86d8cebe4d8b4899d8a526ed5';
+const sourceRepository = 'https://github.com/breierron/kriyastack';
+const expectedPaths = [
+  '.github/agents/dharma.agent.md',
+  '.github/agents/karma.agent.md',
+  '.github/agents/sutra.agent.md',
+  '.github/agents/vidya.agent.md',
+  '.github/skills/github-issue-lifecycle/SKILL.md',
+  '.github/skills/github-pull-request-lifecycle/SKILL.md',
+  'assets/avatars/manifest.json',
+  'docs/role-attribution.md',
+];
+const expectedCapabilities = {
+  roles: ['dharma', 'karma', 'sutra', 'vidya'],
+  lifecycle: [
+    'issue-capture',
+    'approval-gate',
+    'implementation-pr',
+    'review-handoff',
+    'human-merge-decision',
+  ],
+  attribution: [
+    'role-labels',
+    'avatar-metadata',
+    'authenticated-author-record',
+  ],
+};
+
+function readText(filePath) {
+  return fs.readFileSync(filePath, 'utf8');
 }
 
-function readFile(path) {
-  var file = fso.OpenTextFile(path, 1);
-  var text = file.ReadAll();
-  file.Close();
-  return text;
+function readJson(filePath) {
+  return JSON.parse(readText(filePath));
 }
 
-function writeFile(path, text) {
-  var file = fso.CreateTextFile(path, true);
-  file.Write(text);
-  file.Close();
+function writeJson(filePath, value) {
+  fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`);
 }
 
-function parseJson(text, label) {
+function result(classification, message, exitStatus) {
+  return { classification, message, exitStatus };
+}
+
+function fail(classification, message) {
+  return result(classification, message, 1);
+}
+
+function safeRelativePath(value) {
+  if (typeof value !== 'string' || value.length === 0 ||
+      value.startsWith('/') || value.includes('\\') ||
+      value.includes(':')) {
+    return false;
+  }
+  const segments = value.split('/');
+  return segments.every((segment) => segment.length > 0 &&
+    segment !== '.' && segment !== '..');
+}
+
+function pathInside(root, relativePath) {
+  const absoluteRoot = path.resolve(root);
+  const absolutePath = path.resolve(root, ...relativePath.split('/'));
+  return absolutePath === absoluteRoot ||
+    absolutePath.startsWith(`${absoluteRoot}${path.sep}`);
+}
+
+function assertExactArray(actual, expected, label) {
+  assert.deepEqual([...actual].sort(), [...expected].sort(), label);
+}
+
+function validateLocalManifest(consumerRoot) {
+  const manifestPath = path.join(consumerRoot, '.kriya-stack', 'manifest.json');
+  if (!fs.existsSync(manifestPath)) {
+    return result('no integration', 'manifest is absent', 0);
+  }
+
+  let manifest;
   try {
-    return new Function("return (" + text + ");")();
+    manifest = readJson(manifestPath);
   } catch (error) {
-    throw new Error(label + " is not valid JSON: " + error.message);
+    return fail('invalid contract', `malformed JSON: ${error.message}`);
   }
-}
 
-function assert(condition, message) {
-  if (!condition) {
-    throw new Error(message);
+  if (!manifest || typeof manifest !== 'object' ||
+      Array.isArray(manifest)) {
+    return fail('invalid contract', 'manifest must be a JSON object');
   }
-}
+  if (manifest.contractVersion !== '0.1') {
+    return fail('incompatible contract',
+      'only contract version 0.1 is supported');
+  }
+  if (!manifest.source || typeof manifest.source !== 'object' ||
+      Array.isArray(manifest.source)) {
+    return fail('invalid contract', 'source is required');
+  }
+  if (typeof manifest.source.repository !== 'string' ||
+      manifest.source.repository.length === 0) {
+    return fail('invalid contract', 'source.repository is required');
+  }
+  if (typeof manifest.source.ref !== 'string' ||
+      !/^[0-9a-f]{40}$/.test(manifest.source.ref)) {
+    return fail('invalid contract',
+      'source.ref must be a full commit SHA');
+  }
+  if (!Array.isArray(manifest.source.paths) ||
+      manifest.source.paths.length === 0) {
+    return fail('invalid contract',
+      'source.paths must be a non-empty array');
+  }
 
-function hasValue(values, expected) {
-  var index;
-  for (index = 0; index < values.length; index += 1) {
-    if (values[index] === expected) {
-      return true;
+  const seenPaths = new Set();
+  for (const declaredPath of manifest.source.paths) {
+    if (!safeRelativePath(declaredPath)) {
+      return fail('invalid contract',
+        `unsafe declared path: ${declaredPath}`);
+    }
+    if (seenPaths.has(declaredPath)) {
+      return fail('invalid contract',
+        `duplicate declared path: ${declaredPath}`);
+    }
+    seenPaths.add(declaredPath);
+    if (!pathInside(consumerRoot, declaredPath) ||
+        !fs.existsSync(path.join(consumerRoot, ...declaredPath.split('/')))) {
+      return fail('invalid contract',
+        `declared source path is missing: ${declaredPath}`);
     }
   }
-  return false;
-}
 
-function assertArrayEqual(actual, expected, message) {
-  var index;
-  assert(actual && actual.length === expected.length, message + " length");
-  for (index = 0; index < expected.length; index += 1) {
-    assert(actual[index] === expected[index],
-      message + " at index " + index);
+  if (!manifest.capabilities || typeof manifest.capabilities !== 'object' ||
+      Array.isArray(manifest.capabilities)) {
+    return fail('invalid contract', 'capabilities is required');
   }
-}
-
-function validateLocalManifest(manifestPath) {
-  var manifest;
-  var path;
-  var index;
-  var sourcePaths;
-  var requiredRoles = ["dharma", "karma", "sutra", "vidya"];
-  var requiredLifecycle = [
-    "issue-capture",
-    "approval-gate",
-    "implementation-pr",
-    "review-handoff",
-    "human-merge-decision"
-  ];
-  var requiredAttribution = [
-    "role-labels",
-    "avatar-metadata",
-    "authenticated-author-record"
-  ];
-
-  if (!fso.FileExists(manifestPath)) {
-    return "no integration";
+  for (const capabilityName of Object.keys(expectedCapabilities)) {
+    if (!Array.isArray(manifest.capabilities[capabilityName])) {
+      return fail('invalid contract',
+        `capabilities.${capabilityName} must be an array`);
+    }
+    try {
+      assertExactArray(manifest.capabilities[capabilityName],
+        expectedCapabilities[capabilityName],
+        `capabilities.${capabilityName} has unsupported values`);
+    } catch (error) {
+      return fail('invalid contract', error.message);
+    }
   }
-
-  manifest = parseJson(readFile(manifestPath), "manifest");
-  assert(manifest && typeof manifest === "object",
-    "manifest must be an object");
-  assert(manifest.contractVersion === "0.1",
-    "only contract version 0.1 is supported");
-  assert(manifest.source && typeof manifest.source === "object",
-    "source is required");
-  assert(typeof manifest.source.repository === "string" &&
-    manifest.source.repository.length > 0,
-    "source.repository is required");
-  assert(typeof manifest.source.ref === "string" &&
-    /^[0-9a-f]{40}$/.test(manifest.source.ref),
-    "source.ref must be a full commit SHA");
-  sourcePaths = manifest.source.paths;
-  assert(sourcePaths instanceof Array && sourcePaths.length > 0,
-    "source.paths must be a non-empty array");
-
-  for (index = 0; index < sourcePaths.length; index += 1) {
-    path = sourcePaths[index];
-    assert(typeof path === "string" && path.length > 0,
-      "source.paths must contain non-empty strings");
-    assert(path.indexOf("/") !== 0 && path.indexOf("\\") < 0 &&
-      path.indexOf(":") < 0 && path.indexOf("..") < 0,
-      "source.paths must be repository-root-relative POSIX paths");
-    assert(!hasValue(sourcePaths.slice(0, index), path),
-      "source.paths must not contain duplicates");
-    assert(fso.FileExists(fso.BuildPath(repositoryRoot, path.replace(/\//g, "\\"))),
-      "declared source path is missing: " + path);
-  }
-
-  assert(manifest.capabilities && typeof manifest.capabilities === "object",
-    "capabilities is required");
-  assertArrayEqual(manifest.capabilities.roles, requiredRoles,
-    "capabilities.roles must use the canonical order");
-  assertArrayEqual(manifest.capabilities.lifecycle, requiredLifecycle,
-    "capabilities.lifecycle must use the canonical order");
-  assertArrayEqual(manifest.capabilities.attribution, requiredAttribution,
-    "capabilities.attribution must use the canonical order");
 
   if (manifest.localGuidance !== undefined) {
-    assert(manifest.localGuidance &&
-      typeof manifest.localGuidance === "object",
-      "localGuidance must be an object");
-    assert(typeof manifest.localGuidance.path === "string" &&
-      manifest.localGuidance.path.length > 0,
-      "localGuidance.path is required when localGuidance is present");
-    assert(typeof manifest.localGuidance.purpose === "string" &&
-      manifest.localGuidance.purpose.length > 0,
-      "localGuidance.purpose is required when localGuidance is present");
+    if (!manifest.localGuidance ||
+        typeof manifest.localGuidance !== 'object' ||
+        Array.isArray(manifest.localGuidance)) {
+      return fail('invalid contract', 'localGuidance must be an object');
+    }
+    if (!safeRelativePath(manifest.localGuidance.path) ||
+        typeof manifest.localGuidance.purpose !== 'string' ||
+        manifest.localGuidance.purpose.length === 0) {
+      return fail('invalid contract',
+        'localGuidance requires a safe path and purpose');
+    }
+    const guidancePath = path.join(
+      consumerRoot,
+      ...manifest.localGuidance.path.split('/')
+    );
+    if (!pathInside(consumerRoot, manifest.localGuidance.path) ||
+        !fs.existsSync(guidancePath)) {
+      return fail('invalid contract',
+        'localGuidance.path does not exist in the consumer snapshot');
+    }
   }
 
-  return "ready";
+  return result('ready', 'local contract is valid', 0);
 }
 
-function makeCase(name) {
-  var path = fso.BuildPath(temporaryRoot, name);
-  fso.CreateFolder(path);
-  return path;
+function hashFile(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath))
+    .digest('hex');
 }
 
-function writeManifest(caseRoot, manifestText) {
-  writeFile(fso.BuildPath(caseRoot, "manifest.json"), manifestText);
+function verifyProvenance(consumerRoot, manifest, sourceRoot) {
+  if (!sourceRoot || !fs.existsSync(sourceRoot)) {
+    return fail('unavailable source',
+      'controlled source snapshot is unavailable');
+  }
+  if (manifest.source.repository !== sourceRepository ||
+      manifest.source.ref !== sourceRef) {
+    return fail('source mismatch',
+      'source identity or immutable reference does not match');
+  }
+
+  for (const declaredPath of manifest.source.paths) {
+    const sourcePath = path.join(sourceRoot, ...declaredPath.split('/'));
+    const consumerPath = path.join(consumerRoot, ...declaredPath.split('/'));
+    if (!fs.existsSync(sourcePath) || !fs.existsSync(consumerPath) ||
+        hashFile(sourcePath) !== hashFile(consumerPath)) {
+      return fail('source mismatch',
+        `snapshot content does not match source: ${declaredPath}`);
+    }
+  }
+  return result('ready', 'snapshot matches the controlled source', 0);
 }
 
-try {
-  var expected = parseJson(read("tests\\fixtures\\consumer-contract\\expected-results.json"),
-    "expected-results");
-  var validText = read("tests\\fixtures\\consumer-contract\\manifest.json");
-  var caseRoot;
-  var result;
-  var index;
-  var names = [];
-
-  assert(expected.contractVersion === "0.1",
-    "expected results must target contract 0.1");
-  assert(expected.cases.length === 11,
-    "expected results must cover all readiness cases");
-  assert(expected.boundaryAssertions.length === 4,
-    "expected results must preserve all authority boundaries");
-  for (index = 0; index < expected.cases.length; index += 1) {
-    names.push(expected.cases[index].name);
+function createConsumerRoot(tempRoot, manifest, options = {}) {
+  const consumerRoot = path.join(tempRoot, options.name || 'consumer');
+  fs.mkdirSync(path.join(consumerRoot, '.kriya-stack'), { recursive: true });
+  writeJson(path.join(consumerRoot, '.kriya-stack', 'manifest.json'), manifest);
+  if (Array.isArray(manifest.source && manifest.source.paths)) {
+    for (const declaredPath of manifest.source.paths) {
+      const sourcePath = path.join(repositoryRoot, ...declaredPath.split('/'));
+      const consumerPath = path.join(consumerRoot, ...declaredPath.split('/'));
+      if (!fs.existsSync(sourcePath)) {
+        continue;
+      }
+      fs.mkdirSync(path.dirname(consumerPath), { recursive: true });
+      fs.copyFileSync(sourcePath, consumerPath);
+    }
   }
-  assert(hasValue(names, "unavailable-source") &&
-    hasValue(names, "source-mismatch"),
-    "expected results must include provenance failure cases");
+  if (manifest.localGuidance && options.guidanceText) {
+    const guidancePath = path.join(
+      consumerRoot,
+      ...manifest.localGuidance.path.split('/')
+    );
+    fs.mkdirSync(path.dirname(guidancePath), { recursive: true });
+    fs.writeFileSync(guidancePath, options.guidanceText);
+  }
+  return consumerRoot;
+}
 
-  temporaryRoot = fso.BuildPath(fso.GetSpecialFolder(2),
-    "kriya-contract-" + fso.GetTempName());
-  fso.CreateFolder(temporaryRoot);
+function expectedCaseMap(expected) {
+  return new Map(expected.cases.map((testCase) => [testCase.name, testCase]));
+}
 
-  caseRoot = makeCase("absent");
-  assert(validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json")) ===
-    "no integration", "absent manifest should mean no integration");
+function runCases() {
+  const expected = readJson(expectedResultsPath);
+  const validManifest = readJson(manifestFixturePath);
+  const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'kriya-contract-'));
+  const observed = new Map();
 
-  caseRoot = makeCase("valid");
-  writeManifest(caseRoot, validText);
-  assert(validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json")) ===
-    "ready", "valid manifest should be ready");
-
-  caseRoot = makeCase("unknown-optional");
-  writeManifest(caseRoot, validText.replace(/\n}\s*$/, ",\n  \"futureOptional\": true\n}\n"));
-  assert(validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json")) ===
-    "ready", "unknown optional fields should be ignored");
-
-  caseRoot = makeCase("malformed");
-  writeManifest(caseRoot, "{");
   try {
-    validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json"));
-    throw new Error("malformed JSON should fail");
-  } catch (error) {
-    assert(error.message.indexOf("not valid JSON") >= 0,
-      "malformed JSON should report an invalid contract");
-  }
+    const absentRoot = path.join(tempRoot, 'absent');
+    fs.mkdirSync(absentRoot);
+    observed.set('manifest-absent', validateLocalManifest(absentRoot));
 
-  caseRoot = makeCase("missing-required");
-  writeManifest(caseRoot, "{\n  \"contractVersion\": \"0.1\",\n  \"capabilities\": {}\n}\n");
-  try {
-    validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json"));
-    throw new Error("missing required field should fail");
-  } catch (error) {
-    assert(error.message.indexOf("source is required") >= 0,
-      "missing required field should be actionable");
-  }
+    const validRoot = createConsumerRoot(tempRoot, validManifest, {
+      name: 'valid',
+    });
+    observed.set('valid-manifest', validateLocalManifest(validRoot));
 
-  caseRoot = makeCase("wrong-type");
-  writeManifest(caseRoot, validText.replace(
-    /"paths": \[[\s\S]*?\n    \]/,
-    "\"paths\": \"not-an-array\""
-  ));
-  try {
-    validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json"));
-    throw new Error("wrong required field type should fail");
-  } catch (error) {
-    assert(error.message.indexOf("non-empty array") >= 0,
-      "wrong required field type should be actionable");
-  }
+    const unknownOptionalManifest = {
+      ...validManifest,
+      futureOptional: true,
+    };
+    const unknownOptionalRoot = createConsumerRoot(
+      tempRoot,
+      unknownOptionalManifest,
+      { name: 'unknown-optional' }
+    );
+    observed.set('supported-minor-with-unknown-optional-field',
+      validateLocalManifest(unknownOptionalRoot));
 
-  caseRoot = makeCase("unsupported-major");
-  writeManifest(caseRoot, validText.replace("\"contractVersion\": \"0.1\"",
-    "\"contractVersion\": \"1.0\""));
-  try {
-    validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json"));
-    throw new Error("unsupported major should fail");
-  } catch (error) {
-    assert(error.message.indexOf("only contract version") >= 0,
-      "unsupported major should be incompatible");
-  }
+    const malformedRoot = path.join(tempRoot, 'malformed');
+    fs.mkdirSync(path.join(malformedRoot, '.kriya-stack'), { recursive: true });
+    fs.writeFileSync(path.join(malformedRoot, '.kriya-stack', 'manifest.json'),
+      "{'contractVersion':'0.1'}");
+    observed.set('malformed-json', validateLocalManifest(malformedRoot));
 
-  caseRoot = makeCase("unsupported-minor");
-  writeManifest(caseRoot, validText.replace("\"contractVersion\": \"0.1\"",
-    "\"contractVersion\": \"0.2\""));
-  try {
-    validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json"));
-    throw new Error("unsupported minor should fail");
-  } catch (error) {
-    assert(error.message.indexOf("only contract version") >= 0,
-      "unsupported minor should be incompatible");
-  }
+    const missingRequiredRoot = createConsumerRoot(
+      tempRoot,
+      { contractVersion: '0.1', capabilities: {} },
+      { name: 'missing-required' }
+    );
+    observed.set('missing-required-field',
+      validateLocalManifest(missingRequiredRoot));
 
-  caseRoot = makeCase("missing-path");
-  writeManifest(caseRoot, validText.replace(
-    "\".github/agents/dharma.agent.md\"",
-    "\"missing/file.md\""
-  ));
-  try {
-    validateLocalManifest(fso.BuildPath(caseRoot, "manifest.json"));
-    throw new Error("missing declared path should fail");
-  } catch (error) {
-    assert(error.message.indexOf("declared source path is missing") >= 0,
-      "missing declared path should be actionable");
-  }
+    const wrongTypeManifest = {
+      ...validManifest,
+      source: { ...validManifest.source, paths: 'not-an-array' },
+    };
+    const wrongTypeRoot = createConsumerRoot(
+      tempRoot,
+      wrongTypeManifest,
+      { name: 'wrong-type' }
+    );
+    observed.set('wrong-required-field-type',
+      validateLocalManifest(wrongTypeRoot));
 
-  WScript.Echo("Consumer contract readiness tests passed.");
-} catch (error) {
-  WScript.Echo("Consumer contract readiness tests failed: " + error.message);
-  WScript.Quit(1);
-} finally {
-  if (temporaryRoot && fso.FolderExists(temporaryRoot)) {
-    fso.DeleteFolder(temporaryRoot, true);
+    const unsupportedMajorRoot = createConsumerRoot(
+      tempRoot,
+      { ...validManifest, contractVersion: '1.0' },
+      { name: 'unsupported-major' }
+    );
+    observed.set('unsupported-major-version',
+      validateLocalManifest(unsupportedMajorRoot));
+
+    const unsupportedMinorRoot = createConsumerRoot(
+      tempRoot,
+      { ...validManifest, contractVersion: '0.2' },
+      { name: 'unsupported-minor' }
+    );
+    observed.set('unsupported-minor-version',
+      validateLocalManifest(unsupportedMinorRoot));
+
+    const missingPathManifest = {
+      ...validManifest,
+      source: {
+        ...validManifest.source,
+        paths: ['missing/file.md', ...validManifest.source.paths.slice(1)],
+      },
+    };
+    const missingPathRoot = createConsumerRoot(
+      tempRoot,
+      missingPathManifest,
+      { name: 'missing-path' }
+    );
+    observed.set('missing-declared-path',
+      validateLocalManifest(missingPathRoot));
+
+    const invalidGuidanceManifest = {
+      ...validManifest,
+      localGuidance: {
+        path: '../outside.md',
+        purpose: 'unsafe test path',
+      },
+    };
+    const invalidGuidanceRoot = createConsumerRoot(
+      tempRoot,
+      invalidGuidanceManifest,
+      { name: 'invalid-guidance' }
+    );
+    observed.set('invalid-local-guidance-path',
+      validateLocalManifest(invalidGuidanceRoot));
+
+    const missingGuidanceManifest = {
+      ...validManifest,
+      localGuidance: {
+        path: '.github/kriya-stack.local.md',
+        purpose: 'missing test guidance',
+      },
+    };
+    const missingGuidanceRoot = createConsumerRoot(
+      tempRoot,
+      missingGuidanceManifest,
+      { name: 'missing-guidance' }
+    );
+    observed.set('invalid-local-guidance-missing-file',
+      validateLocalManifest(missingGuidanceRoot));
+
+    const provenanceManifest = readJson(manifestFixturePath);
+    observed.set('provenance-valid',
+      verifyProvenance(validRoot, provenanceManifest, repositoryRoot));
+    observed.set('unavailable-source',
+      verifyProvenance(validRoot, provenanceManifest, null));
+    const mismatchRoot = createConsumerRoot(
+      tempRoot,
+      provenanceManifest,
+      { name: 'mismatch' }
+    );
+    const mismatchPath = path.join(mismatchRoot,
+      '.github', 'agents', 'dharma.agent.md');
+    fs.appendFileSync(mismatchPath, '\nprovenance mismatch fixture\n');
+    observed.set('source-mismatch',
+      verifyProvenance(mismatchRoot, provenanceManifest, repositoryRoot));
+
+    const expectedMap = expectedCaseMap(expected);
+    assert.equal(observed.size, expected.cases.length,
+      'every expected case must execute exactly once');
+    for (const [name, expectedCase] of expectedMap) {
+      assert.ok(observed.has(name), `missing observed case: ${name}`);
+      const actual = observed.get(name);
+      assert.equal(actual.classification, expectedCase.classification,
+        `${name} classification`);
+      assert.equal(actual.exitStatus, expectedCase.exitStatus,
+        `${name} exit status`);
+      assert.ok(actual.message.length > 0, `${name} must report a result`);
+    }
+    for (const assertion of expected.boundaryAssertions) {
+      assert.ok(typeof assertion === 'string' && assertion.length > 0,
+        'boundary assertions must be recorded');
+    }
+  } finally {
+    fs.rmSync(tempRoot, { recursive: true, force: true });
   }
 }
+
+runCases();
+console.log('Consumer contract readiness tests passed.');

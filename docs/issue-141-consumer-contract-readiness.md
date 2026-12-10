@@ -49,15 +49,16 @@ Run from a clean checkout of the exact source revision:
 ```text
 git clone https://github.com/breierron/kriyastack.git kriyastack-readiness
 cd kriyastack-readiness
-git checkout 5db7a0ba5e25aad86d8cebe4d8b4899d8a526ed5
-cscript.exe //nologo tests\consumer-contract-readiness.test.js
+git checkout <implementation revision>
+node tests\consumer-contract-readiness.test.js
 ```
 
 The test performs local contract validation for absent, valid, malformed,
 missing-field, wrong-type, unsupported-major, unsupported-minor, unknown
-optional-field, and missing-path cases. Unavailable-source and source-mismatch
-are provenance-verification cases recorded in the expected-results fixture;
-they are not fetched by the consumer test.
+optional-field, missing-path, and invalid-local-guidance cases. It discovers
+the manifest only at `.kriya-stack/manifest.json`. It also executes controlled
+provenance cases for a valid source, unavailable source, and source mismatch
+without network access.
 
 Expected output:
 
@@ -68,18 +69,26 @@ Consumer contract readiness tests passed.
 ## Result classifications
 
 `tests/fixtures/consumer-contract/expected-results.json` is the authoritative
-case table. Failure cases must be actionable and must not fall back to another
-ref, branch, cache, local substitution, or partial compliance. No valid
-contract grants approval, monitoring, credentials, runtime access, formal
-review status, or merge authority.
+case table. The test executes every listed case and compares its observed
+classification and exit status with the table. Failure cases must be
+actionable and must not fall back to another ref, branch, cache, local
+substitution, or partial compliance. No valid contract grants approval,
+monitoring, credentials, runtime access, formal review status, or merge
+authority.
 
 ## Provenance, rollback, and retention
 
 The fixture source reference is
-`5db7a0ba5e25aad86d8cebe4d8b4899d8a526ed5`. Provenance verification is a
-separate controlled procedure: resolve the repository and SHA, verify the
-allowlisted paths, and compare the vendored snapshot against recorded file
-hashes. The consumer does not require network access.
+`5db7a0ba5e25aad86d8cebe4d8b4899d8a526ed5`. This is the **source snapshot
+revision**, not the revision containing this test and evidence record. The
+**implementation/evidence revision** is recorded in the clean-checkout
+procedure above after the implementation commit is complete.
+
+Provenance verification is a separate controlled procedure: resolve the
+repository and source SHA, verify the allowlisted paths, and compare the
+vendored snapshot against recorded file hashes. The consumer does not require
+network access; unavailable-source and source-mismatch behavior are exercised
+by deterministic local fixtures.
 
 The readiness manifest hash at this source revision is:
 
