@@ -1,0 +1,11 @@
+{
+  "contractVersion": 1,
+  "recordType": "ceremony-trail",
+  "ceremony": {
+    "type": "standup",
+    "runId": "missing-scope",
+    "snapshotAt": "2026-12-10T04:00:00Z",
+    "invokedBy": "human",
+    "scope": {}
+  }
+}

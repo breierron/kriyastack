@@ -11,6 +11,8 @@ to the approved Issues that produced it.
 - [Current Kriya Stack and Sandbox Boundary](current-stack-and-sandbox-boundary.md) —
   current ownership and repository boundary for Kriya Stack and the planned
   Trivia Game Sandbox.
+- [Kriya-Local Standup Trail Contract](ceremony-trail-contract.md) —
+  standup-focused evidence format and offline validator under Issue #133.
 - [Agentic Workflow Boundaries](agentic-workflow-boundaries.md) — durable
   principles for agentic engineering workflows.
 - [Knowledge Model](knowledge-model.md) — layers of project knowledge and
