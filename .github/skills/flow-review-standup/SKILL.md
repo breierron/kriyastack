@@ -14,10 +14,11 @@ meeting, live monitor, dashboard, or second system of record.
 The canonical role-attribution and formal-review limitations are in
 [`docs/role-attribution.md`](../../../docs/role-attribution.md). Role labels
 do not create a separate account, authority, approval mechanism, or system of
-record. When an agent authors a related GitHub comment or document section,
-use the responsible role's approved label and avatar metadata from
+record. When an agent authors a related GitHub comment, use the responsible role's
+wide dark `*-github-dark.svg` header and exact accessible metadata from
 `assets/avatars/manifest.json`; the authenticated GitHub account remains the
-author.
+author. Use the matching light `*-wiki-light.svg` header for documents. A
+square avatar PNG is only a rendering fallback.
 
 ## Trigger and inputs
 
