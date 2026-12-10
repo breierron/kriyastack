@@ -61,12 +61,12 @@ try {
         assert(fso.FileExists(fso.BuildPath(repositoryRoot, header.asset)),
           role + " " + surfaces[i] + " header file must exist");
         var svg = read(header.asset.replace(/\//g, "\\"));
-        var expectedIconReference = surfaces[i] === "dark"
-          ? "https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/" + role + ".png"
-          : "../avatars/" + role + ".png";
         assert(svg.indexOf("<title") !== -1 && svg.indexOf("<desc") !== -1 &&
-          svg.indexOf(expectedIconReference) !== -1,
-          role + " " + surfaces[i] + " SVG must expose accessibility text and canonical icon");
+          svg.indexOf("data:image/png;base64,") !== -1 &&
+          svg.indexOf("../avatars/" + role + ".png") === -1 &&
+          svg.indexOf("https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/" +
+            role + ".png") === -1,
+          role + " " + surfaces[i] + " SVG must expose accessibility text and an embedded canonical icon");
         if (role !== "sutra") {
           assert(svg.indexOf("<metadata>") !== -1 &&
             svg.indexOf("Source/review date 2026-12-07") !== -1,
@@ -98,9 +98,11 @@ try {
     role = allRoles[i];
     var darkAsset = manifest.roles[role].headers.dark.asset;
     var darkSvg = read(darkAsset.replace(/\//g, "\\"));
-    assert(darkSvg.indexOf("https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/" +
-      role + ".png") !== -1,
-      role + " dark header must use an absolute raw GitHub avatar URL");
+    assert(darkSvg.indexOf("data:image/png;base64,") !== -1 &&
+      darkSvg.indexOf("../avatars/" + role + ".png") === -1 &&
+      darkSvg.indexOf("https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/" +
+        role + ".png") === -1,
+      role + " dark header must embed its canonical PNG without external references");
   }
   assert(design.indexOf("The consistency path remains a proposal and read-only path") !== -1 &&
     design.indexOf("must never redraw, replace, publish, approve, retire, merge") !== -1 &&
