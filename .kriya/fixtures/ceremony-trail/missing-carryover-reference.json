@@ -1,0 +1,100 @@
+{
+  "contractVersion": 1,
+  "recordType": "ceremony-trail",
+  "ceremony": {
+    "type": "standup",
+    "runId": "missing-carryover",
+    "snapshotAt": "2026-12-10T04:00:00Z",
+    "invokedBy": "human",
+    "scope": {
+      "repository": "breierron/kriyastack",
+      "issues": [
+        132
+      ]
+    }
+  },
+  "authority": {
+    "captureState": "read_only",
+    "proposalState": "proposed",
+    "decisionState": "none",
+    "humanDisposition": {
+      "state": "pending",
+      "sourceRunId": "standup-fixture-valid",
+      "sourceHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "authority": "breierron",
+      "recordedAt": "2026-12-10T04:00:00Z"
+    }
+  },
+  "participants": [
+    {
+      "role": "Sutra",
+      "status": "active",
+      "evidence": [
+        "issue-132"
+      ],
+      "uncertainty": "None recorded."
+    },
+    {
+      "role": "Dharma",
+      "status": "last-known",
+      "evidence": [
+        "issue-132"
+      ],
+      "uncertainty": "Current activity is not established."
+    }
+  ],
+  "carryover": {
+    "priorRunId": null,
+    "sourceReference": "bundle/standup-trail-prior.json",
+    "sourceHash": "1111111111111111111111111111111111111111111111111111111111111111",
+    "status": "continued"
+  },
+  "evidence": [
+    {
+      "evidenceKey": "issue-132",
+      "sourceKind": "github-issue",
+      "reference": "https://github.com/breierron/kriyastack/issues/132",
+      "observedAt": "2026-12-10T04:00:00Z",
+      "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  ],
+  "observations": [
+    {
+      "evidenceKey": "issue-132",
+      "value": "pilot-approved"
+    }
+  ],
+  "proposals": [
+    {
+      "state": "proposed",
+      "text": "Review the private trail."
+    }
+  ],
+  "decisions": [],
+  "unknowns": [
+    "Whether a reusable contract is justified."
+  ],
+  "privacyReview": {
+    "sanitized": true,
+    "exclusions": [
+      "secrets",
+      "personal-data",
+      "hidden-reasoning"
+    ],
+    "reviewedAt": "2026-12-10T04:00:00Z",
+    "reviewerRole": "Sutra",
+    "retentionUncertainty": "Private fixture retention is not yet formalized."
+  },
+  "sources": [
+    {
+      "runId": "standup-fixture-valid",
+      "reference": "bundle/valid-standup.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "runId": "standup-fixture-prior",
+      "reference": "bundle/standup-trail-prior.json",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  ]
+}
