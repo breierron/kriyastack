@@ -9,7 +9,7 @@
 > **Public rationale:** Record whether the six roles load from consumer files, not from inherited role definitions.
 > **Craft and learning note:** A successful reply alone is ambiguous. Explicit selection, project-file diagnostics, and negative controls make the source attributable.
 > **Sources:** [Issue #150](https://github.com/breierron/kriyastack/issues/150), [implementation start](https://github.com/breierron/kriyastack/issues/150#issuecomment-7602932664), [setup commands](issue-150-six-agent-setup.md), [#141 readiness record](issue-141-consumer-contract-readiness.md).
-> **Status:** Karma's dated verification; independent Lekha walkthrough not performed.
+> **Status:** Karma's dated verification with a separately attributed independent Lekha walkthrough.
 > **Uncertainty and limits:** This is a local Windows CLI smoke test, not a result for the interactive picker, another CLI build, or the real experiment checkout.
 > **Authority:** Evidence only. Mānava retains approval, publication, and merge authority.
 
@@ -95,7 +95,34 @@ loaded through the same project path without a core-contract change.
   permissions are each **unaffected**: only setup documentation and
   disposable CLI checks were involved. No access or credentials changed.
 - **Limits and routing:** No loading blocker on the tested path. The
-  `target` warning and the two baseline test failures remain. Mānava will
-  separately invoke Lekha for the independent walkthrough; its results
-  and corrections are not recorded here. Dharma reviews the resulting PR
-  when it is opened. No existing sandbox was reset or used.
+  `target` warning and the two baseline test failures remain. See the
+  independent walkthrough below. Dharma review is pending. No existing
+  sandbox was reset or used.
+
+## Independent Lekha walkthrough — 2026-12-10
+
+**Verification role:** Lekha. **Evidence source:** Mānava's handoff of
+Lekha's independent results for #150, summarized here by Karma. This is
+not a second run by Karma or a formal review.
+
+Lekha followed only the guide at
+`29b71f3fd00962850933fabb44bef4e254fbea1b`, in a separate disposable,
+remote-free consumer checkout with a fresh Copilot home. The Windows
+environment, Copilot CLI `1.0.124`, and pinned Kriya source
+`31d358bd597f2e468226eecdfc524c70cd7dbdb0` matched Karma's run.
+
+| Check | Lekha's observed result |
+| --- | --- |
+| Separate #141 check: `node tests/consumer-contract-readiness.test.js` | Passed, exit `0`. |
+| Missing profiles, before copying | All six explicit IDs returned `No such agent`, exit `1`. |
+| Pinned copies and explicit selection | All ten hashes matched. Each of the six IDs selected its matching consumer project file, named by the nonfatal `unknown field ignored: target` warning (absolute path omitted), then returned `SETUP-CHECK`, exit `0`. |
+| Malformed Raksha and Lekha profiles | Both failed with file-specific YAML diagnostics using relative `.github\agents\…` paths, exit `1`. Neither fell back nor returned `No such agent`. The restored files matched the pinned hashes. |
+
+Lekha's own checking wrapper initially expected an absolute path for the
+malformed-file diagnostic. After confirming the profiles had been restored,
+Lekha corrected that wrapper to accept the relative path and reran both
+malformed cases. No guide command or profile change was needed, and there
+were no manual login or trust steps or unresolved blockers. The disposable
+checkout was cleaned up. The walkthrough did not test the interactive
+picker, cold authentication, other builds, or role behavior beyond
+selection.

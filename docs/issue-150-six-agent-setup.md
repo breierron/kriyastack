@@ -9,7 +9,7 @@
 > **Public rationale:** [Issue #150](https://github.com/breierron/kriyastack/issues/150) calls for repeatable setup before Experiment 2.
 > **Craft and learning note:** Separate the core contract check from CLI role selection; use missing and malformed profiles to expose fallback or shadowing.
 > **Sources:** [Same-Issue approval](https://github.com/breierron/kriyastack/issues/150#issuecomment-7602820831), [#141 readiness record](issue-141-consumer-contract-readiness.md), [Copilot CLI custom-agent guide](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli).
-> **Status:** Setup verified by Karma; independent walkthrough pending.
+> **Status:** Setup verified by Karma and independently reproduced by Lekha.
 > **Uncertainty and limits:** Verified on Windows with Copilot CLI 1.0.124; not a test of app behavior, role performance, or remote agent sources.
 > **Authority:** This guide does not start Experiment 2 or authorize a sandbox reset, publication, or merge. Mānava retains those decisions.
 
@@ -171,8 +171,13 @@ source for referenced material outside the copied files. Keep the extra
 profiles experiment-only; no app configuration, plugins, or runtime
 integration is needed.
 
-Mānava can now invoke a fresh Lekha session from a **separate disposable
-checkout** to follow this guide without coaching. Record the observed results,
-corrections, manual steps, and environment limits separately. Karma's
-[dated verification](issue-150-six-agent-verification-2026-12-10.md) is not
-that walkthrough.
+For independent reproduction, use a fresh session in a **separate disposable
+checkout** and follow the guide without coaching from its author. Record the
+results, corrections, manual steps, and environment limits separately from the
+author's checks. See [Karma's dated verification and the separately attributed
+Lekha walkthrough](issue-150-six-agent-verification-2026-12-10.md).
+
+**2026-12-10 revision (evidence update):** The walkthrough reproduced the guide
+at `29b71f3fd00962850933fabb44bef4e254fbea1b`. The commands and tested setup
+are unchanged; the handoff now points to the completed walkthrough and its
+limits. This does not start Experiment 2.
