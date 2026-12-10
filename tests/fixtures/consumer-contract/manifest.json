@@ -1,0 +1,37 @@
+{
+  "contractVersion": "0.1",
+  "source": {
+    "repository": "https://github.com/breierron/kriyastack",
+    "ref": "5db7a0ba5e25aad86d8cebe4d8b4899d8a526ed5",
+    "paths": [
+      ".github/agents/dharma.agent.md",
+      ".github/agents/karma.agent.md",
+      ".github/agents/sutra.agent.md",
+      ".github/agents/vidya.agent.md",
+      ".github/skills/github-issue-lifecycle/SKILL.md",
+      ".github/skills/github-pull-request-lifecycle/SKILL.md",
+      "assets/avatars/manifest.json",
+      "docs/role-attribution.md"
+    ]
+  },
+  "capabilities": {
+    "roles": [
+      "dharma",
+      "karma",
+      "sutra",
+      "vidya"
+    ],
+    "lifecycle": [
+      "issue-capture",
+      "approval-gate",
+      "implementation-pr",
+      "review-handoff",
+      "human-merge-decision"
+    ],
+    "attribution": [
+      "role-labels",
+      "avatar-metadata",
+      "authenticated-author-record"
+    ]
+  }
+}
