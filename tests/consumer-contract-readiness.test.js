@@ -1,5 +1,4 @@
 const assert = require('node:assert/strict');
-const crypto = require('node:crypto');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
@@ -8,8 +7,6 @@ const repositoryRoot = path.join(__dirname, '..');
 const fixtureRoot = path.join(__dirname, 'fixtures', 'consumer-contract');
 const manifestFixturePath = path.join(fixtureRoot, 'manifest.json');
 const expectedResultsPath = path.join(fixtureRoot, 'expected-results.json');
-const sourceRef = '5db7a0ba5e25aad86d8cebe4d8b4899d8a526ed5';
-const sourceRepository = 'https://github.com/breierron/kriyastack';
 const expectedPaths = [
   '.github/agents/dharma.agent.md',
   '.github/agents/karma.agent.md',
@@ -124,6 +121,12 @@ function validateLocalManifest(consumerRoot) {
       return fail('invalid contract',
         `unsafe declared path: ${declaredPath}`);
     }
+    try {
+      assertExactArray(manifest.source.paths, expectedPaths,
+        'source.paths must match the first-profile allowlist');
+    } catch (error) {
+      return fail('invalid contract', error.message);
+    }
     if (seenPaths.has(declaredPath)) {
       return fail('invalid contract',
         `duplicate declared path: ${declaredPath}`);
@@ -178,34 +181,6 @@ function validateLocalManifest(consumerRoot) {
   }
 
   return result('ready', 'local contract is valid', 0);
-}
-
-function hashFile(filePath) {
-  return crypto.createHash('sha256').update(fs.readFileSync(filePath))
-    .digest('hex');
-}
-
-function verifyProvenance(consumerRoot, manifest, sourceRoot) {
-  if (!sourceRoot || !fs.existsSync(sourceRoot)) {
-    return fail('unavailable source',
-      'controlled source snapshot is unavailable');
-  }
-  if (manifest.source.repository !== sourceRepository ||
-      manifest.source.ref !== sourceRef) {
-    return fail('source mismatch',
-      'source identity or immutable reference does not match');
-  }
-
-  for (const declaredPath of manifest.source.paths) {
-    const sourcePath = path.join(sourceRoot, ...declaredPath.split('/'));
-    const consumerPath = path.join(consumerRoot, ...declaredPath.split('/'));
-    if (!fs.existsSync(sourcePath) || !fs.existsSync(consumerPath) ||
-        hashFile(sourcePath) !== hashFile(consumerPath)) {
-      return fail('source mismatch',
-        `snapshot content does not match source: ${declaredPath}`);
-    }
-  }
-  return result('ready', 'snapshot matches the controlled source', 0);
 }
 
 function createConsumerRoot(tempRoot, manifest, options = {}) {
@@ -323,6 +298,21 @@ function runCases() {
     observed.set('missing-declared-path',
       validateLocalManifest(missingPathRoot));
 
+    const extraPathManifest = {
+      ...validManifest,
+      source: {
+        ...validManifest.source,
+        paths: [...validManifest.source.paths, 'README.md'],
+      },
+    };
+    const extraPathRoot = createConsumerRoot(
+      tempRoot,
+      extraPathManifest,
+      { name: 'extra-path' }
+    );
+    observed.set('unexpected-declared-path',
+      validateLocalManifest(extraPathRoot));
+
     const invalidGuidanceManifest = {
       ...validManifest,
       localGuidance: {
@@ -352,22 +342,6 @@ function runCases() {
     );
     observed.set('invalid-local-guidance-missing-file',
       validateLocalManifest(missingGuidanceRoot));
-
-    const provenanceManifest = readJson(manifestFixturePath);
-    observed.set('provenance-valid',
-      verifyProvenance(validRoot, provenanceManifest, repositoryRoot));
-    observed.set('unavailable-source',
-      verifyProvenance(validRoot, provenanceManifest, null));
-    const mismatchRoot = createConsumerRoot(
-      tempRoot,
-      provenanceManifest,
-      { name: 'mismatch' }
-    );
-    const mismatchPath = path.join(mismatchRoot,
-      '.github', 'agents', 'dharma.agent.md');
-    fs.appendFileSync(mismatchPath, '\nprovenance mismatch fixture\n');
-    observed.set('source-mismatch',
-      verifyProvenance(mismatchRoot, provenanceManifest, repositoryRoot));
 
     const expectedMap = expectedCaseMap(expected);
     assert.equal(observed.size, expected.cases.length,

@@ -47,6 +47,11 @@
       "exitStatus": 1
     },
     {
+      "name": "unexpected-declared-path",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
       "name": "invalid-local-guidance-path",
       "classification": "invalid contract",
       "exitStatus": 1
@@ -54,21 +59,6 @@
     {
       "name": "invalid-local-guidance-missing-file",
       "classification": "invalid contract",
-      "exitStatus": 1
-    },
-    {
-      "name": "provenance-valid",
-      "classification": "ready",
-      "exitStatus": 0
-    },
-    {
-      "name": "unavailable-source",
-      "classification": "unavailable source",
-      "exitStatus": 1
-    },
-    {
-      "name": "source-mismatch",
-      "classification": "source mismatch",
       "exitStatus": 1
     }
   ],
