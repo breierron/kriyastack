@@ -49,7 +49,7 @@ Run from a clean checkout of the exact source revision:
 ```text
 git clone https://github.com/breierron/kriyastack.git kriyastack-readiness
 cd kriyastack-readiness
-git checkout <implementation revision>
+git checkout 7b7b48dbbb86c5a116185dd8a29ca1816235d5b8
 node tests\consumer-contract-readiness.test.js
 ```
 
