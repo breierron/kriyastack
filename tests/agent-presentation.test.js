@@ -15,6 +15,7 @@ try {
   var readme = readText("README.md");
   var manifest = new Function("return (" + readText("assets\\avatars\\manifest.json") + ");")();
   var expectedAgents = ["sutra", "dharma", "karma", "vidya", "raksha", "lekha"];
+  var rosterRoles = ["manava", "sutra", "dharma", "karma", "vidya", "raksha", "lekha"];
   var i;
   var agent;
   var guidance;
@@ -93,9 +94,48 @@ try {
     karma.headers.dark.asset + '" width="320" alt="' + karma.headers.dark.alt + '">';
   assert(readme.indexOf(karmaImage) !== -1,
     "GitHub example should render the approved wide Karma header with manifest alt text");
-  assert(readme.indexOf('assets/headers/manava-github-dark.svg" width="320"') !== -1 &&
-    readme.indexOf('assets/headers/lekha-github-dark.svg" width="320"') !== -1,
-    "README agent-banner images should use the standardized 320px display width");
+
+  var rosterStart = readme.indexOf("The initial roster has four core agents:");
+  var rosterEnd = readme.indexOf(
+    "Raksha and Lekha are preserved as **optional candidate specialist roles**.",
+    rosterStart);
+  assert(rosterStart !== -1 && rosterEnd !== -1,
+    "README should retain a clearly bounded seven-role banner roster");
+  var roster = readme.substring(rosterStart, rosterEnd);
+  var bannerPattern = /<img src="(assets\/headers\/[^"]+)" width="(\d+)" alt="([^"]*)">/g;
+  var banner;
+  var bannerCount = 0;
+  var bannerAssets = [];
+  while ((banner = bannerPattern.exec(roster)) !== null) {
+    bannerCount += 1;
+    bannerAssets.push(banner[1]);
+    assert(banner[2] === "640",
+      "README roster banners should use the standardized 640px display width");
+  }
+  assert(bannerCount === rosterRoles.length,
+    "README roster should contain exactly one banner for each of the seven roles");
+  var expectedBannerAssets = [];
+  for (i = 0; i < rosterRoles.length; i += 1) {
+    expectedBannerAssets.push(manifest.roles[rosterRoles[i]].headers.dark.asset);
+  }
+  assert(bannerAssets.join(",") === expectedBannerAssets.join(","),
+    "README roster should use all seven approved wide dark role banners in order");
+  assert(!/\.png\b/i.test(roster),
+    "README roster should not use square PNG avatars");
+
+  for (i = 0; i < rosterRoles.length; i += 1) {
+    agent = rosterRoles[i];
+    var expectedHeader = manifest.roles[agent].headers.dark;
+    var escapedAsset = expectedHeader.asset.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var escapedAlt = expectedHeader.alt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var exactBanner = new RegExp(
+      '<img src="' + escapedAsset + '" width="640" alt="' + escapedAlt + '">');
+    assert(exactBanner.test(roster),
+      agent + " roster banner should preserve the exact manifest asset and alt text");
+    var escapedLabel = manifest.roles[agent].label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert(!(new RegExp("^### " + escapedLabel + "\\s*$", "m")).test(roster),
+      agent + " should not have a redundant standalone heading above its banner");
+  }
   assert(readme.indexOf("wide dark `*-github-dark.svg` header") !== -1 &&
     readme.indexOf("GitHub-supported HTML") !== -1,
     "GitHub byline guidance should require the wide dark HTML image presentation");
