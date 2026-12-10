@@ -5,7 +5,7 @@ description: Use when preparing an optional, evidence-based retrospective or dec
 
 # Retrospective and decision record
 
-<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**
+<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-wiki-light.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A light Wiki and document header using the Karma role icon; project metaphor: ascending steps for approved implementation."> **Karma**
 
 **Signed: Karma — implementation guidance for Kriya Stack.**
 
@@ -73,6 +73,8 @@ live triggers.
 
 When an approved write is separately requested, follow the repository Issue
 approval gate and the applicable lifecycle guidance. Attribute authored
-document sections with the approved avatar and bold name convention; the
-authenticated GitHub account remains the author and the role label does not
-imply an independent identity or authority.
+document sections with the matching light `*-wiki-light.svg` header and bold
+name convention; the authenticated GitHub account remains the author and the
+role label does not imply an independent identity or authority. The square
+avatar PNG is only a rendering fallback. Follow `docs/role-attribution.md` for
+the canonical surface guidance.

@@ -34,6 +34,13 @@ try {
     "github-pull-request-lifecycle",
     "flow-review-standup"
   ];
+  var commentHeaderSkills = [
+    "github-issue-lifecycle",
+    "github-pull-request-lifecycle"
+  ];
+  var documentHeaderSkills = [
+    "retrospective-decision-record"
+  ];
   var requiredText = [
     "README",
     "role-specific",
@@ -53,6 +60,10 @@ try {
   var roleIndex;
   var role;
   var roleText;
+  var headerIndex;
+  var headerText;
+  var karmaHeaderAlt;
+  var karmaDocumentHeaderAlt;
 
   for (index = 0; index < skills.length; index += 1) {
     text = read(".github\\skills\\" + skills[index] + "\\SKILL.md");
@@ -126,6 +137,30 @@ try {
           "The flow-review skill should preserve bounded evidence guidance");
       }
     }
+  }
+
+  karmaHeaderAlt = manifestRole(manifestText, "karma").headers.dark.alt;
+  for (headerIndex = 0; headerIndex < commentHeaderSkills.length; headerIndex += 1) {
+    headerText = read(".github\\skills\\" + commentHeaderSkills[headerIndex] + "\\SKILL.md");
+    assert(headerText.indexOf("assets/headers/karma-github-dark.svg") >= 0,
+      commentHeaderSkills[headerIndex] + " should use the wide Karma GitHub header");
+    assert(headerText.indexOf(karmaHeaderAlt) >= 0,
+      commentHeaderSkills[headerIndex] + " should use the exact Karma header alt text");
+    assert(headerText.indexOf("assets/avatars/karma.png") < 0,
+      commentHeaderSkills[headerIndex] + " must not use the square Karma avatar for comments");
+    assert(headerText.indexOf("square avatar PNG is only a rendering fallback") >= 0,
+      commentHeaderSkills[headerIndex] + " should define the square-avatar fallback");
+  }
+
+  karmaDocumentHeaderAlt = manifestRole(manifestText, "karma").headers.light.alt;
+  for (headerIndex = 0; headerIndex < documentHeaderSkills.length; headerIndex += 1) {
+    headerText = read(".github\\skills\\" + documentHeaderSkills[headerIndex] + "\\SKILL.md");
+    assert(headerText.indexOf("assets/headers/karma-wiki-light.svg") >= 0,
+      documentHeaderSkills[headerIndex] + " should use the light Karma document header");
+    assert(headerText.indexOf(karmaDocumentHeaderAlt) >= 0,
+      documentHeaderSkills[headerIndex] + " should use the exact Karma document alt text");
+    assert(headerText.indexOf("assets/avatars/karma.png") < 0,
+      documentHeaderSkills[headerIndex] + " must not use the square Karma avatar");
   }
 
   for (roleIndex = 0; roleIndex < roleFiles.length; roleIndex += 1) {

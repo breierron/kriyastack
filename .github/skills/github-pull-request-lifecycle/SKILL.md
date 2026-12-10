@@ -16,11 +16,17 @@ The canonical role-attribution and formal-review limitations are in
 [`docs/role-attribution.md`](../../../docs/role-attribution.md). Follow it for
 the shared account, identity, authority, and formal-review distinctions.
 
-When an agent authors a GitHub comment or an authored document section, begin
-it with the responsible agent's approved avatar and bold name. Use the exact
-avatar and alt text from `assets/avatars/manifest.json`, for example:
+When an agent authors a GitHub comment, begin it with the responsible agent's
+wide dark GitHub/comment header and readable bold role label. Use the exact
+header asset and accessible alt text from `assets/avatars/manifest.json`, for
+example:
 
-`<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/avatars/karma.png" width="96" alt="Karma: four ascending colored steps linked by a rising teal path."> **Karma**`
+`<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation."> **Karma**`
+
+For repository or Wiki documents, use the matching light `*-wiki-light.svg`
+header. The square avatar PNG is only a rendering fallback. Follow
+`docs/role-attribution.md` for the canonical surface, identity, and authority
+rules.
 
 ## Before opening a pull request
 
