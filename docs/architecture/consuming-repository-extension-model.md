@@ -49,6 +49,17 @@ Consuming guidance does not grant authority over Kriya Stack. The consumer
 cannot change Kriya policy, approve its own upstream lesson, or merge changes
 into Kriya Stack.
 
+## Reusable surface inventory
+
+| Surface | Consumer use | First-experiment treatment |
+| --- | --- | --- |
+| `README.md` and `docs/` | Orientation, principles, architecture, and process guidance | Select only the Markdown needed for the consumer slice. |
+| `.github/agents/` and `.github/skills/` | Role and workflow instructions | Vendor selected guidance with its source commit and local adaptations. |
+| Templates | Issue and pull-request structure | Reuse only when the consumer adopts the corresponding GitHub workflow. |
+| Asset manifests and headers | Role presentation and accessible metadata | Include only if the consumer uses Kriya role presentation; do not make assets a runtime dependency. |
+| Tests | Checks for guidance, provenance, and local contracts | Copy or recreate only the checks relevant to the selected profile. |
+| GitHub workflow records | Issues, pull requests, reviews, approvals, and learning evidence | Remain repository-local; the consumer may link an upstream lesson but cannot alter Kriya history. |
+
 ## First consumption contract
 
 The consumer should keep a manifest similar to:
@@ -77,6 +88,17 @@ required guidance is present, readable, and compatible.
 JSON is the first-experiment default because it needs no additional parser
 dependency and is easy to validate with Node.js. YAML remains a possible later
 choice if the consumer already uses it.
+
+## Practical options
+
+| Option | Benefits | Costs and limitations |
+| --- | --- | --- |
+| Vendored snapshot with a JSON manifest | Small, reproducible, offline, readable, and easy to review at an immutable commit | Updates are deliberate repository changes; local adaptations can drift until refreshed. |
+| Shared package or repository template | Easier initial distribution and more consistent scaffolding | Adds release, compatibility, dependency, and ownership burden; it can hide which guidance a consumer actually uses. |
+
+The vendored snapshot is the recommended first step because it tests the
+ownership boundary and learning loop without committing Kriya Stack to package
+distribution or a new platform.
 
 ## Extensibility without a plugin platform
 
