@@ -32,7 +32,8 @@ try {
   var skills = [
     "github-issue-lifecycle",
     "github-pull-request-lifecycle",
-    "flow-review-standup"
+    "flow-review-standup",
+    "diagram-authoring"
   ];
   var commentHeaderSkills = [
     "github-issue-lifecycle",
@@ -135,6 +136,23 @@ try {
       for (var flowIndex = 0; flowIndex < flowTerms.length; flowIndex += 1) {
         assertContains(text, flowTerms[flowIndex],
           "The flow-review skill should preserve bounded evidence guidance");
+      }
+    }
+    if (skills[index] === "diagram-authoring") {
+      var diagramTerms = [
+        "approved Mānava design",
+        "Mermaid",
+        "Visual system",
+        "Process flow",
+        "Architecture context",
+        "Runtime interaction",
+        "open questions",
+        "does not authorize architecture",
+        "Diagrams are communication and evidence artifacts"
+      ];
+      for (var diagramIndex = 0; diagramIndex < diagramTerms.length; diagramIndex += 1) {
+        assertContains(text, diagramTerms[diagramIndex],
+          "The diagram-authoring skill should preserve reusable diagram guidance");
       }
     }
   }
