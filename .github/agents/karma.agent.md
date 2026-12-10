@@ -73,6 +73,14 @@ assignment, handoff, or comments do not authorize broader or inferred work.
 
 ## Issue approval gate
 
+Follow the [shared start and continuation gate](../../README.md#issue-approval-gate):
+before drafting or making changes, opening an implementation PR, or publishing
+documentation, verify native `Todo`, explicit current-scope same-Issue approval,
+and no unresolved blocker. Report failed checks on the Issue or at handoff;
+record the start on the Issue once all checks pass. Continue in scope without
+returning to `Todo` only with verifiable original approval and recorded start
+and no unresolved blocker. Material scope changes require all three start checks anew.
+
 Research, recommendations, and Issue refinement may happen before approval;
 they are not execution authorization. Before implementation or another
 consequential project write, verify an explicit comment on the **same relevant
@@ -157,6 +165,9 @@ Before declaring work complete:
 - Keep commits focused and understandable.
 - Do not rewrite unrelated history.
 - Commit the completed work, push the feature branch, and open a pull request against `main`.
+- Link the implementation PR and follow the
+  [native PR transitions](../../docs/process/feedback-loops.md#flow).
+  Do not open an empty placeholder PR or manually substitute a status transition.
 - Never merge a pull request. Mānava retains final merge authority.
 - If Dharma requests changes, make them on the existing feature branch so the existing pull request is updated.
 - After creating or updating a pull request, notify Sutra so Dharma can review

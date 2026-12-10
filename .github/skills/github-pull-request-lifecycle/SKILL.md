@@ -33,10 +33,23 @@ rules.
 - Confirm the work has explicit approval on the same relevant Issue from
   authenticated `@breierron` account, matching the current scope and
   acceptance criteria.
+- Apply the [README start and continuation gate](../../../README.md#issue-approval-gate).
+  If work has not started, require native `Todo`, current same-Issue approval,
+  and no unresolved blocker, and record the start before proceeding. Otherwise,
+  verify the original approval and recorded start and check for blockers;
+  in-scope work does not require returning to `Todo`. Material scope changes
+  require the full start gate again.
 - Do not treat assignment, labels, discussion, a handoff, or invoking this
   skill as authorization for implementation or another consequential write.
 - Keep the branch and pull request focused on the approved scope.
-- Link the pull request to its Issue, using `Closes #<number>` when appropriate.
+- Link the pull request to its Issue, using `Closes #<number>` in the description
+  of a PR against the default branch when it completes the Issue.
+- Use [native Issue Status transitions](../../../docs/process/feedback-loops.md#flow):
+  a linked draft with actual changes can move the Issue to `In progress`; a
+  linked non-draft PR or marking the draft ready can move it to `In review`.
+  Do not use empty placeholders to signal review. When the last linked
+  review-ready PR closes unmerged, leave the Issue open in `In progress`.
+  The linked PR's merge, not its unmerged closure, closes the completed Issue.
 
 ## Pull-request contents and validation
 
@@ -101,9 +114,10 @@ After Karma creates or updates an implementation pull request, Sutra routes
 Dharma review of the current revision before presenting it to Mānava. Dharma is
 the architecture and engineering review role, not the human approver.
 
-If Dharma requests changes, make the smallest bounded correction on the same
-branch, rerun relevant validation, and route the updated revision to Dharma
-again. The review loop allows at most three Dharma review cycles after the
+If Dharma requests changes, recheck continuation eligibility, make the
+smallest bounded correction on the same branch, rerun relevant validation,
+and route the updated revision to Dharma again. The review loop allows at
+most three Dharma review cycles after the
 initial pull-request update, including the first review. Do not start a fourth
 cycle under the same authorization. If cycle three still requires changes or
 feedback is ping-ponging, stop and escalate the unresolved findings and cycle

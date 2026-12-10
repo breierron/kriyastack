@@ -77,6 +77,13 @@ try {
         assertContains(text, requiredText[requiredIndex],
           skills[index] + " should preserve lifecycle guidance");
       }
+      assertContains(text, "../../../README.md#issue-approval-gate",
+        skills[index] + " should link the shared start and continuation gate");
+      assertContains(text, "native `Todo`", skills[index] + " should require native Todo at start");
+      assertContains(text, "no unresolved blocker", skills[index] + " should require a blocker check");
+      assertContains(text, "recorded start", skills[index] + " should require start evidence for continuation");
+      assertContains(text, "../../../docs/process/feedback-loops.md#flow",
+        skills[index] + " should link the native PR transitions");
     }
     assert(text.indexOf("automatic monitoring") < 0,
       skills[index] + " should not imply automatic monitoring");
@@ -125,6 +132,7 @@ try {
         "Aging:",
         "Unknown:",
         "Next pull:",
+        "open native `Todo`, current same-Issue approval, and no unresolved blocker",
         "Mānava decision needed:",
         "source's timestamp",
         "not a scheduled",
