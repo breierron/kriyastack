@@ -50,7 +50,7 @@ document:
 ```text
 git clone https://github.com/breierron/kriyastack.git kriyastack-readiness
 cd kriyastack-readiness
-git checkout 435b55a3a27f5eee32ae98b9f4120729219495a9
+git checkout 3b0094d18c74184961621a413e81abe7394cc31e
 node tests\consumer-contract-readiness.test.js
 ```
 
@@ -65,6 +65,16 @@ Expected output:
 ```text
 Consumer contract readiness tests passed.
 ```
+
+Observed clean-run evidence at revision
+`3b0094d18c74184961621a413e81abe7394cc31e`:
+
+- Runtime: Node `v24.24.0`
+- Command exit status: `0`
+- `tests/fixtures/consumer-contract/manifest.json` SHA-256:
+  `18D39E48739E163340AFE280A806090C500BED9C05C846AE6AC512AAD615F7F1`
+- `tests/fixtures/consumer-contract/expected-results.json` SHA-256:
+  `3FF276D57E9B8433CEB3B1AD031988F6BE5F7FDE1369006CB96588FCED9E270E`
 
 ## Result classifications
 
