@@ -50,7 +50,7 @@ document:
 ```text
 git clone https://github.com/breierron/kriyastack.git kriyastack-readiness
 cd kriyastack-readiness
-git checkout <implementation revision>
+git checkout 435b55a3a27f5eee32ae98b9f4120729219495a9
 node tests\consumer-contract-readiness.test.js
 ```
 
