@@ -1,0 +1,76 @@
+{
+  "contractVersion": "0.1",
+  "cases": [
+    {
+      "name": "manifest-absent",
+      "classification": "no integration",
+      "exitStatus": 0
+    },
+    {
+      "name": "valid-manifest",
+      "classification": "ready",
+      "exitStatus": 0
+    },
+    {
+      "name": "supported-minor-with-unknown-optional-field",
+      "classification": "ready",
+      "exitStatus": 0
+    },
+    {
+      "name": "malformed-json",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "missing-required-field",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "wrong-required-field-type",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "unsupported-major-version",
+      "classification": "incompatible contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "unsupported-minor-version",
+      "classification": "incompatible contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "missing-declared-path",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "unexpected-declared-path",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "invalid-local-guidance-path",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "invalid-local-guidance-missing-file",
+      "classification": "invalid contract",
+      "exitStatus": 1
+    },
+    {
+      "name": "valid-local-guidance",
+      "classification": "ready",
+      "exitStatus": 0
+    }
+  ],
+  "boundaryAssertions": [
+    "no fallback to another ref, branch, cache, or local substitution",
+    "no partial compliance claim",
+    "no automatic approval or monitoring",
+    "no merge authority"
+  ]
+}
