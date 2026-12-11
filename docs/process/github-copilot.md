@@ -14,7 +14,7 @@ implement approved changes, and prepare reviews.
 > **Contribution:** Migrated the durable GitHub and Copilot platform practices from Wiki page 14 into this repository document.
 > **Public rationale:** Make traceability, role boundaries, and delivery authority available in the repository without changing platform configuration.
 > **Craft and learning note:** Kept platform capabilities separate from local authority rules and marked changing product behavior as contextual so the guidance remains readable and revisable.
-> **Sources:** [Wiki page 14](https://github.com/breierron/kriyastack/wiki/14-Kriya-Stack-Engineering-Principles-GitHub-Copilot), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
+> **Sources:** Wiki source `14-Kriya-Stack-Engineering-Principles-GitHub-Copilot` ([Issue #161](https://github.com/breierron/kriyastack/issues/161)), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** GitHub and Copilot capabilities and plan availability change over time; recheck current product behavior before relying on it.
 > **Authority:** Karma implemented Mānava-approved scope; this document does not configure GitHub/Copilot or replace Mānava's human approval and merge authority.

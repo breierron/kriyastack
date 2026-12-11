@@ -14,7 +14,7 @@ benefit that justifies additional cost, latency, complexity, and risk.
 > **Contribution:** Migrated the durable agentic-stack principles from Wiki page 13 into this repository document.
 > **Public rationale:** Establish explicit workflow, authority, oversight, observability, testing, security, and cost boundaries without creating runtime behavior.
 > **Craft and learning note:** Grouped principles by decision boundary and retained unresolved thresholds as uncertainty so the document guides bounded work without becoming an unapproved system design.
-> **Sources:** [Wiki page 13](https://github.com/breierron/kriyastack/wiki/13-Kriya-Stack-Engineering-Principles-Agentic-Stacks), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
+> **Sources:** Wiki source `13-Kriya-Stack-Engineering-Principles-Agentic-Stacks` ([Issue #161](https://github.com/breierron/kriyastack/issues/161)), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** Exact thresholds, retention periods, budgets, and evaluation pass rates remain future Kriya Stack decisions; implementation and infrastructure are out of scope.
 > **Authority:** Karma implemented Mānava-approved scope; these principles do not create agents, approve work, or replace Mānava's human authority.
@@ -68,6 +68,12 @@ representative scenarios; adversarial tests for unsafe or malformed inputs;
 human review for consequential or ambiguous behavior; and monitoring or
 sampled evaluation for drift. Track success, authorization compliance,
 factuality, robustness, latency, and cost, preserving regression cases.
+
+Evaluate the whole workflow against the Issue's acceptance criteria. Check
+the resulting artifacts and state rather than relying on the agent's summary,
+and include cases where a tool fails or a request exceeds the approved scope.
+Check whether the workflow saves human effort or merely shifts verification
+work to the reviewer. Passing an evaluation provides evidence, not approval.
 
 Treat model output, retrieved content, memory, tool results, and messages from
 other agents as untrusted. Enforce least privilege outside the model with
