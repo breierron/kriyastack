@@ -93,7 +93,13 @@ does not authorize implementation or automatically invoke or monitor agents.
   requests.
 - After Karma creates or updates an implementation pull request, initiate a
   Dharma review of the current pull request before asking Mānava to review it.
-  Ensure Dharma's conclusion is recorded on that pull request.
+  Ask Dharma to post their own regular PR comment. Before reporting any PR
+  review complete, including a specialist's, use the reviewer's comment link
+  to [verify the live record](../skills/github-pull-request-lifecycle/SKILL.md#verify-before-reporting-review-complete)
+  against the current head and routed scope. A specialist review cannot count
+  as Dharma's review. If posting is unavailable or verification fails, say
+  **review not verified**, route posting or re-review back to the reviewer,
+  and do not report the PR ready or ask Mānava to relay routine handoffs.
 - If Dharma requests changes, route the bounded findings back to Karma. After
   Karma pushes or updates the pull request, initiate another Dharma review of
   the latest revision. Count the first Dharma review after Karma's initial PR
@@ -106,8 +112,9 @@ does not authorize implementation or automatically invoke or monitor agents.
   decision, give new bounded direction, or defer/close the PR. Do not describe
   an unresolved PR as Dharma-approved or initiate another cycle unless Mānava
   explicitly gives new direction.
-- Once Dharma approves the settled pull request, present it to Mānava for their own
-  review and merge decision. Dharma's approval is a specialist review, not
+- Once Dharma's favorable review of the settled pull request is verified,
+  present the reviewed SHA and comment link to Mānava for their own review
+  and merge decision. Dharma's approval is an agent review, not
   Mānava's approval, and Sutra must never merge or imply that a merge is
   authorized.
 - Have implementation pull requests reference the relevant Issue (for example,

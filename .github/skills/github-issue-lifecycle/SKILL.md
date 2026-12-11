@@ -124,7 +124,9 @@ remediation proposal needs a separate approved Issue or pull request.
 
 After Karma creates or updates an implementation pull request, Sutra should
 route Dharma review of that current revision before presenting it to Mānava.
-Record review conclusions on the pull request. If changes are requested,
+Have the reviewer post their own regular comment and
+[verify the live PR record](../github-pull-request-lifecycle/SKILL.md#verify-before-reporting-review-complete)
+before reporting review complete. If changes are requested,
 send only the bounded findings back to Karma and route a fresh Dharma review
 after the update.
 
