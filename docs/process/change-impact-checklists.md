@@ -56,14 +56,19 @@ The pull request records actual changes and evidence:
 - per-finding security status; and
 - completed Dharma review plus any risk-based specialist checks.
 
-The templates are:
+For changes, start with a plain-language opening, then put acceptance
+criteria, constraints, impact decisions, and planned validation below it.
+Use these templates as guidance, not a requirement:
 
-- [implementation Issue template](../../.github/ISSUE_TEMPLATE/implementation.md)
+- [Make a change](../../.github/ISSUE_TEMPLATE/implementation.md)
 - [pull-request template](../../.github/pull_request_template.md)
 
-These templates are intended for implementation-bearing work. Administrative,
-discussion, research-only, and other unrelated Issues may use a simpler
-description when no implementation is proposed.
+For work that ends in an answer or recommendation rather than a change, use
+[Research or decide](../../.github/ISSUE_TEMPLATE/research.md) for the question,
+evidence, and decision needed, without the implementation impact checklist.
+Administrative items and simple discussions can use a shorter description.
+See the [dated template research note](2026-12-11-readable-issues.md) for the
+reason for this split and its limits.
 
 ## Roles
 

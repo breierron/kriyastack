@@ -30,8 +30,21 @@ rules.
 
 ## Capture and refine
 
-- Keep the Issue focused on one intended outcome.
-- Record clear acceptance criteria, constraints, and relevant design questions.
+- Keep the Issue focused on one intended outcome. Open with what someone is
+  trying to do, what needs attention, and why it matters. Use plain language;
+  leave file names, commands, and other technical details for the sections below.
+- Choose an optional Markdown template by intended outcome, not by label:
+  - [Make a change](../../ISSUE_TEMPLATE/implementation.md) for a change.
+    Record the outcome, observable acceptance criteria, constraints, and
+    [impact and planned validation](../../../docs/process/change-impact-checklists.md).
+  - [Research or decide](../../ISSUE_TEMPLATE/research.md) for an answer or
+    recommendation. State the question, scope, evidence to bring back, and
+    answer or decision needed. A simple question does not need a template.
+- Use only the prompts that fit: reproduction for a bug, a use case for an
+  enhancement, the reader and task for documentation, or the interaction and
+  barrier for accessibility. Do not make a template for every label.
+- Do not retroactively rewrite existing Issues by default. Keep approved
+  scope, evidence, and approval records intact.
 - Research, recommendations, and refinement may happen before approval.
 - Do not imply that an assignment, label, discussion, handoff, or skill
   invocation authorizes implementation or another consequential write.
@@ -81,7 +94,8 @@ it never grants merge authority.
 - Route approved bounded implementation through the project's role guidance,
   normally Sutra to Karma.
 - Link the implementation pull request to the Issue, using `Closes #<number>`
-  when the pull request completes the Issue.
+  when the pull request completes the Issue. Use a non-closing reference if
+  approved work remains after merge.
 - Follow the [native PR transitions](../../../docs/process/feedback-loops.md#flow);
   do not set workflow labels or use a board to substitute for native status.
 - Validate the acceptance criteria with relevant tests, lint, or build checks.

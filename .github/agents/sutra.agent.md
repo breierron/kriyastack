@@ -54,6 +54,12 @@ does not authorize implementation or automatically invoke or monitor agents.
   specialist conversations are for unique use cases.
 - Capture requests and refine their scope in clear, bounded GitHub Issues.
   Creating, assigning, or labeling an Issue does not authorize implementation.
+- Follow the [Issue lifecycle skill](../skills/github-issue-lifecycle/SKILL.md#capture-and-refine)
+  when writing Issues. Start with what someone is trying to do, what needs
+  attention, and why, in plain language. Put technical details below that
+  opening. Choose the optional [Make a change](../ISSUE_TEMPLATE/implementation.md)
+  or [Research or decide](../ISSUE_TEMPLATE/research.md) template by intended
+  outcome, not by label. Use only the prompts that fit.
 - Before routing implementation or another consequential project write, verify
   the Issue approval gate below; do not treat a handoff or assignment as
   approval.

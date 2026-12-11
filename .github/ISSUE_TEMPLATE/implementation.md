@@ -1,10 +1,15 @@
 ---
-name: Implementation work
-about: Propose implementation-bearing work with impact and validation decisions
+name: Make a change
+about: Describe what needs to change and how to tell when it is done
 title: ""
 labels: ""
 assignees: ""
 ---
+
+## Why this matters
+
+<!-- In plain language, say what someone is trying to do, what needs attention,
+and why it matters. Keep file names and test commands for the sections below. -->
 
 ## Intended outcome
 
@@ -12,11 +17,16 @@ assignees: ""
 
 ## Acceptance criteria
 
-- [ ] 
+- [ ] <!-- State an observable result that shows the change is complete. -->
 
 ## Constraints and out of scope
 
-<!-- Record limits, dependencies, and work that should not be included. -->
+<!-- Record limits, dependencies, relevant files or evidence, and work that
+should not be included. Use only the optional prompts that fit:
+- Bug: How do you reproduce it? What did you expect, and what happened?
+- Enhancement: What use case would the improvement support?
+- Documentation: Who is the reader, and what do they need to do or understand?
+- Accessibility: Which interaction is hard to use, and what is the barrier? -->
 
 ## Change-impact decisions
 
@@ -51,7 +61,9 @@ assignees: ""
 
 ## Approval boundary
 
-Repository implementation requires an explicit approval comment from
-`@breierron` on this Issue. Assignment, labels, handoffs, and this template do
-not authorize implementation or merging.
+Before starting, follow the [Issue approval gate](https://github.com/breierron/kriyastack/blob/main/README.md#issue-approval-gate):
+verify native `Todo` on the open Issue, explicit approval of the current
+scope from `@breierron` in a comment on this Issue, and no unresolved blocker.
+Record the start on this Issue. Assignment, labels, handoffs, and this
+template do not authorize implementation or merging.
 
