@@ -13,7 +13,7 @@ that work visible, but it is not the source of truth.
 > **Contribution:** Migrated the durable feedback-loop and handoff principles from Wiki page 18 into this repository document.
 > **Public rationale:** Make flow states, bounded handoffs, response states, and judgment boundaries discoverable without creating live project automation.
 > **Craft and learning note:** Kept board state separate from response state and preserved the deferred automation boundary so visible workflow guidance does not become an implicit invariant.
-> **Sources:** [Wiki page 18](https://github.com/breierron/kriyastack/wiki/18-Kriya-Stack-Engineering-Principles-Feedback-Loops), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #71](https://github.com/breierron/kriyastack/issues/71), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
+> **Sources:** Wiki source `18-Kriya-Stack-Engineering-Principles-Feedback-Loops` ([Issue #161](https://github.com/breierron/kriyastack/issues/161)), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #71](https://github.com/breierron/kriyastack/issues/71), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** Detailed lifecycle semantics, Project fields, dashboards, saved views, and automation remain deferred; this is not a live status signal or formal review.
 > **Authority:** Karma implemented Mānava-approved scope; this guidance does not create automation or replace Mānava's human approval and merge authority.
@@ -111,7 +111,7 @@ requests a recheck. Dharma rechecks and records `accepted`, `rejected`,
 
 ## Source
 
-- [Wiki page 18](https://github.com/breierron/kriyastack/wiki/18-Kriya-Stack-Engineering-Principles-Feedback-Loops)
+- Wiki source `18-Kriya-Stack-Engineering-Principles-Feedback-Loops` ([Issue #161](https://github.com/breierron/kriyastack/issues/161))
 - [Issue #71](https://github.com/breierron/kriyastack/issues/71)
 
 ## Revision record

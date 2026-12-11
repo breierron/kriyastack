@@ -13,7 +13,7 @@ change, expected evidence, and stopping condition.
 > **Contribution:** Migrated the durable cost-aware workflow principles from Wiki page 16 into this repository document.
 > **Public rationale:** Make bounded, measurable, and safe stopping practices available without selecting models or authorizing spending.
 > **Craft and learning note:** Distinguished durable cost principles from time-sensitive pricing and quota details so the guidance remains useful without pretending current product values are permanent.
-> **Sources:** [Wiki page 16](https://github.com/breierron/kriyastack/wiki/16-Kriya-Stack-Engineering-Principles-Cost-Aware-Workflows), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
+> **Sources:** Wiki source `16-Kriya-Stack-Engineering-Principles-Cost-Aware-Workflows` ([Issue #161](https://github.com/breierron/kriyastack/issues/161)), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** Pricing, allowances, credits, multipliers, quotas, and budget behavior are time-sensitive; operational choices are out of scope.
 > **Authority:** Karma implemented Mānava-approved scope; this guidance does not approve spending, introduce services, or bypass human authority.

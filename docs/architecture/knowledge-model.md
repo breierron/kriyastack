@@ -13,7 +13,7 @@ currentness, not agent confidence.
 > **Contribution:** Migrated the durable knowledge-model sections from Wiki page 11 into this repository document.
 > **Public rationale:** Establish a repository-readable authority model while preserving the Wiki source, provenance, uncertainty, and approval boundary under Issue #106.
 > **Craft and learning note:** Separated durable knowledge layers from context-dependent practices and retained source links so future revisions can distinguish guidance from evidence without exposing private reasoning.
-> **Sources:** [Wiki page 11](https://github.com/breierron/kriyastack/wiki/11-Kriya-Stack-Engineering-Principles-Agent-Knowledge), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
+> **Sources:** Wiki source `11-Kriya-Stack-Engineering-Principles-Agent-Knowledge` ([Issue #161](https://github.com/breierron/kriyastack/issues/161)), [Issue #106](https://github.com/breierron/kriyastack/issues/106), [Issue #67](https://github.com/breierron/kriyastack/issues/67), [Issue #77](https://github.com/breierron/kriyastack/issues/77), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Uncertainty and limits:** External link behavior and later proposal acceptance remain subject to their source records; application behavior is out of scope.
 > **Authority:** Karma implemented Mānava-approved scope; repository guidance does not replace Mānava's human approval, publication, or merge authority.
