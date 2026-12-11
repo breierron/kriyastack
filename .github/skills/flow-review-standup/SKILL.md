@@ -131,10 +131,12 @@ agent-only, scheduled, or historical publication.
 - Use only `https://github.com/breierron/kriyastack.wiki.git`. Discover its
   default branch with `git ls-remote --symref <wiki-remote> HEAD`; do not
   infer it from the source repository. Use a fresh temporary Git checkout
-  without reading unrelated pages (e.g. clone with `--no-checkout
-  --filter=blob:none`, seed the index with `git read-tree HEAD`, and check
-  out only `Standups.md` with `git checkout -- Standups.md`). If targeted
-  access is unavailable, stop with the chat report.
+  without reading unrelated pages: clone with `--no-checkout --depth=1
+  --filter=blob:none`, fetch only the index page blob on demand with
+  `git cat-file -s HEAD:Standups.md`, seed Git's staging index with
+  `git read-tree HEAD`, and check out only `Standups.md` with
+  `git checkout -- Standups.md`. If targeted access is unavailable, stop
+  with the chat report.
 - Create one new `Standup-YYYY-MM-DD-HHmmssZ.md` page using the UTC snapshot
   time. Use `git ls-tree HEAD -- <page>` to check for collisions; do not
   overwrite any existing page. Append one entry link to `Standups.md`
