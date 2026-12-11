@@ -71,6 +71,17 @@ explicit same-Issue approval authorizes bounded implementation or publication
 under the current project process. See the repository's
 [role-attribution guidance](../role-attribution.md).
 
+The public [Ceremonies library](https://github.com/breierron/kriyastack/wiki/Ceremonies)
+links to [Standups](https://github.com/breierron/kriyastack/wiki/Standups).
+Entries distill evidence and point to its authoritative records; they do not
+replace those records. The [standup skill](../../.github/skills/flow-review-standup/SKILL.md)
+loads the [copy-ready standup template](../ceremonies/standup-template.md)
+directly when publishing and does not read old entries.
+
+> **Revision (2026-12-11, additive):** Karma (`@breierron`) added the
+> ceremony pointers under [#170](https://github.com/breierron/kriyastack/issues/170);
+> the authority model and historical records are unchanged.
+
 ## Source
 
 - [Custom instructions for GitHub Copilot](https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions)
