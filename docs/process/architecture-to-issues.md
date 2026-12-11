@@ -33,8 +33,9 @@ Architecture documentation explains **why**. Issues and pull requests show
 
 1. **Architecture note or decision draft:** state context, problem, options,
    constraints, tradeoffs, recommendation, non-goals, and uncertainty.
-2. **Issue refinement:** translate the selected direction into one bounded
-   outcome with acceptance criteria, risks, and open questions.
+2. **Issue refinement:** open with the goal, problem, and why it matters in
+   plain language. Put the intended outcome, acceptance criteria, risks, and
+   open questions below that opening.
 3. **Human approval:** obtain explicit approval on that same Issue. Research
    and recommendation do not authorize implementation.
 4. **Implementation pull request:** link the Issue, describe the change,
@@ -75,10 +76,11 @@ A research result or approved boundary is not extraction authorization.
 
 GitHub Issues and pull requests are the lightweight work record. `Closes
 #<number>` is appropriate when a pull request completes an Issue. Formal ADR
-tools, project boards, and Wiki publication workflows remain optional. Use the
-implementation-bearing Issue and pull-request templates for work that proposes
-repository changes; unrelated administrative or research-only Issues do not
-need them.
+tools, project boards, and Wiki publication workflows remain optional. Use
+[Make a change](../../.github/ISSUE_TEMPLATE/implementation.md) and the
+[pull-request template](../../.github/pull_request_template.md) as guidance
+for repository changes. Use [Research or decide](../../.github/ISSUE_TEMPLATE/research.md)
+when the deliverable is an answer or recommendation, not implementation.
 
 ## Sources
 

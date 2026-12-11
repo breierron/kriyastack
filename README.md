@@ -48,7 +48,8 @@ navigation proposal is recorded in
 | Dated roadmap evidence | [`docs/issue-48-roadmap-reconciliation.md`](docs/issue-48-roadmap-reconciliation.md) | Historical snapshot; not a current inventory |
 | Documentation freshness evidence | [`docs/issue-50-freshness-checkpoint.md`](docs/issue-50-freshness-checkpoint.md) | Dated checkpoint; not a monitoring system |
 | Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
-| Change-impact workflow | [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md), [implementation Issue template](.github/ISSUE_TEMPLATE/implementation.md), [pull-request template](.github/pull_request_template.md) | Current checklist for implementation-bearing Issues and pull requests |
+| Issue writing | [Issue lifecycle skill](.github/skills/github-issue-lifecycle/SKILL.md#capture-and-refine), [Make a change](.github/ISSUE_TEMPLATE/implementation.md), [Research or decide](.github/ISSUE_TEMPLATE/research.md) | Optional templates for changes and for answers or recommendations |
+| Change-impact workflow | [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md), [pull-request template](.github/pull_request_template.md) | Current checklist for implementation-bearing Issues and pull requests |
 | Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sutra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
 | Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
 | Historical consuming application | [Wiki application history](https://github.com/breierron/kriyastack/wiki/60-Kriya-Stack-Application-History) and related decision records | Preserved history; no current runtime |
@@ -105,16 +106,26 @@ Issue's comments, then route bounded work through the start gate, implement
 and validate it, record actual impact and evidence in the pull request, review
 and revise, and have the human owner approve and merge. Implementation pull
 requests should reference the relevant GitHub Issue (for example,
-`Closes #<number>` when the work completes it). Administrative, discussion,
-research-only, and other unrelated Issues do not need the implementation
-template. See [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md)
-for the four impact decisions, template links, and role responsibilities.
+`Closes #<number>` when the PR completes it; use a non-closing reference if
+work remains after merge). See [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md)
+for the four impact decisions and role responsibilities.
 
 For ordinary project work, Mānava's default entry point is Sutra. Mānava brings work
 to Sutra, who coordinates handoffs to Dharma, Karma, and other specialists when
 their roles apply; direct specialist conversations are for unique use cases.
 Mānava remains the human owner with final product, architecture, and merge
 authority.
+
+### Writing Issues
+
+Open in plain language: what is someone trying to do, what needs attention,
+and why? Put file names, test commands, and other technical details below
+that opening. Pick an optional template by what the Issue should deliver:
+**Make a change** for a specific change with acceptance criteria and planned
+validation; **Research or decide** for a question with evidence to gather and
+an answer or recommendation to bring back. Use only the prompts that fit.
+Simple questions, administrative work, and unrelated discussions can use a
+shorter description. The templates do not call for retroactive rewrites.
 
 ### Issue approval gate
 
@@ -359,6 +370,8 @@ Run `cscript.exe //nologo tests\approval-gate.test.js` to validate the Issue
 approval gate across repository and agent guidance.
 Run `cscript.exe //nologo tests\skills.test.js` to validate repository-discovered
 Copilot skill structure and lifecycle guidance.
+Run `cscript.exe //nologo tests\change-impact-workflow.test.js` to validate the
+Issue templates and change-impact workflow.
 Run `cscript.exe //nologo tests\security-guidance.test.js` to validate the
 security-awareness findings, handoff statuses, and scope boundaries.
 

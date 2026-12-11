@@ -122,6 +122,16 @@ try {
       skills[index] + " should link the canonical attribution guidance");
     assertContains(text, "assets/avatars/manifest.json",
       skills[index] + " should require manifest avatar metadata");
+    if (skills[index] === "github-issue-lifecycle") {
+      assertContains(text, "[Make a change](../../ISSUE_TEMPLATE/implementation.md)",
+        "The Issue skill should link the change template");
+      assertContains(text, "[Research or decide](../../ISSUE_TEMPLATE/research.md)",
+        "The Issue skill should link the research template");
+      assertContains(text, "optional Markdown template by intended outcome, not by label",
+        "Issue templates should be optional and chosen by intended outcome");
+      assertContains(text, "non-closing reference if approved work remains after merge",
+        "A PR should not close an Issue with work remaining");
+    }
     if (skills[index] === "flow-review-standup") {
       var flowTerms = [
         "read-only",
