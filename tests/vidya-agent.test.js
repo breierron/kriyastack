@@ -18,10 +18,25 @@ try {
   var dharma = readRepositoryFile(".github\\agents\\dharma.agent.md");
   var karma = readRepositoryFile(".github\\agents\\karma.agent.md");
 
-  assertContains(readme, "### Vidya",
-    "The README role block should name Vidya");
-  assertContains(readme, '<img src="assets/headers/vidya-github-dark.svg" width="320" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.">',
+  var manifest = new Function("return (" + readRepositoryFile("assets\\avatars\\manifest.json") + ");")();
+  var header = manifest.roles.vidya.headers.dark;
+  var roleBlock = readme.match(/^<img src="assets\/headers\/vidya-github-dark\.svg"[\s\S]*?(?=^<img\b|^#{1,6}\s|(?![\s\S]))/m);
+  if (!roleBlock) {
+    throw new Error("The README should have a role block headed by Vidya's wide header");
+  }
+  if (header.asset !== "assets/headers/vidya-github-dark.svg" || !header.alt) {
+    throw new Error("The manifest should define the approved Vidya dark header and alt text");
+  }
+  assertContains(roleBlock[0],
+    '<img src="' + header.asset + '" width="640" alt="' + header.alt + '">',
     "The README role block should show Vidya's wide header with its exact alt text");
+  var roleDescription = roleBlock[0].replace(/^<img[^\r\n]*\r?\n/, "").replace(/\s+/g, " ");
+  assertContains(roleDescription, "Vidya is the advisory technical research specialist for bounded, task-relevant questions",
+    "The README role block should name Vidya and describe the bounded advisory research role");
+  assertContains(roleDescription, "return cited evidence and uncertainty",
+    "The README role block should require cited evidence and uncertainty");
+  assertContains(roleDescription, "without implementing code or making decisions",
+    "The README role block should preserve Vidya's implementation and decision boundaries");
   assertContains(readme, "assets/avatars/{manava,sutra,dharma,karma,vidya}.png",
     "The README asset list should include Vidya");
   assertContains(agent, "wide dark GitHub/comment header and its exact manifest accessible metadata",
