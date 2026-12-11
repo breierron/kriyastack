@@ -161,7 +161,7 @@ try {
         assertContains(text.toLowerCase(), flowTerms[flowIndex].toLowerCase(),
           "The flow-review skill should preserve bounded evidence guidance");
       }
-      var standupTemplate = read("docs\\ceremonies\\standup-template.md");
+      var standupTemplate = readRaw("docs\\ceremonies\\standup-template.md");
       var ceremoniesIndex = read("docs\\ceremonies\\wiki\\Ceremonies.md");
       var standupsIndex = read("docs\\ceremonies\\wiki\\Standups.md");
       var knowledgeModel = read("docs\\architecture\\knowledge-model.md");
@@ -174,12 +174,21 @@ try {
       assertContains(ceremoniesIndex, "/wiki/Standups", "The library should link to Standups");
       assertContains(standupsIndex, "/wiki/Ceremonies", "Standups should link back to its library");
       assertContains(standupsIndex, "## Entries", "Standups should provide an entry section");
-      var templateTerms = ["Scope:", "Snapshot:", "Key takeaway:", "Unknowns:",
-        "Flow / blockers:", "Possible next pull:", "Recorded decision:",
-        "Proposed next action:", "## Sources", "/wiki/Standups"];
+      var copyBlock = standupTemplate.split("```")[1];
+      assert(/^markdown\r?\n# Standup [^\r\n]+\r?\n\r?\n## At a glance\r?\n/.test(copyBlock),
+        "The copy-ready entry should open with its heading and At a glance");
+      var templateTerms = ["**Scope**:", "**Snapshot**:", "**Changed**:",
+        "**Open work and blockers**:", "**Suggested next step**:", "**Decision needed**:",
+        "\n---", "/wiki/Standups", "-wiki-light.svg", "**<Role>**", "## Sources",
+        "<source timestamp>"];
+      var previousTemplateTerm = -1;
       for (var templateIndex = 0; templateIndex < templateTerms.length; templateIndex += 1) {
-        assertContains(standupTemplate, templateTerms[templateIndex],
-          "The template should preserve the shared core and standup fields");
+        var templateTerm = templateTerms[templateIndex];
+        var templatePosition = copyBlock.indexOf(templateTerm);
+        assert(templatePosition > previousTemplateTerm,
+          "The copy-ready template should keep summary before supporting evidence (out of order or missing: "
+          + templateTerm + ")");
+        previousTemplateTerm = templatePosition;
       }
     }
     if (skills[index] === "diagram-authoring") {
