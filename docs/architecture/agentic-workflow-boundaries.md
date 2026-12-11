@@ -101,3 +101,8 @@ data, autonomy, or impact changes.
 - [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/)
 - [Google Cloud agent evaluation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation)
 - [OpenTelemetry GenAI semantic conventions](https://github.com/open-telemetry/semantic-conventions-genai)
+
+> **Revision (2026-12-11, additive):** Karma (`@breierron`) retained the
+> workflow evaluation guidance from Wiki source
+> `12-Kriya-Stack-Engineering-Principles-Workflow-Quality`, as recorded in the
+> [#161 disposition record](https://github.com/breierron/kriyastack/issues/161#issuecomment-7637330896).
