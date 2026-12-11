@@ -36,6 +36,21 @@ rules.
 - Do not imply that an assignment, label, discussion, handoff, or skill
   invocation authorizes implementation or another consequential write.
 
+When capturing an Issue, apply the label that matches its intended outcome.
+If the outcome is unclear at capture, apply the label during refinement once
+the expected deliverable is clear.
+
+- `planning`: The work ends in a recommendation or decision, not a project
+  change. [Issue #157](https://github.com/breierron/kriyastack/issues/157)
+  compares options and recommends a plan; that discussion does not authorize
+  implementation.
+- `implementation`: The work delivers a change to code, documentation, or
+  another part of the project.
+
+These labels classify work, not workflow state. Neither label replaces native
+GitHub Issue Status or explicit same-Issue approval. Implementation still
+requires the [approval gate](#approval-gate).
+
 ## Approval gate
 
 Follow the [README Issue approval gate](../../../README.md#issue-approval-gate).
