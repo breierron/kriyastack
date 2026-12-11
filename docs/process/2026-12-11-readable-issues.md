@@ -3,7 +3,7 @@
 # Readable Issues: research and template choice
 
 > **Role:** Karma — implementation
-> **Authenticated account:** @breierron
+> **Authenticated account:** `github-actions[bot]`
 > **Date:** 2026-12-11
 > **Contribution:** Recorded the research behind the template choice in [Issue #164](https://github.com/breierron/kriyastack/issues/164).
 > **Public rationale:** Let readers understand a ticket before encountering technical details, without losing the detail needed to act.
