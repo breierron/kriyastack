@@ -1,9 +1,7 @@
 var fso = new ActiveXObject("Scripting.FileSystemObject");
 var repositoryRoot = fso.GetParentFolderName(fso.GetParentFolderName(WScript.ScriptFullName));
-var path = fso.BuildPath(repositoryRoot, ".github\\skills\\retrospective-decision-record\\SKILL.md");
-
-function read() {
-  return fso.OpenTextFile(path, 1).ReadAll();
+function read(relativePath) {
+  return fso.OpenTextFile(fso.BuildPath(repositoryRoot, relativePath), 1).ReadAll();
 }
 
 function assert(condition, message) {
@@ -17,7 +15,9 @@ function assertContains(text, expected, message) {
 }
 
 try {
-  var text = read();
+  var text = read(".github\\skills\\retrospective-decision-record\\SKILL.md");
+  var manifest = new Function("return (" + read("assets\\avatars\\manifest.json") + ");")();
+  var header = manifest.roles.karma.headers.light;
   assert(text.indexOf("---") === 0, "The retrospective skill should have frontmatter");
   assertContains(text, "name: retrospective-decision-record",
     "The skill should declare its discoverable name");
@@ -42,10 +42,12 @@ try {
     "The skill should not authorize Wiki or record publication");
   assertContains(text, "automatic monitoring",
     "The skill should preserve the no-automatic-monitoring boundary");
-  assertContains(text, "assets/avatars/karma.png",
-    "The skill should use the approved Karma avatar");
-  assertContains(text, "**Karma**",
-    "The skill should use the bold Karma attribution");
+  assert(header.asset === "assets/headers/karma-wiki-light.svg" && header.alt,
+    "The manifest should define the approved Karma light header and alt text");
+  assertContains(text,
+    '<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/' +
+      header.asset + '" alt="' + header.alt + '"> **Karma**',
+    "The skill should use the approved Karma light header with exact manifest alt text and bold attribution");
   assertContains(text, "Signed: Karma",
     "The skill should include signed Karma attribution");
   WScript.Echo("Retrospective and decision-record skill contract passed.");
