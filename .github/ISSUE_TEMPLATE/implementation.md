@@ -56,7 +56,7 @@ should not be included. Use only the optional prompts that fit:
 - Validation commands or checks:
 - Planned routing:
 - Dharma review: required for the implementation pull request.
-- Lekha, Raksha, or Vidya: planned only when the change creates a relevant
+- Lekha, Raksha, or Vidyā: planned only when the change creates a relevant
   documentation, quality, research, or historical question.
 
 ## Approval boundary

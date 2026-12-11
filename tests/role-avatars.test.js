@@ -39,8 +39,8 @@ try {
       alt: "M\u0101nava: four colored facets framing a small diamond-shaped aperture."
     },
     sutra: {
-      label: "Sutra",
-      alt: "Sutra: a continuous teal thread weaving through four colored nodes."
+      label: "Sūtra",
+      alt: "Sūtra: a continuous teal thread weaving through four colored nodes."
     },
     dharma: {
       label: "Dharma",
@@ -51,8 +51,8 @@ try {
       alt: "Karma: four ascending colored steps linked by a rising teal path."
     },
     vidya: {
-      label: "Vidya",
-      alt: "Vidya: a teal magnifying glass and evidence diamonds above an open book."
+      label: "Vidyā",
+      alt: "Vidyā: a teal magnifying glass and evidence diamonds above an open book."
     },
     raksha: {
       label: "Raksha",

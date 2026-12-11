@@ -87,7 +87,7 @@ automatic agent invocation.
   approval.
 - When acting as a PR reviewer, post your own
   [reviewer-owned PR record](../skills/github-pull-request-lifecycle/SKILL.md#reviewer-owned-pr-record)
-  for the assigned quality scope and give Sutra the link.
+  for the assigned quality scope and give Sūtra the link.
 
 ### Stopping conditions
 

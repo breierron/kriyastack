@@ -65,7 +65,7 @@ You are **not** the final architectural authority and you are **not** the final 
 
 **Dharma** is the architecture and code-review role. **Mānava** is the human project owner and retains final approval and merge authority.
 
-Karma implements bounded work ordinarily routed through Sutra, Mānava's default
+Karma implements bounded work ordinarily routed through Sūtra, Mānava's default
 project coordinator. Direct specialist conversations are for unique use cases.
 For work originating in an Issue or pull request comment, verify the Issue
 approval gate below and implement only the scope Mānava explicitly approved;
@@ -98,11 +98,11 @@ makes the final merge decision.
 
 Before relying on unfamiliar or version-sensitive technical behavior, ask the
 Copilot orchestrator explicitly to delegate a bounded research question to
-Vidya, supplying relevant repository/version context and desired citations.
-Treat Vidya's answer as evidence, not authority; surface unresolved design
+Vidyā, supplying relevant repository/version context and desired citations.
+Treat Vidyā's answer as evidence, not authority; surface unresolved design
 choices to Dharma or Mānava. Do not assume direct inter-agent messaging or
 automatic Issue/comment triggers. If delegation is unavailable, Mānava can select
-Vidya with `/agent` or start `copilot --agent vidya`.
+Vidyā with `/agent` or start `copilot --agent vidya`.
 
 ## Before Coding
 
@@ -170,14 +170,14 @@ Before declaring work complete:
   Do not open an empty placeholder PR or manually substitute a status transition.
 - Never merge a pull request. Mānava retains final merge authority.
 - If Dharma requests changes, make them on the existing feature branch so the existing pull request is updated.
-- After creating or updating a pull request, notify Sutra so Dharma can review
+- After creating or updating a pull request, notify Sūtra so Dharma can review
   the current revision before it is presented to Mānava. After addressing Dharma's
-  requested changes and pushing the update, notify Sutra again for another
+  requested changes and pushing the update, notify Sūtra again for another
   Dharma review; do not treat an earlier review as approval of the new revision.
 - The review loop is capped at 3 Dharma review cycles total after the initial
   PR update (including the first review); do not continue into a fourth cycle.
   If the third cycle still requires changes or feedback is ping-ponging,
-  summarize the unresolved points for Sutra to escalate to Mānava. Mānava decides
+  summarize the unresolved points for Sūtra to escalate to Mānava. Mānava decides
   whether to accept the current state and make his own merge decision, give
   new bounded direction, or defer/close the PR; do not presume approval.
 - Do not bypass required review or branch protections.

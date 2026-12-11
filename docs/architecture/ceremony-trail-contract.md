@@ -1,4 +1,4 @@
-![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../../assets/headers/sutra-wiki-light.svg)
+![SŪTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sūtra thread icon.](../../assets/headers/sutra-wiki-light.svg)
 
 # Kriya-Local Standup Trail Contract
 

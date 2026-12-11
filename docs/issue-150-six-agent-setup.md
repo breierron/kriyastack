@@ -159,7 +159,9 @@ do not change the core contract or substitute a personal profile.
 From the consumer root, the verified launch form is `copilot --agent <id> -p
 "<prompt>"` (use the flags above for a smoke probe). For interactive use, the
 CLI also documents `copilot --agent <id>` or starting `copilot` and using
-`/agent` to select Sutra, Dharma, Karma, Vidya, Raksha, or Lekha. Trust the
+`/agent` to select Sūtra, Dharma, Karma, Vidyā, Raksha, or Lekha. The pinned
+profiles may show the older labels `Sutra` and `Vidya`; the selectors remain
+`sutra` and `vidya`. Trust the
 disposable folder if prompted. Inspect `/agent` and `/env` for loaded roles
 and sources; if provenance is unclear, use the controlled probes above.
 Do not treat role prose or a picker label alone as source evidence. Exit the

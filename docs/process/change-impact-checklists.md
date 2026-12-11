@@ -72,7 +72,7 @@ reason for this split and its limits.
 
 ## Roles
 
-- **Sutra** checks the Issue fields during refinement, keeps the scope clear,
+- **Sūtra** checks the Issue fields during refinement, keeps the scope clear,
   and routes only applicable specialist checks.
 - **Karma** records the implementation decisions, evidence, limitations, and
   security statuses in the pull request.
@@ -80,7 +80,7 @@ reason for this split and its limits.
   requested or useful; it does not approve or merge.
 - **Raksha** performs a risk-based quality and regression check when requested
   or useful; it does not approve or merge.
-- **Vidya** remains available for bounded technical or historical research when
+- **Vidyā** remains available for bounded technical or historical research when
   uncertainty requires evidence.
 - **Dharma** reviews every implementation pull request for architecture,
   engineering quality, impact decisions, and evidence.

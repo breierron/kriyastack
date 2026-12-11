@@ -1,6 +1,6 @@
 # Signed authorship and provenance standard
 
-![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
+![SŪTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sūtra thread icon.](../assets/headers/sutra-wiki-light.svg)
 
 This is the Issue #94 repository-document pilot. It defines the reusable
 provenance block for repository documents and Wiki pages without rewriting
@@ -69,7 +69,7 @@ without migrating prior documents.
 **Sources:** [Issue #94](https://github.com/breierron/kriyastack/issues/94),
 [`docs/role-attribution.md`](role-attribution.md),
 [`assets/avatars/manifest.json`](../assets/avatars/manifest.json), and the
-existing Sutra icon at [`assets/avatars/sutra.png`](../assets/avatars/sutra.png).
+existing Sūtra icon at [`assets/avatars/sutra.png`](../assets/avatars/sutra.png).
 
 **Status:** current guidance
 
@@ -97,7 +97,7 @@ Run the focused test from the repository root:
 cscript.exe //nologo tests\authorship-provenance.test.js
 ```
 
-It compares the Sutra manifest metadata with both header SVGs, verifies the
+It compares the Sūtra manifest metadata with both header SVGs, verifies the
 existing square icon is referenced, checks the required accessible text and
 document usage, and confirms the pilot preserves the no-chain-of-thought and
 no-automatic-rewriting limits. It reports drift only; it does not create

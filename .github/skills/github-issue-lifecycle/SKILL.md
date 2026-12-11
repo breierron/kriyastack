@@ -92,7 +92,7 @@ it never grants merge authority.
 ## Implementation and linkage
 
 - Route approved bounded implementation through the project's role guidance,
-  normally Sutra to Karma.
+  normally Sūtra to Karma.
 - Link the implementation pull request to the Issue, using `Closes #<number>`
   when the pull request completes the Issue. Use a non-closing reference if
   approved work remains after merge.
@@ -122,7 +122,7 @@ remediation proposal needs a separate approved Issue or pull request.
 
 ## Handoff and closure
 
-After Karma creates or updates an implementation pull request, Sutra should
+After Karma creates or updates an implementation pull request, Sūtra should
 route Dharma review of that current revision before presenting it to Mānava.
 Have the reviewer post their own regular comment and
 [verify the live PR record](../github-pull-request-lifecycle/SKILL.md#verify-before-reporting-review-complete)
@@ -134,5 +134,5 @@ This guidance does not provide automatic Issue or pull-request monitoring or
 triggers. It does not claim that a handoff is a live status signal.
 
 Mānava remains the human owner with final product, architecture, approval, and
-merge authority. Do not merge a pull request or imply that Dharma or Sutra can
+merge authority. Do not merge a pull request or imply that Dharma or Sūtra can
 merge it.

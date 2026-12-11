@@ -31,7 +31,7 @@ try {
     '<img src="' + header.asset + '" width="640" alt="' + header.alt + '">',
     "The README role block should show Vidya's wide header with its exact alt text");
   var roleDescription = roleBlock[0].replace(/^<img[^\r\n]*\r?\n/, "").replace(/\s+/g, " ");
-  assertContains(roleDescription, "Vidya is the advisory technical research specialist for bounded, task-relevant questions",
+  assertContains(roleDescription, "Vidyā is the advisory technical research specialist for bounded, task-relevant questions",
     "The README role block should name Vidya and describe the bounded advisory research role");
   assertContains(roleDescription, "return cited evidence and uncertainty",
     "The README role block should require cited evidence and uncertainty");
@@ -41,7 +41,7 @@ try {
     "The README asset list should include Vidya");
   assertContains(agent, "wide dark GitHub/comment header and its exact manifest accessible metadata",
     "Vidya's GitHub comment guidance should use its manifest header and alt text");
-  assertContains(agent, "name: Vidya", "The agent should use the recommended display name");
+  assertContains(agent, "name: Vidyā", "The agent should use the recommended display name");
   assertContains(agent, "target: github-copilot", "The agent should target the Copilot host");
   assertContains(
     agent,
@@ -106,7 +106,7 @@ try {
   );
   assertContains(
     karma,
-    "Treat Vidya's answer as evidence, not authority",
+    "Treat Vidyā's answer as evidence, not authority",
     "Karma should retain decision boundaries"
   );
 

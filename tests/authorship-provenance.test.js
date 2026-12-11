@@ -26,7 +26,7 @@ try {
   ];
   var i;
 
-  assert(sutra.headers && sutra.headers.name === "SUTRA" &&
+  assert(sutra.headers && sutra.headers.name === "SŪTRA" &&
     sutra.headers.script === "सूत्र" &&
     sutra.headers.definition === "thread / connecting line",
     "Manifest should contain the approved Sutra header identity");
@@ -39,10 +39,10 @@ try {
     dark.indexOf("../avatars/sutra.png") === -1 &&
     light.indexOf("../avatars/sutra.png") === -1,
     "Both headers should embed the existing square Sutra icon");
-  assert(dark.indexOf("SUTRA") !== -1 && dark.indexOf("सूत्र") !== -1 &&
+  assert(dark.indexOf(">SŪTRA</text>") !== -1 && dark.indexOf("सूत्र") !== -1 &&
     dark.indexOf("thread / connecting line") !== -1,
     "Dark header should contain the approved identity text");
-  assert(light.indexOf("SUTRA") !== -1 && light.indexOf("सूत्र") !== -1 &&
+  assert(light.indexOf(">SŪTRA</text>") !== -1 && light.indexOf("सूत्र") !== -1 &&
     light.indexOf("thread / connecting line") !== -1,
     "Light header should contain the approved identity text");
 

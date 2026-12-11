@@ -37,7 +37,7 @@ authority to this repository.
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
 > **Owner:** Mānava
-> **Reviewers:** Dharma / Vidya / Sutra / Lekha / Raksha
+> **Reviewers:** Dharma / Vidyā / Sūtra / Lekha / Raksha
 > **Review cadence:** When the platform boundary, sandbox contract, or ownership changes
 > **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
 

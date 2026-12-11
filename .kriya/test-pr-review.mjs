@@ -51,6 +51,20 @@ test("accepts the linked current favorable review with normal header and CRLF", 
   assert.deepEqual(check([record]), { head, link: link(1), verdict: "APPROVE" });
 });
 
+test("accented specialist bylines preserve stable role arguments, header paths, and legacy blockers", () => {
+  for (const [role, display] of [["Sutra", "Sūtra"], ["Vidya", "Vidyā"]]) {
+    const options = { role, scope: "documentation" };
+    const prefix = `<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/${role.toLowerCase()}-github-dark.svg" alt="${display}">\n`;
+    const record = review(2, {
+      role: display, reviewScope: options.scope, verdict: "NO BLOCKING FINDINGS", prefix,
+    });
+    const legacy = changes(1, { role, reviewScope: options.scope });
+    assert.equal(check([record], 2, options).verdict, "NO BLOCKING FINDINGS");
+    assert.match(check([legacy, record], 2, options), /remain unresolved/);
+    assert.match(check([record], 2, { ...options, role: "Lekha" }), /not a current review/);
+  }
+});
+
 test("rejects missing evidence, missing link, or link to another PR", () => {
   assert.match(check([]), /not a current review/);
   assert.match(check([review(1)], 2), /not a current review/);

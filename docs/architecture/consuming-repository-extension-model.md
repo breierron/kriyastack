@@ -1,8 +1,8 @@
-![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../../assets/headers/sutra-wiki-light.svg)
+![SŪTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sūtra thread icon.](../../assets/headers/sutra-wiki-light.svg)
 
 # Consuming Repository Extension Model
 
-> **Role:** Sutra — coordination and discovery
+> **Role:** Sūtra — coordination and discovery
 > **Authenticated account:** @breierron
 > **Date:** 2026-12-09
 > **Contribution:** Defined the recommended first consumption contract, upstream learning loop, and manual dreaming-agent experiment with Dharma and Karma input.

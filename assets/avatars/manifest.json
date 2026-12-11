@@ -43,21 +43,21 @@
         "status": "current guidance",
         "dark": {
           "asset": "assets/headers/manava-github-dark.svg",
-          "alt": "MĀNAVA — human-owner role. A dark GitHub and comment header using the abstract Manava icon; project metaphor: discernment and human judgment.",
+          "alt": "MĀNAVA — human-owner role. A dark GitHub and comment header using the abstract Mānava icon; project metaphor: discernment and human judgment.",
           "surface": "GitHub/comment"
         },
         "light": {
           "asset": "assets/headers/manava-wiki-light.svg",
-          "alt": "MĀNAVA — human-owner role. A light Wiki and document header using the abstract Manava icon; project metaphor: discernment and human judgment.",
+          "alt": "MĀNAVA — human-owner role. A light Wiki and document header using the abstract Mānava icon; project metaphor: discernment and human judgment.",
           "surface": "Wiki/document"
         }
       }
     },
     "sutra": {
-      "label": "Sutra",
+      "label": "Sūtra",
       "asset": "assets/avatars/sutra.png",
-      "alt": "Sutra: a continuous teal thread weaving through four colored nodes.",
-      "description": "Calm and connective, Sutra coordinates Mānava-approved workflow and handoffs without making product or architecture decisions.",
+      "alt": "Sūtra: a continuous teal thread weaving through four colored nodes.",
+      "description": "Calm and connective, Sūtra coordinates Mānava-approved workflow and handoffs without making product or architecture decisions.",
       "visualPersonality": {
         "assetVersion": "1.0",
         "status": "current icon; study in progress",
@@ -101,7 +101,7 @@
       "headers": {
         "version": "1.0",
         "assetVersion": "1.0",
-        "name": "SUTRA",
+        "name": "SŪTRA",
         "script": "सूत्र",
         "definition": "thread / connecting line",
         "inspiration": "A thread that connects evidence, people, and decisions.",
@@ -109,12 +109,12 @@
         "sourceReviewed": "2026-12-07",
         "dark": {
           "asset": "assets/headers/sutra-github-dark.svg",
-          "alt": "SUTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sutra thread icon.",
+          "alt": "SŪTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sūtra thread icon.",
           "surface": "GitHub/comment"
         },
         "light": {
           "asset": "assets/headers/sutra-wiki-light.svg",
-          "alt": "SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sutra thread icon.",
+          "alt": "SŪTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sūtra thread icon.",
           "surface": "Wiki/document"
         },
         "reviewed": "2026-12-08",
@@ -204,10 +204,10 @@
       }
     },
     "vidya": {
-      "label": "Vidya",
+      "label": "Vidyā",
       "asset": "assets/avatars/vidya.png",
-      "alt": "Vidya: a teal magnifying glass and evidence diamonds above an open book.",
-      "description": "Vidya researches bounded technical questions and returns cited evidence and advisory analysis.",
+      "alt": "Vidyā: a teal magnifying glass and evidence diamonds above an open book.",
+      "description": "Vidyā researches bounded technical questions and returns cited evidence and advisory analysis.",
       "visualPersonality": {
         "assetVersion": "1.0",
         "scriptName": "विद्या",
@@ -221,7 +221,7 @@
       },
       "headers": {
         "version": "1.0",
-        "name": "VIDYA",
+        "name": "VIDYĀ",
         "script": "विद्या",
         "iast": "Vidyā",
         "definition": "dictionary gloss: knowledge, learning, science",
@@ -232,12 +232,12 @@
         "status": "current guidance",
         "dark": {
           "asset": "assets/headers/vidya-github-dark.svg",
-          "alt": "VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.",
+          "alt": "VIDYĀ विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidyā role icon; project metaphor: a lens and open book for evidence-based learning.",
           "surface": "GitHub/comment"
         },
         "light": {
           "asset": "assets/headers/vidya-wiki-light.svg",
-          "alt": "VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A light Wiki and document header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.",
+          "alt": "VIDYĀ विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A light Wiki and document header using the Vidyā role icon; project metaphor: a lens and open book for evidence-based learning.",
           "surface": "Wiki/document"
         }
       }
