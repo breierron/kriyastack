@@ -39,6 +39,8 @@ function parseRecord(comment, { head, prUrl, role, scope }) {
 
   const [byline, scopeLine, commitLine, verdictLine, actionLine, ...tail] = lines;
   if (!byline?.startsWith(`**${role}** — PR review`)) return null;
+  // An edit may have changed the scope or commit used to decide applicability.
+  if (comment.lastEditedAt !== null) return { unclear: true };
   const recordedScope = /^Scope: (.+)$/.exec(scopeLine)?.[1];
   const commit = /^Commit: (.+)$/.exec(commitLine)?.[1];
   if ((scopeName.test(recordedScope ?? "") && recordedScope !== scope) ||
@@ -62,7 +64,7 @@ function parseRecord(comment, { head, prUrl, role, scope }) {
       (verdict === blocking ? !action || action === "None" || resolves.length : action !== "None") ||
       !resolves.every(link => samePrLink(link, prUrl)) ||
       (tail.length && tail[0] !== "") || !Number.isFinite(time) ||
-      !imageMatches || comment.isMinimized !== false || comment.lastEditedAt !== null) {
+      !imageMatches || comment.isMinimized !== false) {
     return { unclear: true };
   }
   return { url: comment.url.toLowerCase(), time, verdict, resolves };

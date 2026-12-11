@@ -111,6 +111,14 @@ test("fails closed on ambiguities, edits, hidden reviews, and malformed fields",
   })]), /unclear/);
 });
 
+test("an edited change request cannot hide behind a different commit or scope", () => {
+  for (const edit of [{ commit: previous }, { reviewScope: "documentation" }]) {
+    const edited = { ...changes(2, edit), lastEditedAt: "2026-12-11T00:00:03Z" };
+    assert.match(check([review(1), edited]), /unclear/);
+    assert.match(check([review(1), edited, review(3)], 3), /unclear/);
+  }
+});
+
 test("reads all pages and fails closed on an incomplete snapshot or moving head", () => {
   const options = { repo, pr, role: "Dharma", scope, link: link(1) };
   const first = page([review(1)], head, true);

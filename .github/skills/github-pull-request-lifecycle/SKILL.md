@@ -167,11 +167,16 @@ The verifier checks the visible structured record, not its substance or a
 separate agent identity. It uses regular comments from the existing shared
 `@breierron` account, checks the current head and required role and scope,
 and will not let an old approval or unspecified resolution override a change
-request. If an applicable record is edited, minimized, ambiguous, or cannot
-be ordered, the check fails closed. If the review prose or other visible
-evidence contradicts the structured record, report **review not verified**
-and ask the reviewer to clarify. A passing result is a snapshot, not a merge
-gate, readiness label, formal review event, or authority to merge.
+request. An edited review record for the required role fails closed even if
+its current text names another scope or commit. Applicable records that are
+minimized, ambiguous, or cannot be ordered also fail closed. If reposting
+cannot clear the ambiguity, Sutra records the blocker on the PR and
+escalates it to Mānava without claiming that the review was verified. Do
+not delete or hide review history to get a passing check. If the review
+prose or other visible evidence contradicts the structured record, report
+**review not verified** and ask the reviewer to clarify. A passing result
+is a snapshot, not a merge gate, readiness label, formal review event, or
+authority to merge.
 
 ### Revision loop
 
