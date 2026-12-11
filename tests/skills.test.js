@@ -149,11 +149,37 @@ try {
         "Do not infer a state transition",
         "Judgment notes",
         "No Issue, PR, label, comment, dependency",
+        "every agent-only or ambiguous trigger",
+        "return the report and stop here; do not load the template",
+        "build the public draft from scratch",
+        "exact outgoing Markdown and every link",
+        "make zero Wiki writes",
+        "Only then return the entry link",
         "unaffected"
       ];
       for (var flowIndex = 0; flowIndex < flowTerms.length; flowIndex += 1) {
-        assertContains(text, flowTerms[flowIndex],
+        assertContains(text.toLowerCase(), flowTerms[flowIndex].toLowerCase(),
           "The flow-review skill should preserve bounded evidence guidance");
+      }
+      var standupTemplate = read("docs\\ceremonies\\standup-template.md");
+      var ceremoniesIndex = read("docs\\ceremonies\\wiki\\Ceremonies.md");
+      var standupsIndex = read("docs\\ceremonies\\wiki\\Standups.md");
+      var knowledgeModel = read("docs\\architecture\\knowledge-model.md");
+      assertContains(text, "../../../docs/ceremonies/standup-template.md",
+        "The skill should link directly to the template");
+      assertContains(knowledgeModel, "../ceremonies/standup-template.md",
+        "The knowledge model should link directly to the template");
+      assertContains(knowledgeModel, "/wiki/Ceremonies",
+        "The knowledge model should link to the public library");
+      assertContains(ceremoniesIndex, "/wiki/Standups", "The library should link to Standups");
+      assertContains(standupsIndex, "/wiki/Ceremonies", "Standups should link back to its library");
+      assertContains(standupsIndex, "## Entries", "Standups should provide an entry section");
+      var templateTerms = ["Scope:", "Snapshot:", "Key takeaway:", "Unknowns:",
+        "Flow / blockers:", "Possible next pull:", "Recorded decision:",
+        "Proposed next action:", "## Sources", "/wiki/Standups"];
+      for (var templateIndex = 0; templateIndex < templateTerms.length; templateIndex += 1) {
+        assertContains(standupTemplate, templateTerms[templateIndex],
+          "The template should preserve the shared core and standup fields");
       }
     }
     if (skills[index] === "diagram-authoring") {
