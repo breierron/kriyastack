@@ -18,6 +18,12 @@ merge authority. Dharma's architecture review and Karma's implementation
 attribution are specialist role conventions only; neither replaces Mānava's
 authority or authorizes a merge.
 
+For every Kriya agent acting as a PR reviewer, that reviewer's own
+[regular PR comment](../.github/skills/github-pull-request-lifecycle/SKILL.md#reviewer-owned-pr-record)
+is the record of their advisory review. Sutra verifies the comment for the
+required role, scope, and current commit before reporting the review complete.
+A specialist's review does not stand in for Dharma's required review.
+
 ## Authorship and provenance standard
 
 Repository documents and Wiki pages written or materially revised by a project

@@ -88,6 +88,9 @@ implementation, approval, or merge.
 - Validation evidence for links, examples, tests, or other checks actually run.
 - The result is advisory project-role content, not a GitHub review event or
   approval.
+- When acting as a PR reviewer, post your own
+  [reviewer-owned PR record](../skills/github-pull-request-lifecycle/SKILL.md#reviewer-owned-pr-record)
+  for the assigned documentation or provenance scope and give Sutra the link.
 
 ### Stopping conditions
 

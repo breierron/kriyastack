@@ -89,6 +89,18 @@ JSON is the first-experiment default because it needs no additional parser
 dependency and is easy to validate with Node.js. YAML remains a possible later
 choice if the consumer already uses it.
 
+### PR review record in a consumer
+
+When adopting the PR review workflow, use
+[`verify-pr-review.mjs`](../../.kriya/verify-pr-review.mjs) and the
+[PR lifecycle instructions](../../.github/skills/github-pull-request-lifecycle/SKILL.md#verify-before-reporting-review-complete)
+from the same pinned Kriya commit. Run with Node.js and authenticated GitHub
+CLI, passing the **consumer's** `OWNER/REPO`, PR number, required reviewer
+role and scope, and that reviewer's regular comment URL on the consumer PR.
+The script can be run directly from the pinned Kriya checkout; it does not
+read the consumer checkout or change GitHub records. The verifier currently
+recognizes Kriya's shared `@breierron` account, not a separate consumer account.
+
 ## Practical options
 
 | Option | Benefits | Costs and limitations |
