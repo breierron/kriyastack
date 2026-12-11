@@ -26,7 +26,7 @@ benefit that justifies additional cost, latency, complexity, and risk.
 > - Browser `localStorage` contains unencrypted personal workout and Strava-derived data — **unaffected**.
 > - GCP snapshot integrity metadata is not independently authenticated — **unaffected**.
 > - ADC permissions depend on the runtime environment and are not independently constrained by application code — **unaffected**.
-> **Owner:** Vidya
+> **Owner:** Vidyā
 > **Reviewers:** Dharma / Mānava
 > **Review cadence:** When related guidance changes, and at other defined review points
 > **Authority:** Mānava retains final product, architecture, publication, approval, and merge authority
@@ -37,8 +37,8 @@ Every agent needs a bounded purpose, inputs, tools, data access, outputs,
 limits, prohibited actions, stopping conditions, and escalation path.
 Coordination, implementation, review, and approval remain separate concerns.
 Delegation, assignment, passing tests, or another agent's review is not
-approval. Sutra coordinates, Dharma reviews, Karma implements approved work,
-Vidya researches, and Mānava retains final product, architecture, publication,
+approval. Sūtra coordinates, Dharma reviews, Karma implements approved work,
+Vidyā researches, and Mānava retains final product, architecture, publication,
 approval, and merge authority.
 
 ## Workflow design and human oversight

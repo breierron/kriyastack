@@ -26,7 +26,7 @@ the responsible role records:
 - the sources checked, with links or named references; and
 - whether a material discrepancy requires a separate reconciliation Issue.
 
-**Sutra** is responsible for recording the checkpoint in the status guidance
+**Sūtra** is responsible for recording the checkpoint in the status guidance
 and coordinating any follow-up Issue. The implementing role supplies the
 evidence from the completed work; this does not transfer approval or merge
 authority from Ron.
@@ -44,7 +44,7 @@ The Wiki page **Kriya Stack Completion Roadmap** records this checkpoint:
   and merged PR #63
 - **Result:** the page remains the #48 reconciliation baseline; this checkpoint
   is appended without duplicating its inventory or roadmap reconciliation.
-- **Responsible role:** Sutra
+- **Responsible role:** Sūtra
 
 The Wiki is a separately published artifact. Its publication commit is
 recorded in the Issue #50 pull request evidence.

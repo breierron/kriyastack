@@ -1,6 +1,6 @@
 # GitHub role attribution and formal review limits
 
-![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
+![SŪTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sūtra thread icon.](../assets/headers/sutra-wiki-light.svg)
 
 This is the canonical repository guidance for agent role attribution on GitHub.
 Role labels and approved avatar images identify the project role speaking; they
@@ -20,7 +20,7 @@ authority or authorizes a merge.
 
 For every Kriya agent acting as a PR reviewer, that reviewer's own
 [regular PR comment](../.github/skills/github-pull-request-lifecycle/SKILL.md#reviewer-owned-pr-record)
-is the record of their advisory review. Sutra verifies the comment for the
+is the record of their advisory review. Sūtra verifies the comment for the
 required role, scope, and current commit before reporting the review complete.
 A specialist's review does not stand in for Dharma's required review.
 
@@ -85,7 +85,10 @@ matches the publishing surface for repository and Wiki documents:
 
 The image is supplemental: meaningful `alt` text must identify the role, and
 the nearby Markdown role label must remain understandable without images. Use
-the exact manifest alt text. The wide dark header is the standard
+the exact manifest alt text. Use Mānava, Sūtra, and Vidyā for display names;
+keep the existing selectors, filenames, and asset URLs unchanged. Older
+posts keep their original text and markup, but images fetched from a shared
+URL on `main` can show the refreshed header. The wide dark header is the standard
 GitHub/comment byline; use the direct square PNG only as a rendering fallback.
 Do not imply that a role label changes the authenticated account, approval,
 formal-review, or merge boundaries.

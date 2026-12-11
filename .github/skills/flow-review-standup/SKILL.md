@@ -166,8 +166,8 @@ unknowns and timestamps, proposed next actions are stated, and the Wiki
 result is reported. Beyond the explicit #170 publication boundary, the report
 does not authorize scope, policy, publication, architecture, handoff, merge, or
 other consequential action. Mānava retains final product, architecture,
-approval, and merge authority; Sutra may coordinate already-bounded routine
-transitions, and Dharma, Karma, Vidya, and future candidate agents retain
+approval, and merge authority; Sūtra may coordinate already-bounded routine
+transitions, and Dharma, Karma, Vidyā, and future candidate agents retain
 their repository-defined specialist boundaries.
 
 This skill relates records without replacing them: roadmap and milestone

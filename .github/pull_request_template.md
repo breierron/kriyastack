@@ -32,7 +32,7 @@
 ## Review routing and evidence
 
 - Completed Dharma review: required; status:
-- Lekha, Raksha, or Vidya: applicable specialist and status, or risk-based
+- Lekha, Raksha, or Vidyā: applicable specialist and status, or risk-based
   reason they were not needed:
 - Historical Issues/comments preserved and not retroactively rewritten:
 

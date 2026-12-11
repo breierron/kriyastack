@@ -1,6 +1,6 @@
-# Sutra visual-personality study and identity drift proposal
+# Sūtra visual-personality study and identity drift proposal
 
-![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
+![SŪTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sūtra thread icon.](../assets/headers/sutra-wiki-light.svg)
 
 This proposal explains how the project can evolve role visuals without
 changing role authority or silently replacing approved assets.
@@ -32,7 +32,7 @@ later studies add enough recognition to justify new assets.
 entry for [सूत्र / sūtra](https://sanskrit.uohyd.ac.in/SKT/MW/301.html)
 (accessed and reviewed 2026-12-07).
 
-**Status:** proposal and current Sutra guidance
+**Status:** proposal and current Sūtra guidance
 
 **Uncertainty and limits:** No new image, agent, automation, image generator,
 or automatic rewrite is created here. The dictionary source supports the
@@ -44,7 +44,9 @@ not as a claim of ownership or authenticity.
 concepts remain proposals. Ron retains product, architecture, approval,
 publication, and merge authority.
 
-## 1. Sutra visual-personality study
+<a name="1-sutra-visual-personality-study"></a>
+
+## 1. Sūtra visual-personality study
 
 “Facial personality” here means a consistent, human-readable visual character
 expressed through geometry, expression, color, posture, symbolism, and
@@ -60,7 +62,7 @@ These traits should remain recognizable across versions and surfaces:
   coordination, not command or status.
 - **Calm legibility:** a restrained composition works at small sizes and does
   not depend on a facial likeness.
-- **Role boundary:** the visual can identify Sutra's coordinating role, but
+- **Role boundary:** the visual can identify Sūtra's coordinating role, but
   cannot imply approval, architecture authority, formal review, or merge power.
 - **Canonical anchor:** `assets/avatars/sutra.png` remains the stable square
   icon unless a separately approved change says otherwise.
@@ -84,7 +86,7 @@ This Issue deliberately stops before image creation:
 
 | Version | Status | Intent |
 | --- | --- | --- |
-| `1.0` | Current | Existing 512×512 square Sutra icon and the #95 dark/light headers. |
+| `1.0` | Current | Existing 512×512 square Sūtra icon and the #95 dark/light headers. |
 | `1.1-concept` | Proposal; no asset | Study a restrained thread-and-node character treatment while retaining `1.0` as the canonical icon. |
 | `1.2+` | Deferred | Only a separately approved concept may become an asset, with rationale, review date, accessible text, and preserved history. |
 
@@ -103,7 +105,7 @@ auto-publish, or automatically replace an image.
 
 The manifest records:
 
-- Latin label: **Sutra**;
+- Latin label: **Sūtra**;
 - Devanagari form: **सूत्र**;
 - transliteration: **sūtra**;
 - working meaning: **thread / connecting line**; and
@@ -120,7 +122,7 @@ source and human review.
 
 `assets/avatars/manifest.json` remains backward-compatible: existing consumers
 can continue reading `manifest.roles[role].label`, `asset`, `alt`, and
-`description`. The additive `identityModel` and Sutra `visualPersonality`
+`description`. The additive `identityModel` and Sūtra `visualPersonality`
 metadata define a path for future entries.
 
 Each future visual entry should keep, at minimum:
@@ -183,7 +185,7 @@ produce a clean result.
 
 Humans decide whether to accept a concept, change an asset, revise language,
 retire a version, or open follow-up work. Ron retains approval and merge
-authority; Dharma remains the architecture/engineering reviewer; Sutra
+authority; Dharma remains the architecture/engineering reviewer; Sūtra
 coordinates; Karma may implement approved changes. The checker would not replace
 any of those roles.
 
@@ -191,7 +193,7 @@ Visual identity drift is distinct from documentation drift, code-quality
 reporting, architecture review, and a formal GitHub review. A labelled role
 report remains advisory evidence.
 
-**Recommendation:** adopt this Sutra study and manifest shape as current
+**Recommendation:** adopt this Sūtra study and manifest shape as current
 guidance, defer new images until a later approved concept is selected, and
 defer implementation until its bounded read-only contract is separately
 approved.

@@ -1,6 +1,6 @@
 # Current-agent visual headers
 
-![SUTRA सूत्र — thread / connecting line. A light Wiki and document header using the existing square Sutra icon.](../assets/headers/sutra-wiki-light.svg)
+![SŪTRA सूत्र — thread / connecting line. A light Wiki and document header using the Sūtra thread icon.](../assets/headers/sutra-wiki-light.svg)
 
 This document records the current wide header set and the rules for using it
 on GitHub comments and repository or Wiki documents.
@@ -57,10 +57,10 @@ and `description`.
 | Role | Devanāgarī / IAST | Dictionary gloss | Project metaphor | Dark | Light |
 | --- | --- | --- | --- | --- | --- |
 | Mānava | — | abstract human-owner role | Discernment and human judgment without depicting a literal person. | [GitHub](../assets/headers/manava-github-dark.svg) | [Wiki](../assets/headers/manava-wiki-light.svg) |
-| Sutra | सूत्र / Sūtra | thread, cord; concise rule or framework | Connects guidance, evidence, and workflow into a usable thread. | [GitHub](../assets/headers/sutra-github-dark.svg) | [Wiki](../assets/headers/sutra-wiki-light.svg) |
+| Sūtra | सूत्र / Sūtra | thread, cord; concise rule or framework | Connects guidance, evidence, and workflow into a usable thread. | [GitHub](../assets/headers/sutra-github-dark.svg) | [Wiki](../assets/headers/sutra-wiki-light.svg) |
 | Dharma | धर्म / Dharma | order, rule, duty, virtue, justice; essential quality | A balanced axis for principled review. | [GitHub](../assets/headers/dharma-github-dark.svg) | [Wiki](../assets/headers/dharma-wiki-light.svg) |
 | Karma | कर्म / Karma (lemma karman) | action, work, deed, function, duty, practice | Ascending steps turn approved intent into tested work. | [GitHub](../assets/headers/karma-github-dark.svg) | [Wiki](../assets/headers/karma-wiki-light.svg) |
-| Vidya | विद्या / Vidyā | knowledge, learning, science | A lens and open book connect learning with checked evidence. | [GitHub](../assets/headers/vidya-github-dark.svg) | [Wiki](../assets/headers/vidya-wiki-light.svg) |
+| Vidyā | विद्या / Vidyā | knowledge, learning, science | A lens and open book connect learning with checked evidence. | [GitHub](../assets/headers/vidya-github-dark.svg) | [Wiki](../assets/headers/vidya-wiki-light.svg) |
 | Raksha | रक्षा / Rakṣā | protection, preservation, guarding, care | A shield marks quality boundaries without promising security. | [GitHub](../assets/headers/raksha-github-dark.svg) | [Wiki](../assets/headers/raksha-wiki-light.svg) |
 | Lekha | लेखा / Lekhā | line, stroke, writing, delineation, mark | Open pages and lines make guidance traceable and navigable. | [GitHub](../assets/headers/lekha-github-dark.svg) | [Wiki](../assets/headers/lekha-wiki-light.svg) |
 
@@ -74,7 +74,7 @@ not imply human identity or authority. The current header assets are version
 `1.0`; material changes should preserve the prior path and record a new
 version, rationale, source/review date, status, and usage.
 
-The existing Sutra headers remain unchanged and discoverable. No unrelated
+The Sūtra headers remain discoverable at their existing paths. No unrelated
 documents were migrated.
 
 ## Read-only consistency drift path

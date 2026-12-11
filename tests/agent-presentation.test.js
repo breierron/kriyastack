@@ -23,7 +23,7 @@ try {
   for (i = 0; i < expectedAgents.length; i += 1) {
     agent = expectedAgents[i];
     guidance = readText(".github\\agents\\" + agent + ".agent.md");
-    assert(guidance.indexOf("[Agent: " + agent.charAt(0).toUpperCase() + agent.substring(1) + "]") !== -1,
+    assert(guidance.indexOf("[Agent: " + manifest.roles[agent].label + "]") !== -1,
       agent + " CLI guidance should identify the role in text");
     assert(guidance.indexOf("role-attribution.md") !== -1,
       agent + " guidance should link the canonical role-attribution guidance");

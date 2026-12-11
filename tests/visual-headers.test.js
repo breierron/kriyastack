@@ -87,8 +87,8 @@ try {
     manifest.roles.manava.visualPersonality.assetVersion === "1.0" &&
     manifest.roles.manava.visualPersonality.authorityBoundary,
     "Manava must have versioned visual metadata and an authority boundary");
-  assert(manifest.roles.manava.headers.dark.alt.indexOf("abstract Manava icon") !== -1 &&
-    manifest.roles.manava.headers.light.alt.indexOf("abstract Manava icon") !== -1,
+  assert(manifest.roles.manava.headers.dark.alt.indexOf("abstract Mānava icon") !== -1 &&
+    manifest.roles.manava.headers.light.alt.indexOf("abstract Mānava icon") !== -1,
     "Manava headers must preserve accessible abstract-role descriptions");
   assert(fso.FileExists(fso.BuildPath(repositoryRoot, manifest.roles.manava.headers.dark.asset)) &&
     fso.FileExists(fso.BuildPath(repositoryRoot, manifest.roles.manava.headers.light.asset)),

@@ -110,7 +110,7 @@ changes. Propose remediation in a separate approved Issue or pull request.
 
 ## Review handoff and revisions
 
-After Karma creates or updates an implementation pull request, Sutra routes
+After Karma creates or updates an implementation pull request, Sūtra routes
 Dharma review of the current revision before presenting it to Mānava. Dharma is
 the architecture and engineering review role, not the human approver.
 
@@ -146,7 +146,7 @@ fresh review even if an earlier review was favorable.
 
 ### Verify before reporting review complete
 
-Sutra takes the reviewer's comment link and checks the live PR before
+Sūtra takes the reviewer's comment link and checks the live PR before
 reporting review complete or sending the PR to Mānava. With Node.js and an
 authenticated `gh`, run (substitute the actual PR and comment link):
 
@@ -155,8 +155,9 @@ node .kriya/verify-pr-review.mjs OWNER/REPO PR Dharma architecture-and-engineeri
 ```
 
 For a specialist, pass the expected role and assigned scope, not values
-inferred from the candidate comment. The check reads GitHub only. Exit `0`
-reports `review verified` with the effective favorable verdict, head SHA,
+inferred from the candidate comment. The verifier's role arguments remain
+`Sutra` and `Vidya` for the Sūtra and Vidyā bylines. The check reads GitHub only.
+Exit `0` reports `review verified` with the effective favorable verdict, head SHA,
 and comment link. Exit `1` reports `review not verified`: don't report the PR
 ready. Route missing posting, stale records, or unclear results back to the
 reviewer for posting or re-review. If the reviewer cannot post, do not
@@ -170,7 +171,7 @@ and will not let an old approval or unspecified resolution override a change
 request. An edited review record for the required role fails closed even if
 its current text names another scope or commit. Applicable records that are
 minimized, ambiguous, or cannot be ordered also fail closed. If reposting
-cannot clear the ambiguity, Sutra records the blocker on the PR and
+cannot clear the ambiguity, Sūtra records the blocker on the PR and
 escalates it to Mānava without claiming that the review was verified. Do
 not delete or hide review history to get a passing check. If the review
 prose or other visible evidence contradicts the structured record, report

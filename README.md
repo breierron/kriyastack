@@ -50,7 +50,7 @@ navigation proposal is recorded in
 | Authorship and provenance | [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md) | Issue #94 pilot; reusable standard and read-only drift check |
 | Issue writing | [Issue lifecycle skill](.github/skills/github-issue-lifecycle/SKILL.md#capture-and-refine), [Make a change](.github/ISSUE_TEMPLATE/implementation.md), [Research or decide](.github/ISSUE_TEMPLATE/research.md) | Optional templates for changes and for answers or recommendations |
 | Change-impact workflow | [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md), [pull-request template](.github/pull_request_template.md) | Current checklist for implementation-bearing Issues and pull requests |
-| Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sutra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
+| Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sūtra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
 | Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
 | Historical consuming application | [Wiki application history](https://github.com/breierron/kriyastack/wiki/60-Kriya-Stack-Application-History) and related decision records | Preserved history; no current runtime |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
@@ -110,8 +110,8 @@ requests should reference the relevant GitHub Issue (for example,
 work remains after merge). See [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md)
 for the four impact decisions and role responsibilities.
 
-For ordinary project work, Mānava's default entry point is Sutra. Mānava brings work
-to Sutra, who coordinates handoffs to Dharma, Karma, and other specialists when
+For ordinary project work, Mānava's default entry point is Sūtra. Mānava brings work
+to Sūtra, who coordinates handoffs to Dharma, Karma, and other specialists when
 their roles apply; direct specialist conversations are for unique use cases.
 Mānava remains the human owner with final product, architecture, and merge
 authority.
@@ -173,30 +173,30 @@ These role names are project metaphors:
 
 These are project-specific role metaphors, not literal translations or claims
 about Sanskrit or religious doctrine. **Mānava** is the human-owner label;
-Sutra suggests the thread connecting work; Dharma represents principled
+Sūtra suggests the thread connecting work; Dharma represents principled
 architecture and engineering review; Karma represents intentional action; and
-Vidya represents learning and evidence-based knowledge.
+Vidyā represents learning and evidence-based knowledge.
 
-The initial roster has four core agents: **Sutra**, **Vidya**, **Dharma**, and
+The initial roster has four core agents: **Sūtra**, **Vidyā**, **Dharma**, and
 **Karma**. Together they cover coordination, research, architecture and
 engineering review, and implementation.
 
-<img src="assets/headers/manava-github-dark.svg" width="640" alt="MĀNAVA — human-owner role. A dark GitHub and comment header using the abstract Manava icon; project metaphor: discernment and human judgment.">
+<img src="assets/headers/manava-github-dark.svg" width="640" alt="MĀNAVA — human-owner role. A dark GitHub and comment header using the abstract Mānava icon; project metaphor: discernment and human judgment.">
 
 Mānava is the abstract human-owner role for product, architecture, approval,
 and merge authority. The authenticated account and approval record remain
 explicit as `@breierron`; this is a project metaphor, not a separate account
 or identity.
 
-<img src="assets/headers/sutra-github-dark.svg" width="640" alt="SUTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sutra thread icon.">
+<img src="assets/headers/sutra-github-dark.svg" width="640" alt="SŪTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sūtra thread icon.">
 
-Calm and connective, Sutra coordinates workflow and GitHub work tracking. Sutra
+Calm and connective, Sūtra coordinates workflow and GitHub work tracking. Sūtra
 captures and refines requests as bounded Issues, then routes implementation
 only after Mānava explicitly approves the scope through the authenticated
-`@breierron` account. Sutra keeps progress visible through Issues and pull
-requests. Sutra does not make product or architecture decisions, implement
+`@breierron` account. Sūtra keeps progress visible through Issues and pull
+requests. Sūtra does not make product or architecture decisions, implement
 application code, approve its own work, or merge pull requests. See
-[Sutra's repository guidance](.github/agents/sutra.agent.md).
+[Sūtra's repository guidance](.github/agents/sutra.agent.md).
 
 <img src="assets/headers/dharma-github-dark.svg" width="640" alt="DHARMA धर्म — Dharma. Dictionary gloss: order, rule, duty, virtue, justice, essential quality. A dark GitHub and comment header using the Dharma role icon; project metaphor: a balanced axis for principled review.">
 
@@ -210,12 +210,15 @@ Practical and iterative, Karma implements approved work as focused, tested
 changes without expanding its scope. See
 [Karma's repository guidance](.github/agents/karma.agent.md).
 
-<img src="assets/headers/vidya-github-dark.svg" width="640" alt="VIDYA विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidya role icon; project metaphor: a lens and open book for evidence-based learning.">
+<img src="assets/headers/vidya-github-dark.svg" width="640" alt="VIDYĀ विद्या — Vidyā. Dictionary gloss: knowledge, learning, science. A dark GitHub and comment header using the Vidyā role icon; project metaphor: a lens and open book for evidence-based learning.">
 
-Vidya is the advisory technical research specialist for bounded, task-relevant
-questions. Vidya uses current repository context and authoritative sources to
+Vidyā is the advisory technical research specialist for bounded, task-relevant
+questions. Vidyā uses current repository context and authoritative sources to
 return cited evidence and uncertainty, without implementing code or making
-decisions. See [Vidya's repository guidance](.github/agents/vidya.agent.md).
+decisions. See [Vidyā's repository guidance](.github/agents/vidya.agent.md).
+
+Role display names do not change the CLI selectors: start Sūtra with
+`copilot --agent sutra` and Vidyā with `copilot --agent vidya`.
 
 <img src="assets/headers/raksha-github-dark.svg" width="640" alt="RAKSHA रक्षा — Rakṣā. Dictionary gloss: protection, preservation, guarding, care. A dark GitHub and comment header using the Raksha role icon; project metaphor: a shield marking quality boundaries without promising security.">
 
@@ -236,7 +239,7 @@ are not required participants in the initial lifecycle and should be activated
 only through a separately approved scope when the repository demonstrates a
 clear need for their responsibilities.
 
-- **Vidya** is the advisory technical research specialist for bounded,
+- **Vidyā** is the advisory technical research specialist for bounded,
   task-relevant questions. Request it through explicit Copilot-orchestrated
   delegation; its repository guidance is in `.github/agents/vidya.agent.md`.
 - An **independent QA/test role** is planned for future work, but does not
@@ -246,8 +249,8 @@ clear need for their responsibilities.
   manifest entries, avatar assets, or agent guidance in this experiment.
 
 Reflection and learning are responsibilities of the existing roster rather
-than new agents. Vidya gathers and verifies evidence, Lekha checks
-documentation, Raksha checks quality and false positives, and Sutra
+than new agents. Vidyā gathers and verifies evidence, Lekha checks
+documentation, Raksha checks quality and false positives, and Sūtra
 coordinates the pass and records accepted follow-up. Dharma interprets
 architecture implications, Karma implements approved work, and Mānava retains
 priority and approval authority.
@@ -260,14 +263,14 @@ text, and concise description. The manifest includes the four core roles and
 the optional candidate roles. See `assets/avatars/README.md` for provenance and
 reuse status; do not make duplicate artwork for future use such as #13.
 
-The approved Sutra header variants reuse `assets/avatars/sutra.png`: the dark
+The approved Sūtra header variants reuse `assets/avatars/sutra.png`: the dark
 [GitHub/comment header](assets/headers/sutra-github-dark.svg) and the light
 [Wiki/document header](assets/headers/sutra-wiki-light.svg). Their identity
 text, accessibility metadata, review date, and usage record are kept in the
 manifest.
 
 Issue #98 adds matching dark GitHub/comment and light Wiki/document headers for
-Dharma, Karma, Vidya, Raksha, and Lekha. The complete set of defined roles and
+Dharma, Karma, Vidyā, Raksha, and Lekha. The complete set of defined roles and
 its source,
 version, accessibility, authority, and read-only consistency notes are documented
 in [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md).
@@ -280,7 +283,7 @@ Issue #94 adds a text-first authorship and provenance standard for new or
 materially revised repository documents and Wiki pages. The complete pilot is
 [`docs/issue-94-authorship-standard.md`](docs/issue-94-authorship-standard.md).
 It preserves historical records, does not claim private chain-of-thought, and
-does not migrate existing documents without separate approval. Sutra's
+does not migrate existing documents without separate approval. Sūtra's
 dark GitHub/comment and light Wiki/document headers are recorded in
 [`assets/avatars/manifest.json`](assets/avatars/manifest.json) and reuse the
 existing square icon; their use is governed by the canonical
@@ -341,7 +344,7 @@ preserve the repository's exact presentation examples.
 
   Repository and Wiki documents should instead use the matching light
   `*-wiki-light.svg` header. For example, this README's role guidance uses the
-  light Sutra header in [`docs/role-attribution.md`](docs/role-attribution.md),
+  light Sūtra header in [`docs/role-attribution.md`](docs/role-attribution.md),
   followed by readable provenance text. Headers supplement, rather than
   replace, the existing square avatars and text labels.
 

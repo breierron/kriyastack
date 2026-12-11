@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 
 const roles = ["Dharma", "Karma", "Lekha", "Raksha", "Sutra", "Vidya"];
+const displayNames = new Map([["Sutra", "Sūtra"], ["Vidya", "Vidyā"]]);
 const sha = /^[0-9a-f]{40}$/;
 const repository = /^[\w-]+\/[\w.-]+$/;
 const number = /^[1-9]\d*$/;
@@ -38,7 +39,9 @@ function parseRecord(comment, { head, prUrl, role, scope }) {
   }
 
   const [byline, scopeLine, commitLine, verdictLine, actionLine, ...tail] = lines;
-  if (!byline?.startsWith(`**${role}** — PR review`)) return null;
+  const displayName = displayNames.get(role);
+  const bylines = (displayName ? [role, displayName] : [role]).map(name => `**${name}** — PR review`);
+  if (!bylines.some(prefix => byline?.startsWith(prefix))) return null;
   // An edit may have changed the scope or commit used to decide applicability.
   if (comment.lastEditedAt !== null) return { unclear: true };
   const recordedScope = /^Scope: (.+)$/.exec(scopeLine)?.[1];
@@ -59,7 +62,7 @@ function parseRecord(comment, { head, prUrl, role, scope }) {
   const roleId = role.toLowerCase();
   const imageMatches = !image || image[1] === `${root}/headers/${roleId}-github-dark.svg` ||
     image[1] === `${root}/avatars/${roleId}.png`;
-  if (byline !== `**${role}** — PR review` || recordedScope !== scope || commit !== head ||
+  if (!bylines.includes(byline) || recordedScope !== scope || commit !== head ||
       (verdict !== blocking && !favorable.includes(verdict)) ||
       (verdict === blocking ? !action || action === "None" || resolves.length : action !== "None") ||
       !resolves.every(link => samePrLink(link, prUrl)) ||
