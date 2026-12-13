@@ -47,7 +47,7 @@ should not be included. Use only the optional prompts that fit:
 
 ### Security
 
-- Initial Security Review findings that may apply:
+- Security areas that may be affected (browser storage, GCP snapshot integrity, ADC/runtime permissions):
 - Planned status for each: addressed / deferred / unaffected
 - Reason for unaffected or not applicable:
 

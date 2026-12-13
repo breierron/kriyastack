@@ -8,14 +8,10 @@ to the approved Issues that produced it.
 
 ## Current documents
 
-- [Current Kriya Stack and Sandbox Boundary](current-stack-and-sandbox-boundary.md) —
-  current ownership and repository boundary for Kriya Stack and the planned
-  Trivia Game Sandbox.
+- [Kriya Stack and Consuming Project Boundary](current-stack-and-sandbox-boundary.md) —
+  current ownership and repository boundary.
 - [Kriya-Local Standup Trail Contract](ceremony-trail-contract.md) —
   standup-focused evidence format and offline validator under Issue #133.
-- [Consuming Repository Extension Model](consuming-repository-extension-model.md) —
-  approved proposal for the first guidance contract, upstream learning loop,
-  and manual dreaming-agent experiment under Issue #130.
 - [Agentic Workflow Boundaries](agentic-workflow-boundaries.md) — durable
   principles for agentic engineering workflows.
 - [Knowledge Model](knowledge-model.md) — layers of project knowledge and
@@ -25,8 +21,13 @@ to the approved Issues that produced it.
 
 - [Architecture to Issues and Pull Requests](../process/architecture-to-issues.md)
   — how architecture becomes approved, reviewable work.
-- [Issue #114](https://github.com/breierron/kriyastack/issues/114) — current
-  architecture and sandbox-boundary decision.
+- [Start with your first task](../../README.md#start-with-your-first-task)
+  — the short path to a real Issue, not a prerequisite reading list.
 
-Historical proposals remain linked from the current documents and are not
-silently rewritten or treated as current authority.
+## Historical reference
+
+- [Issue #114](https://github.com/breierron/kriyastack/issues/114) — original
+  boundary decision and its planned sandbox context.
+- [Consuming Repository Extension Model](consuming-repository-extension-model.md) —
+  Issue #130's approved proposal for a manual experiment, preserved as
+  recorded. Its experiment steps are not current startup guidance.

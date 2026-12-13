@@ -17,7 +17,7 @@ function assertContains(text, expected, message) {
 }
 
 try {
-  var commonFiles = [
+  var workflowFiles = [
     "README.md",
     ".github\\skills\\github-issue-lifecycle\\SKILL.md",
     ".github\\skills\\github-pull-request-lifecycle\\SKILL.md",
@@ -25,15 +25,25 @@ try {
     ".github\\agents\\sutra.agent.md",
     ".github\\agents\\dharma.agent.md"
   ];
+  var activeFiles = workflowFiles.concat([
+    ".github\\ISSUE_TEMPLATE\\implementation.md",
+    ".github\\pull_request_template.md",
+    "docs\\architecture\\agentic-workflow-boundaries.md",
+    "docs\\architecture\\current-stack-and-sandbox-boundary.md",
+    "docs\\architecture\\knowledge-model.md",
+    "docs\\process\\architecture-to-issues.md",
+    "docs\\process\\change-impact-checklists.md",
+    "docs\\process\\cost-aware-workflows.md",
+    "docs\\process\\feedback-loops.md",
+    "docs\\process\\github-copilot.md"
+  ]);
   var requiredText = [
-    "Initial Security Review",
-    "localStorage",
+    "browser storage",
     "GCP snapshot integrity",
-    "ADC permissions",
+    "ADC/runtime permissions",
     "addressed",
     "deferred",
     "unaffected",
-    "runtime",
     "IAM",
     "credential",
     "cryptograph",
@@ -42,19 +52,31 @@ try {
   var index;
   var text;
 
-  for (index = 0; index < commonFiles.length; index += 1) {
-    text = read(commonFiles[index]);
+  for (index = 0; index < workflowFiles.length; index += 1) {
+    text = read(workflowFiles[index]);
     for (var requiredIndex = 0; requiredIndex < requiredText.length; requiredIndex += 1) {
-      assertContains(text, requiredText[requiredIndex],
-        commonFiles[index] + " should preserve the security guidance contract");
+      assertContains(text.toLowerCase(), requiredText[requiredIndex].toLowerCase(),
+        workflowFiles[index] + " should preserve the security guidance contract");
     }
-    assert(text.indexOf("Security-Review") >= 0,
-      commonFiles[index] + " should preserve the existing Wiki target spelling in its URL");
+    if (workflowFiles[index] !== "README.md") {
+      assertContains(text, "README.md#security-boundaries-for-future-work",
+        workflowFiles[index] + " should point to the current security checks");
+    }
+  }
+
+  for (index = 0; index < activeFiles.length; index += 1) {
+    text = read(activeFiles[index]);
+    assert(!/50-Kriya-Stack-Security|51-Kriya-Stack-Security|Initial Security Review|Strava|workout/i.test(text),
+      activeFiles[index] + " should not point to deleted Wiki pages or use retired app findings as guidance");
   }
 
   text = read("README.md");
-  assertContains(text, "three medium-severity findings",
-    "README should summarize the three findings");
+  assertContains(text, "in `localStorage`, and how is it protected?",
+    "README should ask how sensitive browser data is protected");
+  assertContains(text, "authenticated independently of the snapshot",
+    "README should check independent authentication of snapshot integrity metadata");
+  assertContains(text, "Application Default Credentials (ADC), and what limits them?",
+    "README should check the runtime identity and its permission limits");
   assertContains(text, "This guidance does not authorize changes",
     "README should exclude remediation and infrastructure changes");
 

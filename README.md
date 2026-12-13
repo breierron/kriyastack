@@ -7,12 +7,23 @@ working together on reviewable software. It provides the guidance, roles,
 approval gates, Issues, pull requests, skills, and decision records that turn an
 idea into a bounded implementation without silently expanding the work.
 
-Historical workout-application, Strava, browser-storage, GCP, and deployment
-context remains documented in the Wiki and decision records. The prototype
-runtime and its tests are not part of the current Kriya Stack repository.
-
 The name *Kriya* reflects intentional action. *Stack* reflects the layered
 engineering capabilities and reusable project guidance that can grow over time.
+
+## Start with your first task
+
+1. Read the [Kriya Stack boundary](#kriya-stack-boundary) below and the local
+   guidance in the repository where the work belongs.
+2. Describe one useful outcome for the project in an Issue there. Give it
+   observable acceptance criteria and constraints. The
+   [Issue templates](#writing-issues) are optional.
+3. Use the [Issue approval gate](#issue-approval-gate) before implementation,
+   then follow the [development workflow](#development-workflow) for validation,
+   review, and human merge. Read the relevant agent profile or skill when you
+   reach that step.
+
+The documentation map is a reference, not a reading checklist. Starting a
+project does not require a legacy sandbox run or the #160 post-merge check.
 
 ## Kriya Stack boundary
 
@@ -25,9 +36,7 @@ The Kriya Stack boundary covers the reusable engineering platform:
 
 Consuming applications sit outside that boundary. They may use the platform's
 workflow and guidance, but their UI, domain behavior, data formats, runtime,
-persistence, integrations, and deployment are application concerns. The former
-workout prototype is retained only as historical context; its runtime files
-were removed under [Issue #122](https://github.com/breierron/kriyastack/issues/122).
+persistence, integrations, and deployment are application concerns.
 
 ## Repository documentation map
 
@@ -39,8 +48,7 @@ navigation proposal is recorded in
 | Area | Repository location | Status and use |
 | --- | --- | --- |
 | Identity, boundary, and workflow | This README | Current repository orientation |
-| Current architecture and sandbox boundary | [`docs/architecture/current-stack-and-sandbox-boundary.md`](docs/architecture/current-stack-and-sandbox-boundary.md) | Current ownership and repository-boundary decision |
-| Consuming repository extension model | [`docs/architecture/consuming-repository-extension-model.md`](docs/architecture/consuming-repository-extension-model.md) | Issue #130 proposal for guidance consumption, upstream learning, and a manual dreaming-agent experiment |
+| Kriya Stack and consuming projects | [Architecture boundary](docs/architecture/current-stack-and-sandbox-boundary.md) | Current ownership and repository-boundary decision |
 | Architecture document index | [`docs/architecture/`](docs/architecture/) | Current architecture guidance and related delivery links |
 | Role attribution and formal-review limits | [`docs/role-attribution.md`](docs/role-attribution.md) | Canonical current guidance |
 | Agent roles | [`.github/agents/`](.github/agents/) | Current role-specific operating guidance |
@@ -51,16 +59,23 @@ navigation proposal is recorded in
 | Issue writing | [Issue lifecycle skill](.github/skills/github-issue-lifecycle/SKILL.md#capture-and-refine), [Make a change](.github/ISSUE_TEMPLATE/implementation.md), [Research or decide](.github/ISSUE_TEMPLATE/research.md) | Optional templates for changes and for answers or recommendations |
 | Change-impact workflow | [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md), [pull-request template](.github/pull_request_template.md) | Current checklist for implementation-bearing Issues and pull requests |
 | Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sūtra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
-| Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
-| Historical consuming application | [Wiki application history](https://github.com/breierron/kriyastack/wiki/60-Kriya-Stack-Application-History) and related decision records | Preserved history; no current runtime |
+| Security awareness | [Security boundaries for future work](#security-boundaries-for-future-work) | Current checks; remediation requires separate approval |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
 
 The proposed Wiki bands remain navigation guidance rather than a new authority
 layer: **00** home, **10** principles, **30** architecture and decisions,
-**40** workflow and roadmaps, **50** security records, **60** application
+**40** workflow and roadmaps, **60** application
 history, and **70** proposals. Historical records, proposals, and application
 material must retain their dates, status, and provenance rather than being
 presented as current Kriya Stack commitments.
+
+### Optional history
+
+The [Wiki application history](https://github.com/breierron/kriyastack/wiki/60-Kriya-Stack-Application-History)
+preserves the retired prototype; [Issue #122](https://github.com/breierron/kriyastack/issues/122)
+records removal of its runtime and tests. The
+[architecture index](docs/architecture/README.md#historical-reference)
+links to earlier experiments for provenance, not as startup steps.
 
 ## Engineering platform goals
 
@@ -71,10 +86,6 @@ presented as current Kriya Stack commitments.
 - Support consuming applications without allowing prototype details to define
   the platform boundary.
 
-Workout planning, recording, imports, and other domain behavior belong to a
-consuming application. They remain documented in the Wiki and decision records
-only as preserved prototype history.
-
 ## How the platform and applications should grow
 
 Build the smallest useful version, learn from it, and add capabilities
@@ -82,10 +93,9 @@ incrementally: skateboard -> scooter -> bicycle -> car. Avoid building for
 hypothetical scale or future features.
 
 For Kriya Stack, this means keeping guidance, workflow, and boundaries small
-and understandable. The former skateboard application used browser
-`localStorage` for persistence; that historical choice does not establish the
-runtime, persistence, or deployment architecture for future applications.
-Technologies discussed for future use remain candidates, not commitments.
+and understandable. Each application makes its own runtime, persistence, and
+deployment decisions. Technologies discussed for future use remain candidates,
+not commitments.
 
 ## Engineering principles
 
@@ -291,23 +301,20 @@ existing square icon; their use is governed by the canonical
 
 ## Security boundaries for future work
 
-The [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
-identified three medium-severity findings that remain visible during future
-work:
+For code or configuration that can affect the areas below, check:
 
-1. Browser `localStorage` contains unencrypted personal workout and
-   Strava-derived data.
-2. GCP snapshot integrity metadata is not independently authenticated.
-3. ADC permissions depend on the runtime environment and are not independently
-   constrained by application code.
+1. **Browser storage:** What sensitive data is stored in the browser, including
+   in `localStorage`, and how is it protected?
+2. **GCP snapshot integrity:** Can integrity metadata be authenticated
+   independently of the snapshot it describes?
+3. **ADC/runtime permissions:** What permissions does the runtime identity
+   have through Application Default Credentials (ADC), and what limits them?
 
-These are awareness guidance, not authorization for remediation. For code or
-configuration that can change browser storage, GCP snapshot integrity, or
-ADC/runtime permissions, an implementation handoff or pull request must state
-whether each finding is **addressed**, **deferred**, or **unaffected**. Any
-remediation proposal requires its own approved Issue or pull request. This
-guidance does not authorize changes to runtime behavior, IAM, credentials,
-storage, cryptography, infrastructure, or the Wiki.
+Record whether each area is **addressed**, **deferred**, or **unaffected** in
+the implementation handoff or pull request. Any remediation proposal requires
+its own approved Issue or pull request. This guidance does not authorize
+changes to runtime behavior, IAM, credentials, storage, cryptography,
+infrastructure, or the Wiki.
 
 ## Agent identity and activity presentation
 

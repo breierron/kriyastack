@@ -66,7 +66,7 @@ a known value.
 
 ## Explicit limits
 
-This contract does not define other ceremony types, Trivia consumption, a
+This contract does not define other ceremony types, downstream consumption, a
 cross-repository schema, reflection automation, a database, service, scheduler,
 plugin, dashboard, Wiki publication, or automatic Issue creation. Any such
 extension requires a separate approved Issue.
