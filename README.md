@@ -328,6 +328,8 @@ preserve the repository's exact presentation examples.
   wide image cannot render reliably. Use GitHub-supported HTML for the image.
   These are presentation cues only: GitHub continues to show the authenticated
   account as the comment author, and no agent-specific account is implied.
+  Follow the shared [agent comment writing guidance](docs/role-attribution.md#writing-agent-github-comments)
+  for Issue and pull request comments.
 
   Example (the account byline is GitHub UI, not part of the comment body):
 
