@@ -28,7 +28,7 @@ Kriya Stack or transferring its data or product authority to this repository.
 > **Recorded:** 2026-12-09; guidance revised 2026-12-13
 > **Related Issues:** [#114](https://github.com/breierron/kriyastack/issues/114), [#184](https://github.com/breierron/kriyastack/issues/184)
 > **Boundary:** This document records the current architecture and ownership boundary; it does not create agents, automation, repositories, runtime behavior, infrastructure, or security changes.
-> **Initial Security Review:** The historical [browser storage, GCP snapshot integrity, and ADC permission findings](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) are unaffected. Follow the [security checkpoint](../../README.md#security-boundaries-for-future-work) when relevant.
+> **Security checkpoint:** Browser storage, GCP snapshot integrity, and ADC/runtime permissions are **unaffected**. Follow the [security checks in the README](../../README.md#security-boundaries-for-future-work) when relevant.
 > **Owner:** Mānava
 > **Reviewers:** Dharma / Vidyā / Sūtra / Lekha / Raksha
 > **Review cadence:** When the platform boundary, consumption contract, or ownership changes

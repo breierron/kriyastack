@@ -59,12 +59,12 @@ navigation proposal is recorded in
 | Issue writing | [Issue lifecycle skill](.github/skills/github-issue-lifecycle/SKILL.md#capture-and-refine), [Make a change](.github/ISSUE_TEMPLATE/implementation.md), [Research or decide](.github/ISSUE_TEMPLATE/research.md) | Optional templates for changes and for answers or recommendations |
 | Change-impact workflow | [`docs/process/change-impact-checklists.md`](docs/process/change-impact-checklists.md), [pull-request template](.github/pull_request_template.md) | Current checklist for implementation-bearing Issues and pull requests |
 | Visual personality and identity drift | [`docs/issue-96-visual-personality.md`](docs/issue-96-visual-personality.md), [`docs/issue-98-visual-headers.md`](docs/issue-98-visual-headers.md) | Issue #96 Sūtra study and Issue #98 current-agent headers; additive manifest shape and read-only consistency path |
-| Security awareness | [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07) | Preserved record; remediation requires separate approval |
+| Security awareness | [Security boundaries for future work](#security-boundaries-for-future-work) | Current checks; remediation requires separate approval |
 | Provenance and role assets | [`assets/avatars/README.md`](assets/avatars/README.md), [`assets/avatars/manifest.json`](assets/avatars/manifest.json) | Current asset provenance guidance |
 
 The proposed Wiki bands remain navigation guidance rather than a new authority
 layer: **00** home, **10** principles, **30** architecture and decisions,
-**40** workflow and roadmaps, **50** security records, **60** application
+**40** workflow and roadmaps, **60** application
 history, and **70** proposals. Historical records, proposals, and application
 material must retain their dates, status, and provenance rather than being
 presented as current Kriya Stack commitments.
@@ -301,24 +301,20 @@ existing square icon; their use is governed by the canonical
 
 ## Security boundaries for future work
 
-The [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
-identified three medium-severity findings in the retired application's
-context. They are historical evidence, not findings about every new
-application:
+For code or configuration that can affect the areas below, check:
 
-1. Browser `localStorage` contains unencrypted personal workout and
-   Strava-derived data.
-2. GCP snapshot integrity metadata is not independently authenticated.
-3. ADC permissions depend on the runtime environment and are not independently
-   constrained by application code.
+1. **Browser storage:** What sensitive data is stored in the browser, including
+   in `localStorage`, and how is it protected?
+2. **GCP snapshot integrity:** Can integrity metadata be authenticated
+   independently of the snapshot it describes?
+3. **ADC/runtime permissions:** What permissions does the runtime identity
+   have through Application Default Credentials (ADC), and what limits them?
 
-These are awareness guidance, not authorization for remediation. For code or
-configuration that can change browser storage, GCP snapshot integrity, or
-ADC/runtime permissions, an implementation handoff or pull request must state
-whether each finding is **addressed**, **deferred**, or **unaffected**. Any
-remediation proposal requires its own approved Issue or pull request. This
-guidance does not authorize changes to runtime behavior, IAM, credentials,
-storage, cryptography, infrastructure, or the Wiki.
+Record whether each area is **addressed**, **deferred**, or **unaffected** in
+the implementation handoff or pull request. Any remediation proposal requires
+its own approved Issue or pull request. This guidance does not authorize
+changes to runtime behavior, IAM, credentials, storage, cryptography,
+infrastructure, or the Wiki.
 
 ## Agent identity and activity presentation
 

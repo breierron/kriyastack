@@ -26,7 +26,7 @@ const requiredMetadata = [
   'Recorded:',
   'Related Issues:',
   'Boundary:',
-  'Initial Security Review:',
+  'Security checkpoint:',
   'Owner:',
   'Reviewers:',
   'Review cadence:',

@@ -95,18 +95,9 @@ Neither memory nor Chronicle output authorizes implementation, publication,
 approval, or merging.
 
 For code or configuration that can change browser storage, GCP snapshot
-integrity, or ADC/runtime permissions, link the
-[Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
-and record one status for each finding. These findings describe the retired
-application's context, not every new app:
-
-1. Browser `localStorage` contains unencrypted personal workout and
-   Strava-derived data — **addressed**, **deferred**, or **unaffected**.
-2. GCP snapshot integrity metadata is not independently authenticated —
-   **addressed**, **deferred**, or **unaffected**.
-3. ADC permissions depend on the runtime environment and are not independently
-   constrained by application code — **addressed**, **deferred**, or
-   **unaffected**.
+integrity, or ADC/runtime permissions, apply the
+[security checks in the README](../../../README.md#security-boundaries-for-future-work)
+and record each area as **addressed**, **deferred**, or **unaffected**.
 
 This is a focused awareness and handoff requirement, not authorization for
 runtime, IAM, credential, storage, cryptographic, infrastructure, or Wiki

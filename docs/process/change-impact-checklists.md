@@ -14,7 +14,7 @@ makes the impact visible without adding a new approval layer.
 > **Sources:** [Issue #124](https://github.com/breierron/kriyastack/issues/124), [Issue #125](https://github.com/breierron/kriyastack/issues/125), [role-attribution guidance](../role-attribution.md)
 > **Status:** Current repository guidance
 > **Authority:** Mānava retains final product, architecture, approval, publication, and merge authority.
-> **Security status:** This documentation and workflow change leaves all three Initial Security Review findings **unaffected**.
+> **Security status:** This documentation and workflow change leaves browser storage, GCP snapshot integrity, and ADC/runtime permissions **unaffected**.
 
 ## Purpose and limits
 
@@ -26,7 +26,7 @@ requests. It makes four impact decisions visible:
    evidence or a reason.
 3. **Provenance/history:** records preserved, updated, or intentionally
    unaffected.
-4. **Security:** each applicable Initial Security Review finding is marked
+4. **Security:** each applicable security area is marked
    addressed, deferred, or unaffected.
 
 Validation evidence and review routing are recorded separately from those four
@@ -45,7 +45,7 @@ The implementation Issue records anticipated impact and planned routing:
 
 - expected documentation and test changes;
 - provenance or historical-record concerns;
-- security findings that may apply; and
+- security areas that may be affected; and
 - specialists whose read-only input may be useful.
 
 The pull request records actual changes and evidence:
@@ -53,7 +53,7 @@ The pull request records actual changes and evidence:
 - documentation and tests changed or intentionally unchanged;
 - commands run and unavailable checks;
 - historical records preserved or intentionally unaffected;
-- per-finding security status; and
+- status for each security area; and
 - completed Dharma review plus any risk-based specialist checks.
 
 For changes, start with a plain-language opening, then put acceptance
@@ -92,23 +92,17 @@ same Issue, and a passing checklist does not authorize merging.
 
 ## Security awareness
 
-When the work touches the relevant runtime or configuration, link the
-[Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
-and record one status for each finding. These findings describe the retired
-application's context, not every new app:
-
-1. Unencrypted personal workout and Strava-derived data in browser
-   `localStorage`.
-2. GCP snapshot integrity metadata is not independently authenticated.
-3. ADC permissions depend on the runtime environment and are not independently
-   constrained by application code.
+When the work can change browser storage, GCP snapshot integrity, or
+ADC/runtime permissions, apply the
+[security checks in the README](../../README.md#security-boundaries-for-future-work).
+Record each area as **addressed**, **deferred**, or **unaffected**.
 
 This is an awareness and handoff record only. Security remediation remains
 outside this workflow and requires a separate approved Issue or pull request.
 
 For this documentation and workflow change, the recorded status is:
 
-1. Browser `localStorage` finding — **unaffected**.
-2. GCP snapshot integrity finding — **unaffected**.
-3. ADC permission finding — **unaffected**.
+1. Browser storage — **unaffected**.
+2. GCP snapshot integrity — **unaffected**.
+3. ADC/runtime permissions — **unaffected**.
 

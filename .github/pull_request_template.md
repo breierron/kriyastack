@@ -24,9 +24,9 @@
 
 ### Security
 
-- Browser `localStorage` finding: addressed / deferred / unaffected
-- GCP snapshot integrity finding: addressed / deferred / unaffected
-- ADC permission finding: addressed / deferred / unaffected
+- Browser storage: addressed / deferred / unaffected
+- GCP snapshot integrity: addressed / deferred / unaffected
+- ADC/runtime permissions: addressed / deferred / unaffected
 - Reason for unaffected or not applicable:
 
 ## Review routing and evidence

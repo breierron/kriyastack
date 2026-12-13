@@ -126,19 +126,12 @@ does not authorize implementation or automatically invoke or monitor agents.
 ## Security-aware handoffs
 
 When routing approved work that can change browser storage, GCP snapshot
-integrity, or ADC/runtime permissions, include a link to the
-[Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
+integrity, or ADC/runtime permissions, point to the
+[security checks in the README](../../README.md#security-boundaries-for-future-work)
 and require the implementation handoff or pull request to state **addressed**,
-**deferred**, or **unaffected** for each finding. These findings describe the
-retired application's context, not every new app:
+**deferred**, or **unaffected** for each area.
 
-1. Unencrypted personal workout and Strava-derived data in browser
-   `localStorage`.
-2. GCP snapshot integrity metadata is not independently authenticated.
-3. ADC permissions depend on the runtime environment and are not independently
-   constrained by application code.
-
-This keeps findings visible without authorizing remediation. Do not route
+This keeps security risks visible without authorizing remediation. Do not route
 runtime, IAM, credential, storage, cryptographic, infrastructure, or Wiki
 changes under this guidance; those need a separate approved scope.
 
