@@ -71,9 +71,8 @@ presented as current Kriya Stack commitments.
 
 ### Optional history
 
-The [Wiki application history](https://github.com/breierron/kriyastack/wiki/60-Kriya-Stack-Application-History)
-preserves the retired prototype; [Issue #122](https://github.com/breierron/kriyastack/issues/122)
-records removal of its runtime and tests. The
+[Issue #122](https://github.com/breierron/kriyastack/issues/122)
+records removal of the retired prototype's runtime and tests. The
 [architecture index](docs/architecture/README.md#historical-reference)
 links to earlier experiments for provenance, not as startup steps.
 
