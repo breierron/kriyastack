@@ -24,8 +24,9 @@ write files, fix findings, or file or update Issues, PRs, or Wiki pages.
    `breierron/kriyastack` history. Verify the merged SHA in the public PR;
    for a single merge use its first parent as the base. For a wider range
    the base must still be an ancestor. Keep both pins fixed throughout.
-2. From the root of a **trusted** Kriya Stack checkout with Node.js, Git, and
-   both commits already available locally, run:
+2. From the root of a **trusted** Kriya Stack checkout with Node.js,
+   [Git 2.45 or newer](https://git-scm.com/docs/git/2.45.0#Documentation/git.txt---no-lazy-fetch),
+   and the required Git objects already available locally, run:
 
    ```sh
    node .kriya/check-post-merge.mjs <full-base-sha> <full-merged-sha>
@@ -35,9 +36,12 @@ write files, fix findings, or file or update Issues, PRs, or Wiki pages.
    the reviewed range. The command prints the pins, changed paths and any
    automated risks as JSON. It uses no credentials. It rejects moving refs
    and missing, invalid or unrelated pins rather than substituting another
-   range. Exit `0` means the inventory completed (even if it flagged risks);
-   exit `1` means the check did not complete. A shallow checkout can lack
-   the history needed to verify ancestry.
+   range. Every Git object read uses `--no-lazy-fetch`. If Git doesn't
+   support that option, the command stops without retrying. In a partial
+   clone, missing objects (including trees) cause failure rather than a
+   fetch; a shallow checkout can lack the history needed to verify ancestry.
+   Exit `0` means the inventory completed (even if it flagged risks);
+   exit `1` means the check did not complete.
 3. Use the public `breierron/kriyastack/compare/BASE...MERGED` view and
    SHA-pinned file links to read the diff and relevant **unchanged** tests and
    guidance. Open the public PR or linked records only to corroborate the
@@ -95,5 +99,6 @@ reviewed range.**
 
 The [focused tests](../../.kriya/test-post-merge.mjs) use synthetic commits in
 temporary local test fixtures for actionable risks, clean signals, attempted
-writes/range redirection, and invalid pins. They are not findings about
-PR #182 and do not require a separate project, app, or service.
+writes/range redirection, and invalid pins, and simulate unsupported Git to
+verify that there is no unguarded retry. They are not findings about PR #182
+and do not require a separate project, app, or service.

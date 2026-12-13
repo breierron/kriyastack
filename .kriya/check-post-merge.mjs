@@ -1,13 +1,17 @@
 import { spawnSync } from "node:child_process";
 
 function git(args) {
-  const result = spawnSync("git", ["--no-pager", ...args], {
+  // An older Git must reject the global flag before dispatching any object read.
+  const result = spawnSync("git", ["--no-pager", "--no-lazy-fetch", ...args], {
     encoding: "utf8",
     maxBuffer: 8 * 1024 * 1024,
-    env: { ...process.env, GIT_NO_REPLACE_OBJECTS: "1", GIT_NO_LAZY_FETCH: "1" },
+    env: { ...process.env, GIT_NO_REPLACE_OBJECTS: "1" },
   });
   if (result.status !== 0) {
     // Git errors may contain local paths or untrusted text.
+    if (result.status === 129 || result.error?.code === "ENOENT") {
+      throw new Error("Requires Git 2.45 or newer on PATH with support for --no-lazy-fetch; no unguarded retry.");
+    }
     throw new Error(`Git ${args[0]} failed; verify the pins, local history and repository.`);
   }
   return result.stdout;

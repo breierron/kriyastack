@@ -104,3 +104,31 @@ test("rejects moving refs, extra arguments, non-commits, and reversed pins", t =
     assert.match(result.stderr, /^Post-merge check not completed:/);
   }
 });
+
+test("stops after the first guarded call when Git does not support --no-lazy-fetch", () => {
+  const base = "a".repeat(40);
+  const merged = "b".repeat(40);
+  // Mock only the child-process boundary in the CLI subprocess, without
+  // requiring an old Git binary or any remote.
+  const preload = `
+    import childProcess from "node:child_process";
+    import { syncBuiltinESMExports } from "node:module";
+    const calls = [];
+    childProcess.spawnSync = (command, args) => {
+      calls.push([command, ...args]);
+      return { status: 129, stderr: "unknown option: --no-lazy-fetch" };
+    };
+    syncBuiltinESMExports();
+    process.on("exit", () => console.error(JSON.stringify(calls)));
+  `;
+  const result = spawnSync(process.execPath, [
+    "--import", `data:text/javascript,${encodeURIComponent(preload)}`, script, base, merged,
+  ], { encoding: "utf8" });
+  assert.equal(result.status, 1, result.stderr);
+  assert.equal(result.stdout, "");
+  const [diagnostic, calls] = result.stderr.trim().split(/\r?\n/);
+  assert.match(diagnostic, /Requires Git 2\.45 or newer.*--no-lazy-fetch/);
+  assert.deepEqual(JSON.parse(calls), [
+    ["git", "--no-pager", "--no-lazy-fetch", "cat-file", "-t", base],
+  ]);
+});
