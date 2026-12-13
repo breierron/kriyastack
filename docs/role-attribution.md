@@ -93,6 +93,44 @@ GitHub/comment byline; use the direct square PNG only as a rendering fallback.
 Do not imply that a role label changes the authenticated account, approval,
 formal-review, or merge boundaries.
 
+### Writing agent GitHub comments
+
+Keep the approved header image first and the readable role label beneath it.
+Lead with what happened and say who needs to do what next, or say no action is
+needed. One sentence can be enough for a routine update. When writing directly
+to Mānava, talk to him like a teammate: say plainly what you need him to decide
+or do, and why. Put links and supporting detail below the opening.
+
+**Routine update:**
+
+```markdown
+<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/karma-github-dark.svg" alt="KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A dark GitHub and comment header using the Karma role icon; project metaphor: ascending steps for approved implementation.">
+
+**Karma** — The docs checks passed. No action is needed right now.
+
+Checks: role attribution and skill guidance.
+```
+
+**Direct request for a decision:**
+
+```markdown
+<img src="https://raw.githubusercontent.com/breierron/kriyastack/main/assets/headers/sutra-github-dark.svg" alt="SŪTRA सूत्र — thread / connecting line. A dark GitHub and comment header using the Sūtra thread icon.">
+
+**Sūtra** — Ron, the draft scope is ready. Could you decide whether to approve it on this Issue so I know whether to route the work?
+
+The draft changes the instructions only, not the workflow. The other start checks still apply.
+```
+
+For reviewer-owned PR comments, keep the
+[structured review record](../.github/skills/github-pull-request-lifecycle/SKILL.md#reviewer-owned-pr-record)
+immediately after the image, in its existing order and format. The record
+already gives the verdict, reviewed commit, scope, and next action. Put any
+conversational opening after the record and its blank separator, not before or
+inside it. Longer reviews can use headings or lists below the record. Keep the
+findings (including which are blocking), validation and its limits, and the
+distinction that the verdict is advisory and Mānava alone decides whether to
+merge.
+
 ### Representative repository-document example
 
 The light header above is a representative repository-document use. A
@@ -112,3 +150,17 @@ and merge authority.
 The authenticated account remains the author of record. Headers identify
 project-role presentation only; they do not create a separate account,
 approval, review, or merge mechanism.
+
+## Revision record
+
+- **Role:** Karma — implementation
+- **Authenticated PR author:** @breierron ([PR #181](https://github.com/breierron/kriyastack/pull/181))
+- **Initial commit attribution:** GitHub records `github-actions[bot]` as author and committer of [`0ae3235`](https://github.com/breierron/kriyastack/commit/0ae32351795bed867349014666265678c483a5a6).
+- **Date:** 2026-12-13
+- **Contribution:** Added a shared writing default and examples for agent Issue and PR comments.
+- **Public rationale:** Apply the owner's [decision on #167](https://github.com/breierron/kriyastack/issues/167#issuecomment-7678276031) so readers can find the outcome and next action without losing the supporting evidence.
+- **Craft and learning note:** Separate the short opening from the evidence; for reviews, keep the structured record first so clearer prose does not disrupt verification.
+- **Sources:** [#167 research and decision](https://github.com/breierron/kriyastack/issues/167), [#180 implementation scope](https://github.com/breierron/kriyastack/issues/180), and [same-Issue approval](https://github.com/breierron/kriyastack/issues/180#issuecomment-7678295185).
+- **Status:** Editorial revision of the shared guidance; existing attribution and review formats are unchanged.
+- **Uncertainty and limits:** The examples illustrate the default; they do not measure readability or revise historical comments.
+- **Authority:** Karma implemented the approved scope; Mānava retains approval, publication, and merge authority.

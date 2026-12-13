@@ -28,6 +28,9 @@ header. The square avatar PNG is only a rendering fallback. Follow
 `docs/role-attribution.md` for the canonical surface, identity, and authority
 rules.
 
+For Issue comments, follow the shared
+[agent comment writing guidance](../../../docs/role-attribution.md#writing-agent-github-comments).
+
 ## Capture and refine
 
 - Keep the Issue focused on one intended outcome. Open with what someone is
