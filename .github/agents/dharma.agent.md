@@ -189,7 +189,8 @@ For an implementation handoff or pull request affecting browser storage, GCP
 snapshot integrity, or ADC/runtime permissions, check the
 [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
 and require a per-finding status of **addressed**, **deferred**, or
-**unaffected**:
+**unaffected**. These findings describe the retired application's context,
+not every new app:
 
 1. Unencrypted personal workout and Strava-derived data in browser
    `localStorage`.

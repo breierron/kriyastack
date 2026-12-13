@@ -94,7 +94,8 @@ same Issue, and a passing checklist does not authorize merging.
 
 When the work touches the relevant runtime or configuration, link the
 [Initial Security Review](https://github.com/breierron/kriyastack/wiki/51-Kriya-Stack-Security-Review-Initial-2026-12-07)
-and record one status for each finding:
+and record one status for each finding. These findings describe the retired
+application's context, not every new app:
 
 1. Unencrypted personal workout and Strava-derived data in browser
    `localStorage`.
