@@ -128,6 +128,9 @@ agent-only, scheduled, or historical publication.
 
 ### Write and confirm only the current entry
 
+Keep entries in each per-type ceremony index, including indexes for future
+ceremony types, ordered by entry timestamp from newest to oldest.
+
 - Use only `https://github.com/breierron/kriyastack.wiki.git`. Discover its
   default branch with `git ls-remote --symref <wiki-remote> HEAD`; do not
   infer it from the source repository. Use a fresh temporary Git checkout
@@ -139,8 +142,10 @@ agent-only, scheduled, or historical publication.
   with the chat report.
 - Create one new `Standup-YYYY-MM-DD-HHmmssZ.md` page using the UTC snapshot
   time. Use `git ls-tree HEAD -- <page>` to check for collisions; do not
-  overwrite any existing page. Append one entry link to `Standups.md`
-  under its `## Entries` section, preserving everything already there.
+  overwrite any existing page. Insert one entry link in `Standups.md`
+  under `## Entries` in descending UTC snapshot timestamp order. Place it
+  first if it is the newest; otherwise insert it at its timestamp position.
+  Preserve every existing link and leave the rest of the index unchanged.
   Inspect only that index to place the link, not any of its prior entries.
   Use the full `https://github.com/breierron/kriyastack/wiki/<page-slug>`
   URL (without `.md`) for that link. The new link must point to the exact
