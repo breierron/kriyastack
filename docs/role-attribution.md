@@ -154,7 +154,8 @@ approval, review, or merge mechanism.
 ## Revision record
 
 - **Role:** Karma — implementation
-- **Authenticated account:** @breierron
+- **Authenticated PR author:** @breierron ([PR #181](https://github.com/breierron/kriyastack/pull/181))
+- **Initial commit attribution:** GitHub records `github-actions[bot]` as author and committer of [`0ae3235`](https://github.com/breierron/kriyastack/commit/0ae32351795bed867349014666265678c483a5a6).
 - **Date:** 2026-12-13
 - **Contribution:** Added a shared writing default and examples for agent Issue and PR comments.
 - **Public rationale:** Apply the owner's [decision on #167](https://github.com/breierron/kriyastack/issues/167#issuecomment-7678276031) so readers can find the outcome and next action without losing the supporting evidence.
