@@ -390,3 +390,5 @@ security-awareness findings, handoff statuses, and scope boundaries.
 
 No license has been selected. Do not assume that repository contents may be
 copied, redistributed, or reused based on repository visibility alone.
+
+**Code reuse:** No general permission is granted to copy, modify, or redistribute the code we own, including for commercial use. This does not limit rights under applicable law, GitHub's Terms of Service, or any separate license that applies.
