@@ -16,7 +16,9 @@ engineering capabilities and reusable project guidance that can grow over time.
    guidance in the repository where the work belongs.
 2. Describe one useful outcome for the project in an Issue there. Give it
    observable acceptance criteria and constraints. The
-   [Issue templates](#writing-issues) are optional.
+   [Issue templates](#writing-issues) are optional. See the shared
+   [Issue fields and milestones guidance](.github/skills/github-issue-lifecycle/SKILL.md#issue-fields-and-milestones)
+   for Types, labels, dependencies, and milestones in your repository.
 3. Use the [Issue approval gate](#issue-approval-gate) before implementation,
    then follow the [development workflow](#development-workflow) for validation,
    review, and human merge. Read the relevant agent profile or skill when you

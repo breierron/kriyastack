@@ -52,9 +52,13 @@ For Issue comments, follow the shared
 - Do not imply that an assignment, label, discussion, handoff, or skill
   invocation authorizes implementation or another consequential write.
 
-When capturing an Issue, apply the label that matches its intended outcome.
-If the outcome is unclear at capture, apply the label during refinement once
-the expected deliverable is clear.
+## Issue fields and milestones
+
+### Type and labels
+
+When opening or refining a new Issue, Sūtra or the Issue author selects the
+native Type (`Task`, `Bug`, or `Feature`) when the fit is clear. Type describes
+the kind of work; use the outcome label once the expected deliverable is clear:
 
 - `planning`: The work ends in a recommendation or decision, not a project
   change. [Issue #157](https://github.com/breierron/kriyastack/issues/157)
@@ -63,9 +67,52 @@ the expected deliverable is clear.
 - `implementation`: The work delivers a change to code, documentation, or
   another part of the project.
 
-These labels classify work, not workflow state. Neither label replaces native
-GitHub Issue Status or explicit same-Issue approval. Implementation still
-requires the [approval gate](#approval-gate).
+Add context labels such as `documentation` only when they help someone
+understand the work. Do not duplicate the Type with a label, create custom
+Types, or backfill existing Issues. For example, #177 would be `Task` +
+`planning`; a task that delivers a docs change can be `Task` +
+`implementation` with `documentation` as useful context.
+
+### Dependencies and related work
+
+Sūtra or the Issue owner uses native `blocked by` only when the work cannot
+responsibly proceed without a specific result from another Issue. Name what
+is missing and what result clears the blocker. For example, if implementation
+needs a design decision, the recorded decision is what clears the blocker;
+if the research is useful but not required, link it as context instead. Use
+a parent/sub-issue relationship when the smaller Issue contributes work to
+a larger outcome, not as a substitute for a blocker.
+
+### Milestone fit before implementation
+
+Sūtra checks for a fitting milestone before implementation. Assign one when
+the fit is clear; otherwise record on the Issue why none fits. Ask Mānava when
+assigning a milestone would mean choosing between project goals. A Maintenance
+milestone is for genuine upkeep, not a fallback for work without a clear fit.
+
+Downstream maintainers use a milestone in their own repository to state the
+goal and completion criteria and link the contributing Issues. If the goal
+is unclear, Sūtra helps the downstream project owner clarify it, and that
+owner confirms the direction before a milestone is proposed. Link a planning
+Issue or a short repository document if the rationale needs more room. No
+separate Wiki is required.
+
+Example: In a downstream repository, a **Pilot inventory import** milestone
+could aim to let a maintainer load an inventory file without manual entry.
+It is complete when the maintainer imports a sample CSV and confirms every
+item appears in the inventory. Link the Issues for building the import and
+validating it with the maintainer.
+
+### When a field is unavailable
+
+Field availability and permissions can differ by repository. If you cannot
+verify a field or set a required value, report which field and what could not
+be verified or set on the Issue or at handoff. Do not assume a write worked
+or create a duplicate label or Projects field as a substitute. Labels and
+milestones provide context, not workflow state or authorization. Neither they
+nor a Projects field can substitute for native GitHub Issue Status or explicit
+same-Issue approval. If any [start check](#approval-gate) cannot be verified,
+do not start.
 
 ## Approval gate
 
@@ -132,3 +179,18 @@ triggers. It does not claim that a handoff is a live status signal.
 Mānava remains the human owner with final product, architecture, approval, and
 merge authority. Do not merge a pull request or imply that Dharma or Sūtra can
 merge it.
+
+## Revision record
+
+![KARMA कर्म — Karma, lemma karman. Dictionary gloss: action, work, deed, function, duty, practice. A light Wiki and document header using the Karma role icon; project metaphor: ascending steps for approved implementation.](../../../assets/headers/karma-wiki-light.svg)
+
+> **Role:** Karma — implementation
+> **Authenticated account:** @breierron
+> **Date:** 2026-12-15
+> **Contribution:** Documented native Issue fields and downstream milestones.
+> **Public rationale:** Explain what each field answers without duplicating tracking or changing the start gate.
+> **Craft and learning note:** Organize the guidance by the decision a reader makes and keep the downstream example beside the milestone guidance.
+> **Sources:** [Approved Issue #190](https://github.com/breierron/kriyastack/issues/190) and the [#177 recommendation](https://github.com/breierron/kriyastack/issues/177#issuecomment-7744366541)
+> **Status:** Repository guidance; implementation of an approved decision.
+> **Uncertainty and limits:** The previous label and start-gate rules remain in force. Downstream field availability and permissions vary; no live field edits were tested.
+> **Authority:** Mānava retains approval, publication, and merge authority.
